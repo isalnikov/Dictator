@@ -1,0 +1,23 @@
+{
+  "name": "dictator-new-year-edition",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DICTATOR: New Year Edition — satirical retro political strategy in one HTML file",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/unit/ tests/data/",
+    "test:unit": "node --test tests/unit/",
+    "test:data": "node --test tests/data/",
+    "test:e2e": "playwright test",
+    "test:sim": "node tools/simulate.mjs",
+    "check:i18n": "node tools/check-i18n.mjs",
+    "gate": "node tools/gate.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6"
+  }
+}

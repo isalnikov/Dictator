@@ -1,0 +1,206 @@
+// Движок игры: месячный цикл, выбор варианта, способности, концовки.
+import { createInitialState, subRng, TERM_MONTHS, monthLabel } from './state.js';
+import { applyEffects, mergeDeltas, clampStat } from './effects.js';
+import { computeEconomy } from './economy.js';
+import { pickEvent } from './picker.js';
+import { checkEnding } from './endings.js';
+import { buildResult } from './scoring.js';
+import { ABILITY_RUNNERS } from './abilities.js';
+import { CHAR_BY_ID } from '../data/characters.js';
+import { EVENTS, EVENT_BY_ID } from '../data/events/index.js';
+
+export { createInitialState };
+
+export function addLog(state, text, kind = 'info') {
+  state.log.push({ month: state.month, text, kind });
+  if (state.log.length > 60) state.log.splice(0, state.log.length - 60);
+}
+
+export function startGame(charId, seed = Date.now()) {
+  const state = createInitialState(charId, seed);
+  const ev = pickEvent(EVENTS, state, subRng(state, 'pick'));
+  if (ev) {
+    state.current = { id: ev.id };
+    state.used[ev.id] = state.month;
+    state.lastEventId = ev.id;
+    state.counters.eventsSeen += 1;
+    addLog(state, `Месяц 1: ${ev.title}`, 'event');
+  }
+  state.phase = ev ? 'event' : 'ended';
+  return state;
+}
+
+/** Начало месяца state.month: отложенные эффекты → экономика → проверка конца → выбор события. */
+export function startMonth(state) {
+  const report = { pending: [], economy: null, deltas: {} };
+
+  // 1. Отложенные последствия
+  const due = state.pending.filter((p) => p.due <= state.month);
+  state.pending = state.pending.filter((p) => p.due > state.month);
+  for (const p of due) {
+    const d = applyEffects(state, p.effects);
+    report.pending.push({ text: p.text, deltas: d });
+    report.deltas = mergeDeltas(report.deltas, d);
+    addLog(state, p.text, 'delayed');
+  }
+
+  // 2. Экономика
+  const econ = computeEconomy(state);
+  const econDeltas = applyEffects(state, { ...econ.drifts, treasury: econ.net });
+  report.economy = { income: econ.income, expenses: econ.expenses, net: econ.net };
+  report.deltas = mergeDeltas(report.deltas, econDeltas);
+  state.monthReport = report;
+
+  // 3. Концовка (например, банкротство после списаний)
+  const end = checkEnding(state);
+  if (end) {
+    endGame(state, end);
+    return state;
+  }
+
+  // 4. Событие месяца
+  const ev = pickEvent(EVENTS, state, subRng(state, 'pick'));
+  if (!ev) {
+    endGame(state, { id: 'resignation', reason: 'События закончились. Страна взяла паузу — как и ваша карьера.' });
+    return state;
+  }
+  state.current = { id: ev.id };
+  state.outcome = null;
+  state.phase = 'event';
+  state.used[ev.id] = state.month;
+  state.lastEventId = ev.id;
+  state.counters.eventsSeen += 1;
+  addLog(state, `${monthLabel(state.month)}: ${ev.title}`, 'event');
+  return state;
+}
+
+export function currentEvent(state) {
+  return state.current ? EVENT_BY_ID[state.current.id] : null;
+}
+
+/** Игрок выбрал вариант текущего события. Возвращает outcome или null. */
+export function chooseOption(state, idx) {
+  if (state.phase !== 'event' || !state.current) return null;
+  const ev = currentEvent(state);
+  if (!ev) return null;
+  const opt = ev.options[idx];
+  if (!opt) return null;
+
+  const deltas = applyEffects(state, opt.effects);
+  if (opt.effects && opt.effects.stability !== undefined && deltas.stability > 0) {
+    // «обещания»: крупный рост стабильности или популярности считаем выполненным обещанием
+    if (Math.abs(opt.effects.stability) >= 5 || Math.abs(opt.effects.popularity || 0) >= 7) {
+      state.counters.promisesKept += 1;
+    }
+  }
+
+  const delayed = [];
+  for (const d of opt.delayed || []) {
+    const inMonths = Math.max(1, Math.round(d.in || 1));
+    state.pending.push({ due: state.month + inMonths, effects: d.effects || {}, text: d.text || '', src: ev.id });
+    delayed.push({ in: inMonths, text: d.text || '' });
+  }
+
+  if (opt.flag) state.flags[opt.flag] = true;
+  state.counters.choices += 1;
+  addLog(state, `${ev.title} → «${opt.label}»`, 'choice');
+
+  state.outcome = {
+    eventId: ev.id,
+    optionIdx: idx,
+    label: opt.label,
+    result: opt.result || '',
+    deltas,
+    delayed,
+    endingId: null,
+  };
+  state.current = null;
+  state.phase = 'outcome';
+
+  const end = checkEnding(state);
+  if (end) {
+    state.outcome.endingId = end.id;
+    endGame(state, end);
+  }
+  return state.outcome;
+}
+
+export function nextMonth(state) {
+  if (state.phase !== 'outcome') return state;
+  state.month += 1;
+  state.outcome = null;
+  state.current = null;
+  if (state.month > TERM_MONTHS) {
+    endGame(state, { id: 'reelection', reason: `Вы продержались полный срок — ${TERM_MONTHS} месяцев — и были переизбраны.` });
+    return state;
+  }
+  return startMonth(state);
+}
+
+/** Кулдаун способности: сколько месяцев осталось ждать (0 — можно использовать). */
+export function abilityCooldownLeft(state) {
+  const ch = CHAR_BY_ID[state.charId];
+  if (!ch) return 0;
+  const cd = ch.ability.cooldown;
+  const since = state.month - state.ability.lastUsed;
+  return Math.max(0, cd - since);
+}
+
+export function useAbility(state) {
+  if (state.phase !== 'event') {
+    return { ok: false, reason: 'Способность доступна только перед выбором решения.' };
+  }
+  const ch = CHAR_BY_ID[state.charId];
+  const runner = ABILITY_RUNNERS[state.charId];
+  if (!ch || !runner) return { ok: false, reason: 'У этого персонажа нет способности.' };
+  const left = abilityCooldownLeft(state);
+  if (left > 0) return { ok: false, reason: `Способность будет доступна через ${left} мес.` };
+
+  const res = runner.run(state, subRng(state, 'ability'));
+  const deltas = applyEffects(state, res.effects);
+  for (const d of res.delayed || []) {
+    const inMonths = Math.max(1, Math.round(d.in || 1));
+    state.pending.push({ due: state.month + inMonths, effects: d.effects || {}, text: d.text || '', src: 'ability' });
+  }
+  state.ability.lastUsed = state.month;
+  state.counters.abilitiesUsed += 1;
+  addLog(state, `✦ ${ch.ability.name}: ${res.text}`, 'ability');
+
+  let ending = null;
+  const end = checkEnding(state);
+  if (end) {
+    ending = end.id;
+    endGame(state, end);
+  }
+  return { ok: true, name: ch.ability.name, text: res.text, deltas, endingId: ending };
+}
+
+/** Добровольная отставка. */
+export function resign(state) {
+  if (state.phase === 'ended') return state;
+  endGame(state, { id: 'resignation', reason: 'Вы подали в отставку по собственному желанию. История это запомнит.' });
+  return state;
+}
+
+/** Бегство из страны: забирает 30% положительной казны в личные деньги. */
+export function escape(state) {
+  if (state.phase === 'ended') return state;
+  const stolen = Math.max(0, Math.round(state.stats.treasury * 0.3));
+  if (stolen > 0) {
+    state.stats.treasury = clampStat('treasury', state.stats.treasury - stolen);
+    state.stats.wealth = clampStat('wealth', state.stats.wealth + stolen);
+  }
+  endGame(state, {
+    id: 'escape',
+    reason: `Вы сбежали из страны${stolen > 0 ? `, прихватив ${stolen} млн ₽ из казны` : ' с пустыми карманами'}.`,
+  });
+  return state;
+}
+
+export function endGame(state, { id, reason }) {
+  if (state.phase === 'ended' && state.ending) return state;
+  state.ending = { id, reason, result: buildResult(state, id) };
+  state.phase = 'ended';
+  addLog(state, `Финал: ${reason}`, 'ending');
+  return state;
+}

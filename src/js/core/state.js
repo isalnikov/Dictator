@@ -1,0 +1,74 @@
+// Состояние партии: создание, детерминированные подпотоки ГПСЧ, календарь.
+import { Rng, hashSeed } from './rng.js';
+import { clampStat } from './effects.js';
+import { CHAR_BY_ID } from '../data/characters.js';
+
+export const SAVE_VERSION = 1;
+export const TERM_MONTHS = 48; // 4 года — после этого переизбрание (концовка)
+
+export const BASE_STATS = {
+  treasury: 500,
+  popularity: 55,
+  stability: 60,
+  economy: 55,
+  army: 50,
+  services: 45,
+  oligarchs: 50,
+  bureaucracy: 50,
+  media: 50,
+  inflation: 12,
+  corruption: 35,
+  reputation: 50,
+  wealth: 10,
+  usa: 50,
+  china: 50,
+  eu: 50,
+};
+
+export const MONTH_NAMES = [
+  'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+  'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь',
+];
+
+export function monthInfo(month) {
+  const idx = (((month - 1) % 12) + 12) % 12;
+  return { month, name: MONTH_NAMES[idx], year: 2027 + Math.floor((month - 1) / 12) };
+}
+
+export function monthLabel(month) {
+  const i = monthInfo(month);
+  return `${i.name} ${i.year}`;
+}
+
+export function createInitialState(charId, seed = Date.now()) {
+  const ch = CHAR_BY_ID[charId];
+  if (!ch) throw new Error(`Неизвестный персонаж: ${charId}`);
+  const stats = { ...BASE_STATS };
+  for (const [k, v] of Object.entries(ch.start || {})) {
+    if (k in stats) stats[k] = clampStat(k, stats[k] + v);
+  }
+  return {
+    v: SAVE_VERSION,
+    charId,
+    seed: String(seed),
+    month: 1,
+    phase: 'event', // event → outcome → ended
+    stats,
+    flags: {},
+    used: {},
+    pending: [],
+    log: [],
+    current: null, // { id } — текущее событие в фазе event
+    outcome: null, // результат выбора в фазе outcome
+    ending: null, // { id, reason, result } в фазе ended
+    lastEventId: null,
+    monthReport: null,
+    counters: { eventsSeen: 0, choices: 0, promisesKept: 0, abilitiesUsed: 0 },
+    ability: { lastUsed: -99 },
+  };
+}
+
+/** Независимый детерминированный поток ГПСЧ на (seed, месяц, назначение). */
+export function subRng(state, tag = '') {
+  return new Rng(hashSeed(`${state.seed}:${state.month}:${tag}`));
+}
