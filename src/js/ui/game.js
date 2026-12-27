@@ -58,9 +58,13 @@ function morePanelHTML(st) {
   }).join('');
   const r = riskHints(st);
   const risk = (v, k) => `<span class="${v >= 40 ? 'risk-high' : ''}">${t('game.risk.' + k)}: <b>${v}%</b></span>`;
+  const notes = [];
+  if (r.defend) notes.push(`<span class="risk-note">🛡 ${t('game.risk.repelNote')}</span>`);
+  if (r.helicopter) notes.push(`<span class="risk-note">🚁 ${t('game.risk.heliNote')}</span>`);
+  if (!notes.length && Math.max(r.coup, r.revolution, r.impeachment, r.bankruptcy) < 5) notes.push(`<span class="risk-note">${t('game.risk.calm')}</span>`);
   return `<div class="more-panel" id="more-panel">
     <div class="more-grid">${cells}</div>
-    <div class="more-risks"><span class="mr-title">${t('game.risks')}:</span>${risk(r.coup, 'coup')}${risk(r.revolution, 'revolution')}${risk(r.impeachment, 'impeachment')}${risk(r.bankruptcy, 'bankruptcy')}</div>
+    <div class="more-risks" data-testid="risks"><span class="mr-title">${t('game.risks')}:</span>${risk(r.coup, 'coup')}${risk(r.revolution, 'revolution')}${risk(r.impeachment, 'impeachment')}${risk(r.bankruptcy, 'bankruptcy')}${notes.join('')}</div>
   </div>`;
 }
 

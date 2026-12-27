@@ -339,6 +339,7 @@ kbd {
 }
 .more-risks b { color: var(--text); font-family: var(--font-mono); }
 .more-risks .risk-high b { color: var(--danger-2); }
+.more-risks .risk-note { flex-basis: 100%; color: var(--gold-2); font-size: 11.5px; }
 
 /* Сетка: основная колонка + сайдбар */
 .layout {
@@ -1217,6 +1218,9 @@ input[type="range"]::-moz-range-thumb {
     "game.risk.revolution": "революция",
     "game.risk.impeachment": "импичмент",
     "game.risk.bankruptcy": "банкротство",
+    "game.risk.repelNote": "штурм дворца отобьют охрана и армия",
+    "game.risk.heliNote": "вертолёт спасёт от переворота, революции и импичмента",
+    "game.risk.calm": "пока спокойно",
     "game.monthReport": "Итоги месяца",
     "game.income": "Доходы",
     "game.expenses": "Расходы",
@@ -7286,7 +7290,6 @@ input[type="range"]::-moz-range-thumb {
       id: f.id,
       name: f.name,
       want: f.want,
-      concern: f.concern || "",
       loyalty,
       power: Math.round(clampStat("army", powerRaw))
     };
@@ -7295,16 +7298,37 @@ input[type="range"]::-moz-range-thumb {
     return FACTIONS.map((f) => factionState(state, f));
   }
   function clampRisk(x) {
+    if (!Number.isFinite(x)) return 0;
     return Math.max(0, Math.min(100, Math.round(x)));
   }
   function riskHints(state) {
     const s = state.stats;
     const armyPower = factionState(state, FACTIONS.find((f) => f.id === "army")).power;
+    const defense = (s.guard || 0) + s.army;
+    const heli = !!(state.flags && state.flags.helicopter);
+    const coup = s.army <= 10 ? 100 : (48 - s.army) * 2.4 + (armyPower - 60) - (s.services - 50) * 0.3;
+    let revolution = s.popularity <= 5 || s.stability <= 5 ? 100 : Math.max(
+      (48 - s.popularity) * 2.2,
+      (45 - s.stability) * 2,
+      (48 - s.popularity) * 1.1 + (45 - s.stability) * 1.4
+    );
+    if (revolution > 0 && defense >= REBEL_POWER) revolution *= 0.55;
+    const impeachment = Math.max(
+      (30 - s.media) * 2.2 + (50 - s.oligarchs) * 1.2,
+      // пресса + элиты
+      (45 - s.oligarchs) * 2.2 + (52 - s.media) * 1.1,
+      // олигархи + медиа
+      (52 - s.media + (52 - s.oligarchs) + (48 - s.bureaucracy)) * 0.9
+      // аппарат встал
+    );
+    const bankruptcy = s.treasury <= -500 ? 100 : s.treasury < 0 ? -s.treasury / 5 : Math.max(0, 120 - s.treasury) * 0.05;
     return {
-      coup: clampRisk(s.army <= 10 ? 100 : (45 - s.army) * 2.2 + (armyPower - 60) - (s.services - 50) * 0.3),
-      revolution: clampRisk(s.popularity <= 5 ? 100 : (35 - s.popularity) * 2 + (40 - s.stability) * 1.2),
-      impeachment: clampRisk((35 - s.media) * 1.5 + (35 - s.oligarchs) * 1.2 + (30 - s.bureaucracy) * 0.8),
-      bankruptcy: clampRisk(s.treasury < 0 ? -s.treasury / 5 : 0)
+      coup: clampRisk(coup),
+      revolution: clampRisk(revolution),
+      impeachment: clampRisk(impeachment),
+      bankruptcy: clampRisk(bankruptcy),
+      defend: defense >= REBEL_POWER,
+      helicopter: heli
     };
   }
 
@@ -7400,9 +7424,13 @@ input[type="range"]::-moz-range-thumb {
     }).join("");
     const r = riskHints(st);
     const risk = (v, k) => `<span class="${v >= 40 ? "risk-high" : ""}">${t("game.risk." + k)}: <b>${v}%</b></span>`;
+    const notes = [];
+    if (r.defend) notes.push(`<span class="risk-note">🛡 ${t("game.risk.repelNote")}</span>`);
+    if (r.helicopter) notes.push(`<span class="risk-note">🚁 ${t("game.risk.heliNote")}</span>`);
+    if (!notes.length && Math.max(r.coup, r.revolution, r.impeachment, r.bankruptcy) < 5) notes.push(`<span class="risk-note">${t("game.risk.calm")}</span>`);
     return `<div class="more-panel" id="more-panel">
     <div class="more-grid">${cells}</div>
-    <div class="more-risks"><span class="mr-title">${t("game.risks")}:</span>${risk(r.coup, "coup")}${risk(r.revolution, "revolution")}${risk(r.impeachment, "impeachment")}${risk(r.bankruptcy, "bankruptcy")}</div>
+    <div class="more-risks" data-testid="risks"><span class="mr-title">${t("game.risks")}:</span>${risk(r.coup, "coup")}${risk(r.revolution, "revolution")}${risk(r.impeachment, "impeachment")}${risk(r.bankruptcy, "bankruptcy")}${notes.join("")}</div>
   </div>`;
   }
   function monthReportHTML(st) {

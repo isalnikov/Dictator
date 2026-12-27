@@ -216,4 +216,33 @@ test.describe('Краевые условия (UI)', () => {
     await expect(page.locator('[data-testid="ending-title"]')).toContainText('Бегство');
     await expectNoErrors(errors);
   });
+
+  test('риски в «Ещё» меняются при изменении показателей; охрана и вертолёт дают пометки', async ({ page }) => {
+    const errors = collectErrors(page);
+    await startWithCharacter(page, 'obama', 'edge-risks');
+    await page.locator('[data-action="toggle-more"]').click();
+    const risks = page.locator('[data-testid="risks"]');
+    await expect(risks).toContainText('переворот: 0%');
+    await expect(risks).toContainText('революция: 0%');
+    await expect(risks).toContainText('пока спокойно');
+    // показатели в опасной зоне → риски растут
+    await page.evaluate(() => { const s = window.__dictator.S.game.stats; s.army = 25; s.popularity = 25; s.treasury = -250; window.__dictator.render(); });
+    const txt = await risks.innerText();
+    const num = (re, t) => Number(re.exec(t)[1]);
+    const coup = num(/переворот: (\d+)%/, txt);
+    const rev = num(/революция: (\d+)%/, txt);
+    const bank = num(/банкротство: (\d+)%/, txt);
+    expect(coup).toBeGreaterThan(20);
+    expect(rev).toBeGreaterThan(20);
+    expect(bank).toBe(50);
+    // охрана 60 + армия 50 = 110 → штурм отобьют: риск революции ниже и есть пометка
+    await page.evaluate(() => { const s = window.__dictator.S.game.stats; s.guard = 60; s.army = 50; s.popularity = 25; window.__dictator.render(); });
+    const txt2 = await risks.innerText();
+    expect(txt2).toContain('штурм дворца отобьют');
+    expect(num(/революция: (\d+)%/, txt2)).toBeLessThan(num(/революция: (\d+)%/, txt));
+    // вертолёт → пометка
+    await page.evaluate(() => { window.__dictator.S.game.flags.helicopter = true; window.__dictator.render(); });
+    await expect(risks).toContainText('вертолёт спасёт');
+    await expectNoErrors(errors);
+  });
 });
