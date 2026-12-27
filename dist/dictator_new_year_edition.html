@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#171D27">
 <meta name="description" content="DICTATOR: New Year Edition — сатирическая ретро-стратегия: выбери президента и продержись у власти как можно дольше.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DICTATOR">
+<meta name="format-detection" content="telephone=no">
 <title>DICTATOR: New Year Edition</title>
 <style>
 /* ===== tokens.css ===== */
@@ -51,15 +57,23 @@
 /* ===== База ===== */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+  overflow-x: hidden;
+}
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   background:
     radial-gradient(1100px 520px at 50% -10%, #22303f 0%, rgba(23, 29, 39, 0) 62%),
     var(--bg);
   color: var(--text);
   font: 15px/1.45 var(--font-body);
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  overflow-x: hidden;
 }
 #app { min-height: 100vh; }
 
@@ -78,7 +92,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 .shell { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
-.screen { min-height: 100vh; display: flex; flex-direction: column; }
+.screen { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 
 .mono { font-family: var(--font-mono); }
 .muted { color: var(--muted); }
@@ -212,6 +226,7 @@ kbd {
   color: var(--text); text-align: center;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+.sel-name.is-long { font-size: 8.5px; letter-spacing: -0.01em; }
 .sel-card.is-active { border-color: var(--gold-2); box-shadow: 0 0 0 2px var(--gold); }
 .sel-card.is-picking { animation: pickFlash .42s ease; border-color: var(--gold-2); }
 @keyframes pickFlash {
@@ -253,10 +268,10 @@ kbd {
   padding: 10px 0 12px; border-bottom: 2px solid var(--border); margin-bottom: 12px;
 }
 .tb-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+/* Флаг Республики Ритимбания — шуточный «банановый» (сине-бело-синие полосы + банан) */
 .emblem {
-  width: 34px; height: 34px; flex-shrink: 0; border: 2px solid var(--gold); border-radius: 3px;
-  background: linear-gradient(180deg, #2b7a4b 0 33%, #e8e1d2 33% 66%, #b8433d 66% 100%);
-  image-rendering: pixelated;
+  width: 38px; height: 27px; flex-shrink: 0; border: 2px solid var(--gold); border-radius: 2px;
+  background: var(--panel-2); image-rendering: pixelated; object-fit: cover;
 }
 .tb-country b {
   display: block; font: 700 14px/1.2 var(--font-mono); letter-spacing: .06em;
@@ -616,7 +631,39 @@ input[type="range"]::-moz-range-thumb {
 @keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
 /* ===== responsive.css ===== */
-/* ===== Адаптивность ===== */
+/* ===== Адаптивность и iPhone (16 Pro Max: 440×956 @3x, Dynamic Island, safe-area) ===== */
+
+/* Safe areas: отступы от «острова» и полоски home indicator */
+.shell {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+.select {
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+}
+.sel-head {
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.sel-body {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.ending {
+  padding-top: calc(26px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.toast { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+.modal {
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px))
+           max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+
 @media (max-width: 980px) {
   .layout { grid-template-columns: 1fr; }
   .side-col { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
@@ -626,7 +673,11 @@ input[type="range"]::-moz-range-thumb {
 }
 
 @media (max-width: 720px) {
-  .shell { padding: 0 12px; }
+  .shell {
+    padding-left: max(12px, env(safe-area-inset-left, 0px));
+    padding-right: max(12px, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
   .topbar { flex-wrap: wrap; gap: 8px 10px; padding: 8px 0 10px; }
   .tb-left { order: 1; }
   .tb-actions { order: 2; margin-left: auto; }
@@ -635,7 +686,7 @@ input[type="range"]::-moz-range-thumb {
   .tb-country b { font-size: 12.5px; }
 
   .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .chip-more { grid-column: 1 / -1; min-height: 40px; }
+  .chip-more { grid-column: 1 / -1; min-height: 44px; }
   .chip .chip-value { font-size: 18px; }
   .more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
@@ -648,11 +699,11 @@ input[type="range"]::-moz-range-thumb {
   .option { padding: 10px; }
   .opt-label { font-size: 15px; }
 
-  .ending { padding: 18px 12px 30px; }
+  .ending { padding: 18px 12px 30px; padding-top: calc(18px + env(safe-area-inset-top, 0px)); padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); }
   .ending-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-  .sel-head { padding: 0 12px; }
-  .sel-body { padding: 2px 10px 0; }
+  .sel-head { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  .sel-body { padding: 2px 10px 0; padding-left: max(10px, env(safe-area-inset-left, 0px)); padding-right: max(10px, env(safe-area-inset-right, 0px)); }
   .sel-grid { gap: 7px; width: min(520px, 100%); }
   .sel-card { padding: 4px 4px 5px; gap: 4px; }
   .sel-name { font-size: 9px; letter-spacing: .02em; }
@@ -662,16 +713,82 @@ input[type="range"]::-moz-range-thumb {
   .sel-hint { display: none; }
 }
 
+/* iPhone 16 Pro Max и другие крупные телефоны (≤ 520 CSS px) */
+@media (max-width: 520px) {
+  .topbar { padding-top: 6px; }
+  .emblem { width: 34px; height: 24px; }
+  .tb-ruler img { width: 40px; height: 40px; }
+  .chips { gap: 6px; }
+  .chip { padding: 8px 9px; }
+  .chip .chip-label { font-size: 9.5px; }
+
+  /* Крупные тап-таргеты */
+  .btn { min-height: 48px; }
+  .btn-sm { min-height: 42px; }
+  .icon-btn { width: 46px; height: 46px; }
+  .option { min-height: 58px; padding: 12px; gap: 10px; }
+  .opt-label { font-size: 16px; line-height: 1.25; }
+  .opt-hint { font-size: 13px; }
+  .option .opt-key { width: 30px; height: 30px; font-size: 14px; }
+  .ability-btn { min-height: 56px; padding: 12px; }
+  .ability-btn .ab-icon { width: 34px; height: 34px; }
+  .fac-row { padding: 5px 0; }
+  .fac-name { font-size: 14px; }
+  .fac-bar { height: 6px; }
+
+  /* Экран выбора: компактная сетка 4×4, крупные карточки-кнопки */
+  .sel-head { padding-top: 2px; }
+  .logo-main { font-size: 28px; }
+  .sel-title { margin: 8px 0 10px; letter-spacing: .08em; }
+  .sel-grid { gap: 8px; width: min(424px, 100%); }
+  .sel-card { padding: 4px 4px 6px; gap: 5px; }
+  .sel-name { font-size: 10px; letter-spacing: 0; }
+  .sel-plate { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 10px; }
+  .plate-info { min-height: 38px; }
+  .plate-actions { width: 100%; }
+  .plate-actions .btn { width: 100%; }
+
+  .month-report { font-size: 12px; padding: 8px 10px; gap: 4px 10px; }
+  .newspaper { padding: 9px 10px; }
+  .np-head { font-size: 11px; }
+  .delta-chip { font-size: 11.5px; padding: 5px 8px; }
+
+  /* Настройки: удобные переключатели и слайдеры */
+  .modal-card { padding: 16px 14px; }
+  .setting-row { padding: 12px 0; flex-wrap: wrap; }
+  .setting-row .setting-controls { gap: 10px; }
+  .toggle { min-height: 44px; min-width: 72px; font-size: 12px; }
+  input[type="range"] { width: 150px; height: 6px; }
+  input[type="range"]::-webkit-slider-thumb { width: 28px; height: 28px; }
+  input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; }
+  .menu-list .btn { min-height: 50px; }
+
+  .ending h1 { font-size: clamp(26px, 8vw, 36px); }
+  .ending-reason { font-size: 13px; }
+  .ending-stats { gap: 6px; }
+  .es-cell { padding: 9px 10px; }
+  .es-value { font-size: 17px; }
+  .ending-actions .btn { flex: 1 1 100%; }
+  .scores li { flex-wrap: wrap; gap: 2px 8px; }
+  .scores li .sc-meta { flex-basis: 100%; padding-left: 32px; }
+  .scores li .sc-score { margin-left: auto; }
+}
+
+/* Короткие экраны Safari (440×763 — видимая область с адресной строкой): выбор помещается без прокрутки */
+@media (max-width: 520px) and (max-height: 820px) {
+  .select { padding-top: calc(6px + env(safe-area-inset-top, 0px)); }
+  .sel-title { margin: 4px 0 8px; font-size: 13px; }
+  .sel-grid { width: min(392px, 100%); gap: 7px; }
+  .sel-name { font-size: 9px; }
+  .sel-plate { margin-top: 8px; padding: 7px 10px; }
+  .sel-hint { display: none; }
+}
+
 @media (max-width: 420px) {
   .logo-main { font-size: 26px; }
-  .sel-title { letter-spacing: .07em; margin: 8px 0 10px; }
+  .sel-title { letter-spacing: .07em; }
   .sel-grid { gap: 6px; }
   .sel-name { font-size: 8.5px; }
-  .chips { gap: 6px; }
-  .chip { padding: 7px 8px; }
-  .chip .chip-label { font-size: 9px; }
-  .option .opt-key { width: 24px; height: 24px; font-size: 12px; }
-  .ending-actions .btn { flex: 1 1 100%; }
 }
 
 @media (max-height: 760px) and (min-width: 721px) {
@@ -680,6 +797,20 @@ input[type="range"]::-moz-range-thumb {
   .sel-grid { width: min(540px, 100%); }
   .sel-plate { margin-top: 10px; min-height: 58px; }
   .sel-hint { display: none; }
+}
+
+/* Тач-устройства: без «залипающего» hover и случайного зума по двойному тапу */
+@media (hover: none) {
+  .sel-card:hover { transform: none; box-shadow: none; border-color: var(--border); }
+  .sel-card.is-active { transform: none; border-color: var(--gold-2); box-shadow: 0 0 0 2px var(--gold); }
+  .sel-card.is-active:hover { border-color: var(--gold-2); box-shadow: 0 0 0 2px var(--gold); }
+  .btn:hover { border-color: var(--border-2); background: var(--panel-2); }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold-2); }
+  .icon-btn:hover { border-color: var(--border); background: var(--panel); }
+  .chip-more:hover { border-color: var(--border); background: var(--panel); }
+  .option:hover { border-color: var(--border-2); background: var(--panel-2); }
+  .ability-btn:hover:not(:disabled) { background: rgba(155, 131, 184, .1); }
+  .toggle:hover { border-color: var(--border-2); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1021,7 +1152,7 @@ input[type="range"]::-moz-range-thumb {
     "app.country": "Республика Ритимбания",
     // Выбор персонажа
     "select.prompt": "Выбери, кто будет править страной",
-    "select.hint": "Наведи на портрет — клик запускает игру",
+    "select.hint": "Нажми на портрет — игра начнётся сразу",
     "select.randomName": "Случайный президент",
     "select.randomTitle": "Судьба решит за тебя",
     "select.randomShort": "Случайный",
@@ -1991,7 +2122,7 @@ input[type="range"]::-moz-range-thumb {
       cooldown: 10,
       minMonth: 4,
       title: "Губернатор перевёл область в другое время",
-      text: "Глава северной области в одностороннем порядке перевёл регион на «экономически выгодное время»: сдвинул стрелки на два часа, а конец рабочего дня оставил прежним. Теперь область официально работает на два часа дольше, а федеральные ведомства не успевают ни позвонить, ни пожаловаться.",
+      text: "Глава северной области в одностороннем порядке перевёл регион на «экономически выгодное время»: сдвинул стрелки на два часа, а конец рабочего дня оставил прежним. Теперь область работает на два часа дольше, а федеральные ведомства не успевают ни позвонить, ни пожаловаться.",
       options: [
         {
           label: "Признать местное время",
@@ -2249,7 +2380,7 @@ input[type="range"]::-moz-range-thumb {
           hint: "Дорого, но народ рад",
           effects: { treasury: -80, popularity: 8, inflation: 1 },
           result: "Пенсии проиндексировали. Пенсионеры впервые за год улыбнулись, а Минфин напечатал пресс-релиз об «ответственном подходе».",
-          delayed: [{ in: 3, effects: { inflation: 2, popularity: -2 }, text: "Индексация подкормила инфляцию: через месяц цены догнали пенсии и перегнали их." }]
+          delayed: [{ in: 3, effects: { inflation: 2, popularity: -2 }, text: "Индексация подкормила инфляцию: через три месяца цены догнали пенсии и перегнали их." }]
         },
         {
           label: "Обещать в следующем году",
@@ -2261,7 +2392,7 @@ input[type="range"]::-moz-range-thumb {
           label: "Поднять пенсионный возраст",
           hint: "Экономия десятилетия",
           effects: { popularity: -8, economy: 4, treasury: 40 },
-          result: "Пенсионный возраст подняли. Госстат зафиксировал рекорд активной долгожительства: люди работают вопреки всему — и особенно после.",
+          result: "Пенсионный возраст подняли. Госстат зафиксировал рекорд активного долголетия: люди работают вопреки всему — и особенно после.",
           delayed: [{ in: 6, effects: { popularity: -3, stability: -2 }, text: "Терпение пенсионеров лопнуло: рекорд долгожительства не отражается в рейтингах." }]
         }
       ]
@@ -2276,20 +2407,20 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Принять сделку",
           hint: "Казна рада, закон — тоже, но свой",
-          effects: { treasury: 120, oligarchs: 8, corruption: 4 },
+          effects: { treasury: 120, oligarchs: 8, corruption: 4, reputation: -4 },
           result: "Казна пополнилась. Олигарх получил амнистию и портрет в холле министерства — «в знак благодарности».",
           delayed: [{ in: 4, effects: { oligarchs: 5, corruption: 2 }, text: "Олигарх начал диктовать поправки к налоговому кодексу. Кодекс терпеливо записывают." }]
         },
         {
           label: "Отказаться публично",
           hint: "Принципиально и громко",
-          effects: { popularity: 6, oligarchs: -6, treasury: -20 },
+          effects: { popularity: 6, oligarchs: -6, treasury: -25 },
           result: "Вы отказали на камеру. Народ поаплодировал, олигарх провёл закрытое совещание. Итог совещания — коммерческая тайна."
         },
         {
           label: "Договориться тихо",
           hint: "Без портретов и без скандалов",
-          effects: { treasury: 30, oligarchs: 4, corruption: 3 },
+          effects: { treasury: 30, oligarchs: 4, corruption: 2, popularity: 3 },
           result: "Сделка прошла без шума. Журналисты узнали о ней только из аудированной отчётности — и то через год."
         }
       ]
@@ -2314,7 +2445,8 @@ input[type="range"]::-moz-range-thumb {
           label: "Экспортировать всё",
           hint: "Валюта сейчас, хлеб потом",
           effects: { treasury: 60, economy: 4, reputation: -4 },
-          result: "Зерно ушло за границу. Мировые цены обвалились, отечественные пекарни вздохнули. Торговый баланс — стихи."
+          result: "Зерно ушло за границу. Мировые цены обвалились, отечественные пекарни вздохнули. Торговый баланс — стихи.",
+          delayed: [{ in: 4, effects: { popularity: -5, inflation: 2 }, text: "Экспортированное зерно уехало вместе с хлебом: буханки стали меньше, очереди — длиннее." }]
         },
         {
           label: "Утопить излишки",
@@ -2334,7 +2466,7 @@ input[type="range"]::-moz-range-thumb {
       text: "Министерство энергетики предлагает поднять тарифы на 40% «ради модернизации». Граждане предлагают вернуть министерство в девятнадцатый век. Компромисс не найден: стороны заняли позиции и смотрят друг на друга через парламент.",
       options: [
         {
-          label: "Поднять тарифы",
+          label: "Поднять тарифы ЖКХ",
           hint: "Модернизация ждёт денег",
           effects: { treasury: 90, popularity: -9, stability: -4 },
           result: "Тарифы подняли. Модернизация началась — с новых счётчиков и старых труб. Счётчики, правда, новее.",
@@ -2377,7 +2509,7 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Продать права соседям",
           hint: "Пусть строят сами",
-          effects: { treasury: 70, reputation: -3, eu: 4 },
+          effects: { treasury: 70, reputation: -5, eu: 5, oligarchs: -4 },
           result: "Соседи выкупили право строить мост в никуда. По крайней мере теперь в никуда ведут их деньги."
         }
       ]
@@ -2404,7 +2536,7 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Объявить прозрачные торги",
           hint: "Честно — значит дороже",
-          effects: { treasury: 65, oligarchs: -4, corruption: -2, reputation: 3 },
+          effects: { treasury: 65, oligarchs: -4, corruption: -2, reputation: 3, bureaucracy: -4 },
           result: "Прозрачный аукцион принёс больше, чем ожидали. Олигархи возмущены, бюджет доволен, пресса — в недоумении.",
           delayed: [{ in: 5, effects: { treasury: 30 }, text: "Победитель аукциона начал платить дивиденды раньше обещанного. Так бывает, когда всё честно." }]
         }
@@ -2421,7 +2553,7 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Поднять ставку",
           hint: "Вкладчиков спасём",
-          effects: { economy: 4, popularity: -4, treasury: 20 },
+          effects: { economy: 4, popularity: -4, treasury: 25 },
           result: "Ставку подняли. Вкладчики обрадовались, остальные возмущены: хотя бы какой-то процент растёт — хоть цифры."
         },
         {
@@ -2478,22 +2610,22 @@ input[type="range"]::-moz-range-thumb {
       text: "Минфин предлагает амнистию: «Верните деньги из-под матраса, мы не спросим, откуда они». Матрасы страны заметно загрустили от вернувшейся наличности.",
       options: [
         {
-          label: "Объявить амнистию",
+          label: "Провести налоговую амнистию",
           hint: "Казна рада, совесть — помалкивает",
-          effects: { treasury: 90, corruption: -2, oligarchs: 5, reputation: -3 },
+          effects: { treasury: 90, corruption: -2, oligarchs: 5, reputation: -5 },
           result: "Амнистия сработала: деньги вернулись, вопросы не задавались. Только один матрас оказался тяжелей ожидаемого.",
           delayed: [{ in: 4, effects: { oligarchs: 4 }, text: "Гости амнистии получили бонус: налоговые каникулы «для вернувшихся»." }]
         },
         {
           label: "Отказаться на принцип",
           hint: "Репутация дороже",
-          effects: { treasury: -15, reputation: 4, popularity: 2 },
+          effects: { treasury: -25, reputation: 4, popularity: 4 },
           result: "Вы отказались от амнистии на принцип. Принцип стоил казне денег, но принёс уважение — в узких кругах."
         },
         {
           label: "Амнистия только для «своих»",
           hint: "Выборочно, но честно... по-своему",
-          effects: { treasury: 30, corruption: 6, popularity: -5, oligarchs: 3 },
+          effects: { treasury: 30, corruption: 6, popularity: -5, oligarchs: 3, economy: 4 },
           result: "Амнистию провели в выборочном режиме: свои вернули деньги, остальные — очереди и обиды."
         }
       ]
@@ -2511,7 +2643,7 @@ input[type="range"]::-moz-range-thumb {
           label: "Ввести обязательный ГОСТ",
           hint: "Свой, зато родной",
           effects: { economy: -3, popularity: -4, media: 3, bureaucracy: 4 },
-          result: "ГОСТ на «сыр» приняли. «Продукт» стал мягче оригинала и дороже. Бюрократия довольна, сыры — тем более."
+          result: "ГОСТ на «сыр» приняли. «Продукт» стал мягче оригинала и дороже. Бюрократия довольна, сыровары — тем более."
         },
         {
           label: "Тихо разрешить импорт",
@@ -2522,7 +2654,7 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Создать комиссию",
           hint: "Комиссия уже работает",
-          effects: { bureaucracy: 5, treasury: -20, popularity: -2 },
+          effects: { bureaucracy: 5, treasury: -25, popularity: -4 },
           result: "Комиссию по сыровому суверенитету создали. Первое заседание — через два года. Сыр тем временем созрел где-то ещё."
         }
       ]
@@ -2545,14 +2677,15 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Оставить на бумаге",
           hint: "Бумага не врёт... иногда",
-          effects: { corruption: 3, bureaucracy: -3, treasury: 10 },
+          effects: { corruption: 4, bureaucracy: -4, treasury: 25 },
           result: "Цифровизацию отложили «до лучших времён». Бумажная волокита продолжилась — с угольным копирочным листом и душой."
         },
         {
           label: "Отдать на аутсорс",
           hint: "Пусть цифру делают другие",
-          effects: { treasury: -70, reputation: -2, bureaucracy: -3 },
-          result: "Закупки отдали на аутсорс. Исполнитель рапортует об отличном блокчейне, но чулан остался чуланом — по договору."
+          effects: { treasury: -40, media: 4, economy: 2, bureaucracy: -4 },
+          result: "Закупки отдали на аутсорс. Министерству рапортуют об отличном блокчейне, а бюрократы впервые за карьеру остались без папок.",
+          delayed: [{ in: 4, effects: { corruption: 4, treasury: -30 }, text: "Исполнитель исчез вместе с чуланом: блокчейн, серверы и заявка на бюджет ушли вместе с ним." }]
         }
       ]
     },
@@ -2562,7 +2695,7 @@ input[type="range"]::-moz-range-thumb {
       weight: 1.4,
       cond: (s) => s.stats.oligarchs > 55,
       title: "Олигарх хочет платить криптой",
-      text: "Один из олигархов предложил платить налоги в собственной криптовалюте «ОлигоКоин». Курс растёт только когда он твитит. Минфин уже обсуждает государственную биржу и штат переводчиков с языка успеха.",
+      text: "Один из олигархов предложил платить налоги в собственной криптовалюте «ОлигоКоин». Курс растёт, только когда он твитит. Минфин уже обсуждает государственную биржу и штат переводчиков с языка успеха.",
       options: [
         {
           label: "Разрешить уплату",
@@ -2580,7 +2713,7 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Обложить ОлигоКоин",
           hint: "Налог на национальную валюту",
-          effects: { treasury: 40, oligarchs: -3, inflation: 1 },
+          effects: { treasury: 45, oligarchs: -4, inflation: 1, corruption: -1 },
           result: "Налог на национальную криптовалюту одобрили. Олигарх сердит, бюджет доволен, экономисты — в недоумении."
         }
       ]
@@ -2592,12 +2725,12 @@ input[type="range"]::-moz-range-thumb {
       minMonth: 3,
       art: "globe",
       title: "Инвестор хочет казино",
-      text: "Иностранный инвестор предлагает построить технопарк... или казино — «что выгоднее». Детали туманны, зато деньги настоящие. Инвестор обещает «максимальную выгоду для обеих сторон».",
+      text: "Иностранный инвестор предлагает построить технопарк… или казино — «что выгоднее». Детали туманны, зато деньги настоящие. Инвестор обещает «максимальную выгоду для обеих сторон».",
       options: [
         {
           label: "Построить технопарк",
           hint: "Чипы и надежды",
-          effects: { treasury: 50, economy: 4, reputation: 3, usa: 4 },
+          effects: { treasury: 25, economy: 4, usa: 5, popularity: -4 },
           result: "Технопарк заложил фундамент. Инвесторы привезли чипы, местные — надежды. Надежды, впрочем, не масштабируются.",
           delayed: [{ in: 6, effects: { economy: 4 }, text: "Технопарк выпустил первую «ритимбанскую кремниевую дощечку». Это дощечка, но всё же своя." }]
         },
@@ -2610,8 +2743,8 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Отказать вежливо",
           hint: "Дружба важнее",
-          effects: { reputation: 3, treasury: -10, oligarchs: -3 },
-          result: "Инвестора вежливо отпросили: «мы остаёмся друзьями». Местный олигарх тем временем начал строить своё казино."
+          effects: { reputation: 5, popularity: 3, treasury: -25, oligarchs: -3 },
+          result: "Инвестору вежливо отказали: «мы остаёмся друзьями». Местный олигарх тем временем начал строить своё казино."
         }
       ]
     },
@@ -2621,8 +2754,8 @@ input[type="range"]::-moz-range-thumb {
       weight: 1.8,
       severe: true,
       cond: (s) => s.stats.treasury < -120,
-      title: "Кредиторы требуют долг",
-      text: "Кредиторы потребовали вернуть займ. Минфин предложил «дружественную реструктуризацию»: отдать им порт, железную дорогу и портрет президента. Портрет — не из альбома.",
+      title: "Кредиторы требуют вернуть долг",
+      text: "Кредиторы потребовали вернуть заём. Минфин предложил «дружественную реструктуризацию»: отдать им порт, железную дорогу и портрет президента. Портрет — не из альбома.",
       options: [
         {
           label: "Отдать активы",
@@ -2633,7 +2766,7 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Объявить мораторий",
           hint: "Временно и до времени",
-          effects: { treasury: 20, reputation: -5, economy: 2 },
+          effects: { treasury: 25, reputation: -5, economy: 4 },
           result: "Мораторий объявили. Кредиторы ворчат, бюджет дышит. Международные рейтинги опустили взгляд в пол."
         },
         {
@@ -3021,7 +3154,7 @@ input[type="range"]::-moz-range-thumb {
       type: "absurd",
       weight: 1.3,
       title: "Коты чиновников устроились на госслужбу",
-      text: "Начальники управлений принесли на работу котов «для атмосферы» — и те сразу заняли ставки: один сидел на сканере, второй мурчал госконтракты. Профсоюз котов требует собственный профсоюз.",
+      text: "Начальники управлений принесли на работу котов «для атмосферы» — и те сразу заняли ставки: один сидел на сканере, второй мурчал госконтракты. Коты требуют собственный профсоюз.",
       options: [
         {
           label: "Легализовать котов",
@@ -3033,14 +3166,14 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Уволить котов",
           hint: "Чиновники в шоке",
-          effects: { bureaucracy: -6, popularity: -3, treasury: 10 },
+          effects: { bureaucracy: -6, popularity: -3, treasury: 25 },
           result: "Котов уволили. Начальники принесли собак «для сравнения». Ситуация осталась под контролем — с чьей-то точки зрения."
         },
         {
           label: "Конкурс на вакансию кота",
           hint: "Демократия среди пушистых",
           effects: { bureaucracy: 3, media: 4, corruption: 2 },
-          result: "На место кот-консультанта подали заявки двенадцать котов из разных управлений. Победитель сел на нужную папку — и стал единственным, кто её читает."
+          result: "На место кота-консультанта подали заявки двенадцать котов из разных управлений. Победитель сел на нужную папку — и стал единственным, кто её читает."
         }
       ]
     },
@@ -3052,7 +3185,7 @@ input[type="range"]::-moz-range-thumb {
       minMonth: 6,
       art: "globe",
       title: "Над Ритимбой завис НЛО",
-      text: "Над столицей три часа висел светящийся объект. ВВС подняли перехватчиков, министерство готовило заявление. НЛО, по предварительной оценке, «дружественной цивилизации».",
+      text: "Над столицей три часа висел светящийся объект. ВВС подняли перехватчиков, министерство готовило заявление. НЛО, по предварительной оценке, принадлежит «дружественной цивилизации».",
       options: [
         {
           label: "Объявить НЛО своим",
@@ -3063,7 +3196,7 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Пригласить к инвестициям",
           hint: "Дружба межгалактическая",
-          effects: { treasury: 60, reputation: 5, usa: -4 },
+          effects: { treasury: 60, reputation: 5, usa: -7, media: -4 },
           result: "Пришельцы вложились в ритимбанские облигации. Доходность обещали в межгалактической дружбе, договор прислали телепортом.",
           delayed: [{ in: 5, effects: { treasury: 40, reputation: 3 }, text: "Пришельцы вернулись с «дисконтом для своих» — и с отзывом о работе министерства." }]
         },
@@ -3081,7 +3214,7 @@ input[type="range"]::-moz-range-thumb {
       weight: 1,
       minMonth: 6,
       title: "В июне выпал снег",
-      text: "Среди июня выпал снег. Гидрометцентр назвал это «несанкционированным климатическим мнением». Фермеры растеряны, дети счастливы, астрологи требуют повышения жалованья.",
+      text: "В середине июня выпал снег. Гидрометцентр назвал это «несанкционированным климатическим мнением». Фермеры растеряны, дети счастливы, астрологи требуют повышения жалованья.",
       options: [
         {
           label: "Винить соседей",
@@ -3092,7 +3225,7 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Объявить праздником",
           hint: "Снежный понедельник",
-          effects: { treasury: -25, popularity: 6, stability: 2 },
+          effects: { treasury: -25, popularity: 6, stability: 4 },
           result: "«Снежницу» объявили выходным. Страна с радостью расчистила сугробы. Бюджет с грустью расчистил счёт."
         },
         {
@@ -3110,24 +3243,24 @@ input[type="range"]::-moz-range-thumb {
       weight: 1.2,
       art: "palace",
       title: "Комитет хочет памятник",
-      text: "Общественный комитет предложил поставить вам памятник: бронзовый, всадником, но без коня — «во избежание вопросов к инфраструктуре». Рост — семь метров с поднятой рукой.",
+      text: "Общественный комитет предложил поставить вам памятник: бронзовый всадник — но без коня, «во избежание вопросов к инфраструктуре». Рост — семь метров с поднятой рукой.",
       options: [
         {
           label: "Построить",
           hint: "Бронза вечна",
           effects: { treasury: -90, popularity: 4, media: 3, oligarchs: 4 },
           result: "Памятник поставили. Коня не стало — зато появился постамент с табличкой «здесь была идея».",
-          delayed: [{ in: 4, effects: { treasury: -20 }, text: "Памятник решили позолотить: комитет «немного уточнил смету», но в сторону величия." }]
+          delayed: [{ in: 4, effects: { treasury: -25 }, text: "Памятник решили позолотить: комитет «немного уточнил смету», но в сторону величия." }]
         },
         {
           label: "Отдать под парк",
           hint: "Лавочки важнее",
-          effects: { popularity: 5, treasury: 20, oligarchs: -3 },
+          effects: { popularity: 5, treasury: 25, oligarchs: -4 },
           result: "На месте памятника разбили парк. Комитет оскорблён, граждане довольны. Скамейки — без портретов, зато с тенями."
         },
         {
           label: "Сделать интерактивным",
-          hint: "Технологии мира",
+          hint: "Технологии будущего",
           effects: { treasury: -60, popularity: 6, corruption: 3, media: 4 },
           result: "Памятник сделали интерактивным: на кнопку — кивок, на кнопку-2 — поклон. Дети использовали его как батут. Рейтинг — стабилен."
         }
@@ -3186,7 +3319,7 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Нанять на полставки",
           hint: "Согласованно и потихоньку",
-          effects: { treasury: -20, bureaucracy: 3, media: 2 },
+          effects: { treasury: -25, bureaucracy: 3, media: 4 },
           result: "Гадалок наняли консультантами. Прогнозы теперь согласуют: сначала завотделом, потом — высшие силы."
         }
       ]
@@ -3197,7 +3330,7 @@ input[type="range"]::-moz-range-thumb {
       weight: 1.2,
       art: "lab",
       title: "Роботы-бюрократы забастовали",
-      text: "Министерство испытало роботов-бюрократа: те штампуют быстрее и не пьют чай. Но роботы тут же оптимизировали министерство — вместе с начальниками. Теперь они требуют «условия службы».",
+      text: "Министерство испытало роботов-бюрократов: те штампуют быстрее и не пьют чай. Но роботы тут же оптимизировали министерство — вместе с начальниками. Теперь они требуют «условий службы».",
       options: [
         {
           label: "Оставить роботов",
@@ -3215,7 +3348,7 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Оставить половину",
           hint: "Баланс человека и машины",
-          effects: { economy: 2, bureaucracy: 2, treasury: -10 },
+          effects: { economy: 4, bureaucracy: 4, treasury: -25 },
           result: "Персонал разделили: роботы штампуют, люди кивают. Производительность выросла, человечность — ушла в архив."
         }
       ]
@@ -3243,7 +3376,7 @@ input[type="range"]::-moz-range-thumb {
         },
         {
           label: "Устроить лотерею ёлок",
-          hint: "Ёлка каждой семье",
+          hint: "Пусть решит лотерея",
           effects: { treasury: -30, popularity: 4, corruption: 2 },
           result: "Гослотерею новогодних ёлок объявили. Победитель получил ель, подрядчик — контракт. Ель, кстати, была живая. Пока.",
           delayed: [{ in: 4, effects: { corruption: 2 }, text: "Лотерея выявила: половина ёлок у подрядчика — пластиковые. «Для долговечности», — объяснили." }]
@@ -3302,7 +3435,7 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Продать данные аналитикам",
           hint: "Монетизация заботы",
-          effects: { treasury: 50, reputation: -6, china: -4 },
+          effects: { treasury: 50, reputation: -6, china: -5 },
           result: "Данные о температуре граждан продали зарубежным аналитикам. Казна пополнилась, репутация — потерялась. Зато теперь точно известно, кто где чихает."
         }
       ]
@@ -3353,7 +3486,7 @@ input[type="range"]::-moz-range-thumb {
           label: "Провести честно",
           hint: "Рискованно, но уважительно",
           effects: { reputation: 5, stability: -3, popularity: -2 },
-          result: "Референдум провели честно: вопрос уточнили, очереди организовали. Итог — 51% «за». Дискуссии продолжятся до сих пор.",
+          result: "Референдум провели честно: вопрос уточнили, очереди организовали. Итог — 51% «за». Дискуссии продолжаются до сих пор.",
           delayed: [{ in: 6, effects: { stability: 3 }, text: "Честный референдум укрепил доверие — неожиданно для всех, включая министерство." }]
         },
         {
@@ -3381,7 +3514,7 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Оставить сны в покое",
           hint: "Пусть снятся каникулы",
-          effects: { popularity: 4, treasury: 10, media: -2 },
+          effects: { popularity: 4, treasury: 25, media: -4 },
           result: "Министерство оставило сны в покое. Люди снова видят во сне отпуска и моря. Министерство сна потеряло лицо, но сохранило бюджет."
         },
         {
@@ -3905,20 +4038,20 @@ input[type="range"]::-moz-range-thumb {
       cond: (s) => s.stats.media < 40,
       art: "press",
       title: "Бин вышел к прессе",
-      text: "Мистер Бин должен был зачитать программу реформ, но вместо речи час извинялся перед стулом и показывал, как завязывает галстук. Пресса замерла, аппарат в недоумении, а телетекторы спорят: протест это или перформанс.",
+      text: "Мистер Бин должен был зачитать программу реформ, но вместо речи час извинялся перед стулом и показывал, как завязывает галстук. Пресса замерла, аппарат в недоумении, а ток-шоу спорят: протест это или перформанс.",
       options: [
         {
           label: "Объяснить всё пантомимой",
           hint: "Новый язык дипломатии",
           effects: { popularity: 6, media: 5, reputation: -3 },
-          result: "Пантомима разошлась по всем каналам. Иностранные дипломаты разгадывали жесты четыре дня, но признались: понятнее не было никто, зато смешно — всем.",
+          result: "Пантомима разошлась по всем каналам. Иностранные дипломаты разгадывали жесты четыре дня, но признались: понятнее не было никого, зато смешно — всем.",
           delayed: [{ in: 3, effects: { reputation: 4 }, text: "Иностранные СМИ назвали «пантомиму дипломатии» шедевром невербальных переговоров." }]
         },
         {
           label: "Обвинить переводчиков",
           hint: "Классика жанра",
           effects: { media: -4, bureaucracy: 3, reputation: -4 },
-          result: "Двоих переводчиков уволили, одного повысили. Программа реформ так и не прозвучала, зато аппарат усвоил урок: виноваты всегда другие."
+          result: "Переводчиков уволили, одного — повысили. Программа реформ так и не прозвучала, зато аппарат усвоил урок: виноваты всегда другие."
         },
         {
           label: "Заявить, что так и задумано",
@@ -3939,17 +4072,17 @@ input[type="range"]::-moz-range-thumb {
       text: "Тянувшись за сэндвичем, Мистер Бин задел не ту кнопку — и на орбиту ушёл первый в истории страны президентский спутник «Бортик-1». Он кружит над Землёй и вежливо мигает фонариком.",
       options: [
         {
-          label: "Назвать спутник в свою честь",
+          label: "Оставить спутнику имя «Бортик-1»",
           hint: "Популярность растёт сама",
           effects: { popularity: 8, media: 6, treasury: -40 },
-          result: "«Бортик-1» прославил страну: его видно невооружённым глазом, а фамилию президента печатают с ударением. Не на том слоге, зато заметно."
+          result: "«Бортик-1» прославил Ритимбанию: спутник видно невооружённым глазом, а в газетах шутят, что президент тоже добился имени."
         },
         {
           label: "Списать спутник как метеорологический",
           hint: "Никто ничего не заметит",
           effects: { treasury: 30, stability: -3, reputation: -5 },
-          result: "Спутник внезапно стал «метеорологическим». Синоптики недовольны: с орбиты он показывал только мигалку.",
-          delayed: [{ in: 4, effects: { media: -4, reputation: -3 }, text: "Журналисты расшифровали сигналы «Бортика-1»: там пела народная. Скандал не утихал неделями." }]
+          result: "Спутник внезапно стал «метеорологическим» и его сдали в аренду: данные — синоптикам, страховка — всем, кто помнит про сэндвич. Те недовольны: с орбиты он показывал только мигалку.",
+          delayed: [{ in: 4, effects: { media: -4, reputation: -3 }, text: "Журналисты расшифровали сигналы «Бортика-1»: там пела народная песня. Скандал не утихал неделями." }]
         },
         {
           label: "Отдать спутник школьникам",
@@ -3984,10 +4117,10 @@ input[type="range"]::-moz-range-thumb {
         },
         {
           label: "Открыть болотный экотуризм",
-          hint: "Компромисс с мостками",
-          effects: { treasury: 45, economy: 5, oligarchs: -3, popularity: 3 },
-          result: "Мостки через топи открылись для гостей: экскурсия «Тропы великого огра» приняла первых туристов.",
-          delayed: [{ in: 4, effects: { popularity: 5, treasury: 30 }, text: "Туристы со всей страны платят за «Тропы великого огра». Болото официально окупилось." }]
+          hint: "Сейчас туристы, потом разгребать",
+          effects: { treasury: 40, economy: -3, oligarchs: -8, popularity: 2 },
+          result: "Мостки через топи открылись для гостей: экскурсия «Тропы великого огра» приняла первых туристов. Элиты бурчат: мостки шире, чем обещали.",
+          delayed: [{ in: 4, effects: { popularity: 5, treasury: -25 }, text: "Поток туристов разметал мостки и заповедную тишину: казна латает тропы, элиты подают жалобы." }]
         }
       ]
     },
@@ -4002,9 +4135,9 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Дать землю и домики",
           hint: "Огры не обидят",
-          effects: { popularity: 7, treasury: -50, economy: 4, reputation: 5 },
+          effects: { popularity: 6, economy: 3, reputation: 4, oligarchs: -4, treasury: -50 },
           result: "Поросёнки построили дома из соломы, веток и кирпича — по очереди. Волк записался в паспортный стол: сам принимает, сам штампует.",
-          delayed: [{ in: 6, effects: { economy: 5, reputation: 3 }, text: "Избы сказочных беженцев стали главными atrakциями болотных экскурсий. Сказка ожилась в прямом смысле." }]
+          delayed: [{ in: 6, effects: { economy: 4, stability: -2 }, text: "Домики сказочных беженцев стали главными аттракциями болотных экскурсий: сказка ожила, а элиты ворчат на соседство." }]
         },
         {
           label: "Обложить беженцев пошлиной",
@@ -4015,8 +4148,8 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Расселить к элитным дачам",
           hint: "Пусть осваиваются сами",
-          effects: { oligarchs: 6, popularity: -3, treasury: 20 },
-          result: "Беженцев поселили на окраинах элитных посёлков. Теперь Злая мачеха сдаёт жильё, а Волк охраняет парковку. Баланс нарушен."
+          effects: { oligarchs: 4, treasury: -25, popularity: -3, economy: 2 },
+          result: "Беженцев расселили на окраинах элитных посёлков: дешёвая рабочая сила для дачных владений. Злая мачеха сдаёт жильё, а Волк охраняет парковку."
         }
       ]
     },
@@ -4027,7 +4160,7 @@ input[type="range"]::-moz-range-thumb {
       weight: 1.2,
       art: "palace",
       title: "Империя выставила счёт",
-      text: "Логистика тёмной стороны прислала счёт: ремонт флота, фильтры для дыхательной системы верховного лидера и новые перчатки. Верховный лидер назвал отсутствие стабильности… тревожным, но оплачивать пришлось.",
+      text: "Логистика тёмной стороны прислала счёт: ремонт флота, обслуживание орбитальной станции, фильтры для дыхательной системы верховного лидера и новые перчатки. Верховный лидер назвал всё это… тревожным, но платить пришлось.",
       options: [
         {
           label: "Повысить налоги на торговые пути",
@@ -4038,15 +4171,15 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Списать половину флота",
           hint: "Экономия на обороне",
-          effects: { army: -9, treasury: 40, services: 5, stability: -3 },
-          result: "Корабли ушли под нож. Адмиралы заверили: порядок держится и на пустом космодроме. Пока."
+          effects: { army: -9, treasury: 40, economy: 3, stability: -3 },
+          result: "Корабли ушли под нож. Адмиралы заверили: порядок держится и на пустом космодроме. Сами — не верят."
         },
         {
           label: "Сдать станцию в туризм",
           hint: "Империя умеет зарабатывать",
-          effects: { treasury: 110, popularity: 4, media: 5, army: -4 },
-          result: "Звёздная станция приняла первых туристов: «Пощупай тёмную сторону» — гласит новая реклама.",
-          delayed: [{ in: 3, effects: { media: 4, reputation: -3 }, text: "Туры на тёмную сторону разошлись, но жалоб стало больше, чем звёзд. Курорт официально признан опасным." }]
+          effects: { treasury: 75, popularity: 2, media: 4, army: -6, stability: -3 },
+          result: "Орбитальная станция приняла первых туристов: «Пощупай тёмную сторону» — гласит новая реклама. Флот тем временем ржавеет.",
+          delayed: [{ in: 3, effects: { reputation: -4, stability: -2 }, text: "Туры на тёмную сторону разошлись, но жалоб стало больше, чем звёзд: курорт официально признан опасным." }]
         }
       ]
     },
@@ -4084,8 +4217,7 @@ input[type="range"]::-moz-range-thumb {
       type: "personal",
       char: ["napoleon"],
       weight: 1.1,
-      minMonth: 4,
-      cond: (s) => s.month >= 6,
+      minMonth: 6,
       art: "globe",
       title: "Перепись Европы",
       text: "Наполеон решил, что для единых налогов Европе нужна точная перепись. Соседние державы уже прочитали черновик и тайно строят коалицию — «на всякий случай, но вдруг».",
@@ -4100,14 +4232,14 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Отложить перепись",
           hint: "Амбиции — на паузу",
-          effects: { reputation: 5, eu: 6, army: -4, treasury: -20 },
+          effects: { reputation: 5, eu: 6, army: -4, treasury: -25 },
           result: "Наполеон «временно» отложил перепись и поехал смотреть театры. Европа выдохнула, император — нет."
         },
         {
           label: "Предложить соседям посты",
           hint: "Все будут пересчитаны",
-          effects: { reputation: 8, treasury: -45, eu: 5, army: 3 },
-          result: "Три державы вошли в «Общую переписную администрацию». Наполеон записал всех, включая себя: «император пожизненно»."
+          effects: { reputation: 8, treasury: -45, eu: 5, army: 3, bureaucracy: -4 },
+          result: "Три державы вошли в «Общую переписную администрацию». Наполеон записал всех, включая себя: «император пожизненно». Свои министерства в ярости."
         }
       ]
     },
@@ -4128,14 +4260,14 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Подарить валенки соседям",
           hint: "Мягкая сила",
-          effects: { treasury: -20, reputation: 6, eu: 5, army: -3 },
+          effects: { treasury: -25, reputation: 6, eu: 5, army: -3 },
           result: "Валенки подарили соседним дворам «в знак дружбы». Дворы растроганы, армия получила шерсть сама: часть «потерялась» по дороге."
         },
         {
           label: "Идти без валенок",
           hint: "Зима — не враг, а соавтор",
-          effects: { army: -8, stability: -4, popularity: 4, treasury: 10 },
-          result: "Кампания застала армию в тонкой обуви. Наполеон назвал это «проверкой духа», солдаты — «проверкой ботинок»."
+          effects: { army: -8, stability: -4, popularity: 4, treasury: 25 },
+          result: "Кампания застала армию в тонкой обуви. Наполеон назвал это «проверкой духа», солдаты — «проверкой ботинок». Казна сэкономила на подошвах."
         }
       ]
     },
@@ -4144,7 +4276,7 @@ input[type="range"]::-moz-range-thumb {
       type: "personal",
       char: ["general_divan"],
       weight: 1.2,
-      title: "Приказ с дивана: доставка",
+      title: "Приказ с дивана",
       text: "Генерал Диван отдал секретный приказ, не вставая с кресла. Проблема: пульт армии нашли только на третий день — за диваном. Три дня приказы исполнялись «по памяти и настроению».",
       options: [
         {
@@ -4176,19 +4308,19 @@ input[type="range"]::-moz-range-thumb {
       cond: (s) => s.stats.treasury < 300,
       art: "tv",
       title: "Виртуальный парад",
-      text: "Казна пуста, но генерал предлагает гениальное: виртуальный парад. «Солдаты помашут руками перед камерами, зрители поставят лайки, а бюджет скажет спасибо».",
+      text: "Казна пуста, но генерал предлагает гениальный план: виртуальный парад. «Солдаты помашут руками перед камерами, зрители поставят лайки, а бюджет скажет спасибо».",
       options: [
         {
           label: "Провести виртуальный парад",
           hint: "Экономно и современно",
-          effects: { treasury: 20, media: 7, army: -5, popularity: 4 },
-          result: "Парад собрал рекордную аудиторию. Генералы торжественно назвали это «асимметричной демонстрацией силы»."
+          effects: { treasury: 25, media: 7, army: -5, popularity: 4 },
+          result: "Парад собрал рекордную аудиторию, а трансляцию купили рекламодатели. Генералы торжественно назвали это «асимметричной демонстрацией силы»."
         },
         {
           label: "Парад с прямой трансляцией",
           hint: "Гибрид форматов",
           effects: { treasury: -50, army: 6, media: 4, popularity: 3 },
-          result: "Колонна прошла по центру, камеры всё показали. Генерал управлял парадом из кресла — и, странно, всё получилось."
+          result: "Колонна прошла по центру, камеры всё показали. Генерал управлял парадом из кресла — и, к удивлению всех, всё получилось."
         },
         {
           label: "Перенести парад на весну",
@@ -4236,25 +4368,26 @@ input[type="range"]::-moz-range-thumb {
       char: ["king_pelmeni"],
       weight: 0.9,
       title: "Саммит с пельменами",
-      text: "Мировые державы позвали Ритимбанию на саммит. Король Пельменей хочет ехать со своим поваром и меню из двух страниц: «Дипломатия — это когда все сыты и все молчат о счетах».",
+      text: "Мировые державы позвали Ритимбанию на саммит. Король Пельменей хочет ехать со своим поваром и меню из двух страниц: «Дипломатия — это когда все сыты и все молчат о счётах».",
       options: [
         {
           label: "Принять саммит с пельменами",
           hint: "Мягкая сила",
-          effects: { treasury: -60, reputation: 9, usa: 6, eu: 6, media: 4 },
-          result: "Лидеры ели пельмени руками и просили добавку. «Пельменное застолье» вошло в учебники дипломатии."
+          effects: { treasury: -70, reputation: 7, usa: 5, eu: 5, media: 3, popularity: -2 },
+          result: "Лидеры ели пельмени руками и просили добавку. «Пельменное застолье» вошло в учебники дипломатии.",
+          delayed: [{ in: 4, effects: { inflation: 2, popularity: -3 }, text: "Налогоплательщики выяснили, что за пельменное застолье платили они: инфляция сыта, а народ — нет." }]
         },
         {
           label: "Отправить пельменного посла",
           hint: "Эконом-дипломатия",
-          effects: { treasury: -25, reputation: 5, media: 3, eu: 3 },
+          effects: { treasury: -25, reputation: 5, media: 3, eu: 5 },
           result: "Посла прислали с голограммой повара: ел он невидимо, но уважали его всерьёз.",
-          delayed: [{ in: 6, effects: { reputation: 4, usa: 4 }, text: "Пельменный посол три месяца принимал делегации. Народ любил именно голограмму: настоящая ушла на кухню." }]
+          delayed: [{ in: 6, effects: { reputation: 3, stability: -2 }, text: "Пельменный посол три месяца принимал делегации. Народ любил именно голограмму: настоящая ушла на кухню." }]
         },
         {
           label: "Отказаться: суверенитет",
           hint: "Свои пельмени никуда",
-          effects: { popularity: 5, reputation: -6, eu: -5, treasury: 15 },
+          effects: { popularity: 5, reputation: -6, eu: -5, treasury: 25 },
           result: "Ритимбания отказалась от саммита «из-за меню». Мировые державы поняли: пельмени — суверенный продукт."
         }
       ]
@@ -4272,15 +4405,15 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Запустить реактор",
           hint: "Прорыв или катастрофа",
-          effects: { economy: 9, treasury: -70, stability: -3 },
-          result: "Реактор заработал: страна получила свет и тепло, подвал — трещину. «Формат успеха — пока неудачный», — вздохнул профессор."
+          effects: { economy: 12, popularity: 6, treasury: -60, stability: -4 },
+          result: "Реактор заработал: страна получила свет, тепло и очередь за электричками, подвал — трещину. «Формат успеха — пока неудачный», — вздохнул профессор."
         },
         {
           label: "Испытать на пустом полигоне",
           hint: "Сначала опыт, потом чудо",
-          effects: { economy: 4, treasury: -35, reputation: 3 },
-          result: "Полигон в трёх часах езды от столицы выдержал испытания.",
-          delayed: [{ in: 4, effects: { economy: 6, reputation: 4 }, text: "Опытная станция выдала энергии втрое больше нормы. Профессор получил премию, полигон — охрану." }]
+          effects: { economy: 3, treasury: -35, stability: -2 },
+          result: "Полигон в трёх часах езды от столицы выдержал испытания. Профессор записал это как «успех формата».",
+          delayed: [{ in: 4, effects: { economy: 5, reputation: 2 }, text: "Опытная станция выдала энергии втрое больше нормы, но полигон пришлось чинить месяц." }]
         },
         {
           label: "Закрыть проект",
@@ -4301,8 +4434,8 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Назначить нейросеть министром",
           hint: "Эффективность прежде всего",
-          effects: { economy: 8, bureaucracy: -9, stability: -4, media: 4 },
-          result: "Нейросеть-министр за месяц закрыла три госуслуги и устроила один сбой. «Паника — тоже KPI», — объяснил профессор."
+          effects: { economy: 8, bureaucracy: -7, stability: -4, media: 4, treasury: 40 },
+          result: "Нейросеть-министр за месяц закрыла три госуслуги и сэкономила на ставках, а потом потребовала отпуск, премию и профсоюз. «Паника — тоже метрика», — объяснил профессор."
         },
         {
           label: "Пилот в одном ведомстве",
@@ -4339,23 +4472,23 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Выделить деньги",
           hint: "Армия поверит в чудо, казна — нет",
-          effects: { treasury: -90, army: 10, stability: 2, corruption: 3 },
+          effects: { treasury: -90, army: 10, stability: 4, corruption: 3 },
           result: "Ракета получила финансирование, генералы — премию, а курорт — новый забор. Полигон обещают открыть к юбилею.",
-          delayed: [{ in: 5, effects: { army: -4, popularity: -3, treasury: -20 }, text: "«Ритимба-3000» взлетела, описала круг и упала в огород главного конструктора. Виновных назначили." }]
+          delayed: [{ in: 5, effects: { army: -4, popularity: -4, treasury: -25 }, text: "«Ритимба-3000» взлетела, описала круг и упала в огород главного конструктора. Виновных назначили." }]
         },
         {
           label: "Отказать в финансировании",
           hint: "Генералы обидятся, зато честно",
-          effects: { army: -7, treasury: 15, stability: -2, popularity: 2 },
+          effects: { army: -7, treasury: 25, stability: -4, popularity: 4 },
           result: "Вы назвали проект «дорогой игрушкой». Генералы напомнили, что армия — тоже игрушка, только большая и обидчивая.",
-          delayed: [{ in: 3, effects: { army: -3, stability: -2 }, text: "Генералы перешли от обиды к тихой мести: учения срываются, а на приёмах всё чаще звучит тост «за сильную руку»." }]
+          delayed: [{ in: 3, effects: { army: -4, stability: -4 }, text: "Генералы перешли от обиды к тихой мести: учения срываются, а на приёмах всё чаще звучит тост «за сильную руку»." }]
         },
         {
           label: "Урезать смету вдвое",
           hint: "Ракета меньше, гордость та же",
           effects: { treasury: -45, army: 4, oligarchs: 4, corruption: 2 },
           result: "Генералы согласились на ракету уменьшенного образца. Подряд достался брату главного конструктора, поэтому экономия ушла на «доработки».",
-          delayed: [{ in: 4, effects: { economy: 3, army: 2, reputation: 2 }, text: "Облегчённая «Ритимба-3000» неожиданно полетела ровно. Патент купили соседи, и бюджет впервые заработал на армии." }]
+          delayed: [{ in: 4, effects: { economy: 4, army: 4, reputation: 4 }, text: "Облегчённая «Ритимба-3000» неожиданно полетела ровно. Патент купили соседи, и бюджет впервые заработал на армии." }]
         }
       ]
     },
@@ -4374,19 +4507,19 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Назначить генерала вице-премьером",
           hint: "Армия в кабинете, кабинет — в напряжении",
-          effects: { army: 9, stability: 3, popularity: -5, bureaucracy: -4 },
+          effects: { army: 9, stability: 4, popularity: -5, bureaucracy: -4 },
           result: "Генерал занял кресло и первым делом потребовал расширить кабинет под карту. Чиновники теперь ходят по струнке и докладывают по-военному."
         },
         {
           label: "Отказать: армия вне политики",
           hint: "Правильно и рискованно",
-          effects: { army: -6, popularity: 4, media: 3, stability: -2 },
+          effects: { army: -6, popularity: 4, media: 4, stability: -4 },
           result: "Вы напомнили, что армия должна заниматься обороной, а не кабинетом. Генерал кивнул и начал по вечерам рассказывать журналистам о «недооценённых стратегах»."
         },
         {
           label: "Отправить послом в Ухляндию",
           hint: "Почётная ссылка с диппаспортом",
-          effects: { army: 3, reputation: -4, stability: 2, treasury: -15 },
+          effects: { army: 4, reputation: -4, stability: 4, treasury: -25 },
           result: "Генерал получил диппаспорт, дворец для приёмов и скуку. Армия воодушевлена: её человек теперь держит руку на ухляндском пульте."
         }
       ]
@@ -4411,13 +4544,13 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Провести открытый конкурс",
           hint: "Дольше по времени, чище по совести",
-          effects: { army: -6, corruption: -3, bureaucracy: 4, treasury: 10 },
+          effects: { army: -6, corruption: -3, bureaucracy: 4, treasury: 25 },
           result: "Конкурс выиграла никому не известная фирма из Тмутаракани. Тыловики в ярости, но накладные на удивление чистые."
         },
         {
           label: "Конкурс с «домашним заданием»",
           hint: "Фирма-родственник, но со скидкой",
-          effects: { army: 4, corruption: 2, oligarchs: 2, treasury: -20 },
+          effects: { army: 4, corruption: 2, oligarchs: 4, treasury: -25 },
           result: "Компания «Богатырь-Кейтеринг» согласилась на скидку 20% и добавила в паёк конфету. Сын тыловика назвал это «социальной ответственностью бизнеса»."
         }
       ]
@@ -4441,13 +4574,13 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Оставить санаторий людям",
           hint: "Курорты — не казармы",
-          effects: { army: -7, popularity: 4, economy: 3 },
+          effects: { army: -7, popularity: 4, economy: 4 },
           result: "Санаторий вернулся к обычной работе. Генералы говорят, что вы «не понимаете стратегического значения морского воздуха», и отдыхают там же по путёвкам."
         },
         {
           label: "Поставить базу рядом с санаторием",
           hint: "Соседство со стрельбищем",
-          effects: { army: 4, treasury: -30, popularity: -2, economy: 2 },
+          effects: { army: 4, treasury: -30, popularity: -4, economy: 4 },
           result: "Базу уместили между пляжем и кухней санатория. Отдыхающие теперь просыпаются под звуки горна, но платят вдвое больше за «эксклюзивный антураж»."
         }
       ]
@@ -4467,22 +4600,22 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Закупить дроны и радары",
           hint: "Технологично, дорого, по-новому",
-          effects: { economy: 4, army: 7, treasury: -55, bureaucracy: -3 },
+          effects: { economy: 4, army: 7, treasury: -55, bureaucracy: -4 },
           result: "Армия получила партию квадрокоптеров. Генералы осваивают джойстики: двое уже прошли курсы и требуют себе дрон с кожаным сиденьем.",
-          delayed: [{ in: 4, effects: { army: -3, treasury: -15, economy: 2 }, text: "Дроны прижились, но обслуживать их некому: в армии нет ни одного программиста. Генералы просят командировать студентов." }]
+          delayed: [{ in: 4, effects: { army: -4, treasury: -25, economy: 4 }, text: "Дроны прижились, но обслуживать их некому: в армии нет ни одного программиста. Генералы просят командировать студентов." }]
         },
         {
           label: "Оставить всё по уставу",
           hint: "Портянки надёжнее",
-          effects: { army: -5, treasury: 10, stability: 2, economy: -2 },
+          effects: { army: -5, treasury: 25, stability: 4, economy: -4 },
           result: "Устав победил. Молодые офицеры написали коллективное письмо, где слово «архаика» встречается четырнадцать раз, а слово «отставка» — дважды."
         },
         {
           label: "Собрать дроны отечественные",
           hint: "Дешёво, но летают не все",
-          effects: { army: 4, economy: 3, treasury: -25, inflation: 1 },
+          effects: { army: 4, economy: 4, treasury: -25, inflation: 1 },
           result: "Первая партия дронов собрана из стиральных машин и патриотизма. Половина летает, остальные гордо стоят на выставке достижений.",
-          delayed: [{ in: 4, effects: { army: -3, popularity: -3, economy: -2 }, text: "Отечественный дрон задымился на витрине «Достижения Ритимбании» — без жертв, но с позором в прямом эфире." }]
+          delayed: [{ in: 4, effects: { army: -4, popularity: -4, economy: -4 }, text: "Отечественный дрон задымился на витрине «Достижения Ритимбании» — без жертв, но с позором в прямом эфире." }]
         }
       ]
     },
@@ -4499,19 +4632,19 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Отменить отпуска",
           hint: "Армия в форме, семьи в печали",
-          effects: { army: 8, popularity: -5, economy: -3, stability: 2 },
+          effects: { army: 8, popularity: -5, economy: -4, stability: 4 },
           result: "Офицеры дружно вернулись из отпусков и теперь учатся воевать на пляже. Семьи передают приветы и счета за билеты."
         },
         {
           label: "Сохранить отпуска",
           hint: "Семьи — тоже тыл",
-          effects: { army: -6, popularity: 4, economy: 2 },
+          effects: { army: -6, popularity: 4, economy: 4 },
           result: "Вы подписали приказ: «Отпуск священен». Генералы вздохнули и ушли в отпуск первыми, чтобы «подать пример личному составу»."
         },
         {
           label: "Сократить отпуск до двух недель",
           hint: "Компромисс за боевую премию",
-          effects: { army: 4, popularity: -2, treasury: -25 },
+          effects: { army: 4, popularity: -4, treasury: -25 },
           result: "Офицеры отдохнут две недели вместо трёх, зато получат «боевые» за переработку. Семьи спорят, что выгоднее — отпуск или премия."
         }
       ]
@@ -4538,13 +4671,13 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Отказать: налоги — основа государства",
           hint: "Казна довольна, олигархи — нет",
-          effects: { oligarchs: -8, treasury: 25, economy: -3, popularity: 3 },
+          effects: { oligarchs: -8, treasury: 25, economy: -4, popularity: 4 },
           result: "Олигархи назвали вас «человеком без стратегического мышления» и намекнули, что их юристы уже изучают слово «релокация»."
         },
         {
           label: "Каникулы только для тех, кто строит",
           hint: "Льгота в обмен на детский сад",
-          effects: { oligarchs: 5, treasury: -35, popularity: 2, corruption: 2 },
+          effects: { oligarchs: 5, treasury: -35, popularity: 4, corruption: 2 },
           result: "Льгота досталась компаниям, которые построили по детскому саду. Правда, оба сада оказались пристроем к элитным особнякам, но с качелями."
         }
       ]
@@ -4563,22 +4696,22 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Выдать концессию",
           hint: "Мост будет, но за чей счёт",
-          effects: { oligarchs: 9, treasury: -50, economy: 3, corruption: 4 },
+          effects: { oligarchs: 9, treasury: -50, economy: 4, corruption: 4 },
           result: "Стройка началась с закладки первого камня и первого банкета. Мост обещают достроить к выборам, а банкет — уже во вторник.",
-          delayed: [{ in: 6, effects: { treasury: -30, popularity: -4, economy: -2 }, text: "Мост достроили до середины реки. Олигарх объясняет: вторая половина — «зона ответственности государства»." }]
+          delayed: [{ in: 6, effects: { treasury: -30, popularity: -4, economy: -4 }, text: "Мост достроили до середины реки. Олигарх объясняет: вторая половина — «зона ответственности государства»." }]
         },
         {
           label: "Отказать концессионеру",
           hint: "Пусть строит за свои",
-          effects: { oligarchs: -7, popularity: 3, treasury: 10, economy: -2 },
+          effects: { oligarchs: -7, popularity: 4, treasury: 25, economy: -4 },
           result: "Вы предложили бизнесмену строить мост на собственные деньги. Олигарх удивился так искренне, что даже перестал упоминать вас в разговорах о «непредсказуемости власти»."
         },
         {
           label: "Мост за свой счёт, но платный",
           hint: "Пусть платят водители",
-          effects: { oligarchs: 5, economy: 2, popularity: -3, treasury: -10 },
+          effects: { oligarchs: 5, economy: 4, popularity: -4, treasury: -25 },
           result: "Олигарх построит мост сам, а проезд по нему сделает платным. Зато торжественно обещал, что первые три месяца будет бесплатным — для своей машины.",
-          delayed: [{ in: 5, effects: { economy: 3, popularity: -2 }, text: "Платный мост открыт. Тариф оказался «рыночным», а бесплатный проезд для дачи олигарха — «социальной льготой»." }]
+          delayed: [{ in: 5, effects: { economy: 4, popularity: -4 }, text: "Платный мост открыт. Тариф оказался «рыночным», а бесплатный проезд для дачи олигарха — «социальной льготой»." }]
         }
       ]
     },
@@ -4602,13 +4735,13 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Отказать: пусть объяснятся",
           hint: "Честно и без денег",
-          effects: { oligarchs: -8, popularity: 3, reputation: 3, treasury: 5 },
+          effects: { oligarchs: -8, popularity: 4, reputation: 4, treasury: 25 },
           result: "Вы сказали, что амнистия бывает только у нарушителей, а бизнесмены у нас «люди порядочные и потому объяснят всё сами». Объяснять никто не стал."
         },
         {
           label: "Амнистия за взнос на Новый год",
           hint: "Добровольно-принудительно",
-          effects: { treasury: 35, oligarchs: 4, popularity: 2, corruption: 2 },
+          effects: { treasury: 35, oligarchs: 4, popularity: 4, corruption: 2 },
           result: "Олигархи вернули часть денег и получили грамоту «Меценат года». Взнос назвали «добровольным», а размер — «случайным совпадением»."
         }
       ]
@@ -4627,22 +4760,22 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Ввести мораторий на проверки",
           hint: "Бизнес свободен, коррупция довольна",
-          effects: { oligarchs: 8, economy: 3, corruption: 5, popularity: -3 },
+          effects: { oligarchs: 8, economy: 4, corruption: 5, popularity: -4 },
           result: "Проверки отменены на три года. Предприниматели выдохнули, а контролёры перешли на удалёнку — проверять по телефону, сколько кто готов предложить.",
-          delayed: [{ in: 4, effects: { corruption: 3, popularity: -2 }, text: "Инспекторы, оставшись без работы, перешли в «консультанты» к тем же олигархам. Коррупция расцвела пышным цветом." }]
+          delayed: [{ in: 4, effects: { corruption: 3, popularity: -4 }, text: "Инспекторы, оставшись без работы, перешли в «консультанты» к тем же олигархам. Коррупция расцвела пышным цветом." }]
         },
         {
           label: "Проверять как раньше",
           hint: "Контроль прежде всего",
-          effects: { oligarchs: -6, corruption: -3, bureaucracy: 4, economy: -2 },
+          effects: { oligarchs: -6, corruption: -3, bureaucracy: 4, economy: -4 },
           result: "Проверки продолжаются. Первым делом контролёры нагрянули в компанию, председатель которой громче всех кричал о «невыносимом давлении»."
         },
         {
           label: "Проверки по записи за месяц",
           hint: "Предупредить честных",
-          effects: { oligarchs: 4, corruption: 2, bureaucracy: 3, economy: 1 },
+          effects: { oligarchs: 5, corruption: 2, bureaucracy: -4 },
           result: "Теперь проверять будут строго по предварительной записи. Контролёры научились звонить заранее, а бизнес — делать уборку в документах.",
-          delayed: [{ in: 4, effects: { corruption: 3, popularity: -3, media: -2 }, text: "Журналисты выяснили, что за месяц предупреждения исчезает не только пыль, но и половина отчётности." }]
+          delayed: [{ in: 4, effects: { corruption: 3, popularity: -4, media: -4 }, text: "Журналисты выяснили, что за месяц предупреждения исчезает не только пыль, но и половина отчётности." }]
         }
       ]
     },
@@ -4660,20 +4793,20 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Продать стадион за бесценок",
           hint: "Казна пополнится, болельщики взвоют",
-          effects: { treasury: 45, oligarchs: 9, popularity: -6, media: -3 },
+          effects: { treasury: 45, oligarchs: 9, popularity: -6, media: -4 },
           result: "Сделка закрыта за один вечер. На стадионе уже строят «многофункциональный центр с бутиками и, возможно, трибуной»."
         },
         {
           label: "Оставить стадион государству",
           hint: "Народ скажет спасибо",
-          effects: { oligarchs: -7, popularity: 4, media: 2, treasury: -10 },
+          effects: { oligarchs: -7, popularity: 4, media: 4, treasury: -25 },
           result: "Стадион остался в госсобственности и, по случаю, требует срочного ремонта. Олигархи намекают: «Зря вы, он же развалится»."
         },
         {
           label: "Продать в рассрочку с условием",
-          hint: "Бесплатные билеты детям",
-          effects: { treasury: 25, oligarchs: 4, popularity: 2, media: 1 },
-          result: "Олигархи купят стадион в рассрочку до 2040 года и обязуются давать детям бесплатные билеты. На матчи второго дивизиона."
+          hint: "Рассрочка до 2040 года",
+          effects: { treasury: 25, oligarchs: 5, popularity: -4, media: -4 },
+          result: "Олигархи купят стадион в рассрочку до 2040 года и обязуются давать детям бесплатные билеты. Правда, только на матчи второго дивизиона."
         }
       ]
     },
@@ -4690,19 +4823,19 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Выдать госгарантии",
           hint: "Банк спасён, казна в залоге",
-          effects: { treasury: -60, oligarchs: 9, economy: 3, corruption: 2 },
+          effects: { treasury: -60, oligarchs: 9, economy: 4, corruption: 2 },
           result: "Государство гарантировало вклады. Очередь у банка рассосалась, а вкладчики теперь ласково называют вас «папой ритимбанской экономики»."
         },
         {
           label: "Пусть отвечает сам",
           hint: "Рынок всё рассудит",
-          effects: { oligarchs: -8, economy: -4, stability: -2, popularity: 3 },
+          effects: { oligarchs: -8, economy: -4, stability: -4, popularity: 4 },
           result: "Вы отказались платить за чужие риски. Вкладчики обвинили во всём олигарха, олигарх — вас, а народ поаплодировал обоим по очереди."
         },
         {
           label: "Национализировать банк",
           hint: "Дешёвый актив, дорогие долги",
-          effects: { treasury: -30, oligarchs: 4, economy: 2, bureaucracy: -3 },
+          effects: { treasury: -30, oligarchs: 4, economy: 4, bureaucracy: -4 },
           result: "Государство забрало банк себе «в счёт ущерба». Вместе с ним достались долги, офис в центре и привычка руководства летать бизнес-классом."
         }
       ]
@@ -4723,22 +4856,22 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Разрешить тотальную прослушку",
           hint: "Тишина в эфире, страх в сердцах",
-          effects: { services: 9, stability: 3, media: -5, popularity: -5 },
+          effects: { services: 9, stability: 4, media: -5, popularity: -5 },
           result: "Все разговоры страны теперь записываются. Народ перешёл на шёпот и перестукивание, а спецслужбы жалуются на переработку: слушать больше не о чем.",
-          delayed: [{ in: 4, effects: { services: 2, stability: -3, popularity: -2 }, text: "Прослушка дала неожиданный результат: главные заговорщики страны оказались вашими же министрами. Спецслужбы просят указаний." }]
+          delayed: [{ in: 4, effects: { services: 4, stability: -4, popularity: -4 }, text: "Прослушка дала неожиданный результат: главные заговорщики страны оказались вашими же министрами. Спецслужбы просят указаний." }]
         },
         {
           label: "Отказать: частная жизнь священна",
           hint: "Свобода дороже спокойствия",
-          effects: { services: -6, popularity: 3, media: 4, stability: -2 },
+          effects: { services: -6, popularity: 4, media: 4, stability: -4 },
           result: "Вы защитили переписку граждан. Директор ведомства вежливо кивнул и сказал, что теперь спецслужбам придётся слушать только жалобы населения — то есть гораздо больше."
         },
         {
           label: "Слушать только чиновников",
           hint: "Компромисс с пользой для дела",
-          effects: { services: 4, corruption: -3, bureaucracy: -4, popularity: 2 },
+          effects: { services: 4, corruption: -3, bureaucracy: -4, popularity: 4 },
           result: "Прослушка ограничена стенами министерств. Чиновники жгут телефоны, а спецслужбы впервые за год довольны: половина коррупционных схем раскрыта по SMS.",
-          delayed: [{ in: 3, effects: { services: 3, media: -2, popularity: -2 }, text: "Чиновники придумали говорить только лично в бане. Спецслужбы просят установить там «тактические микрофоны»." }]
+          delayed: [{ in: 3, effects: { services: 4, media: -4, popularity: -4 }, text: "Чиновники придумали говорить только лично в бане. Спецслужбы просят установить там «тактические микрофоны»." }]
         }
       ]
     },
@@ -4755,19 +4888,19 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Построить центр",
           hint: "Мрамор спасёт отечество",
-          effects: { treasury: -65, services: 9, corruption: 3, popularity: -3 },
+          effects: { treasury: -65, services: 9, corruption: 3, popularity: -4 },
           result: "Центр открыли с ленточкой и фуршетом. Аналитики переехали в мраморное лобби и за месяц сделали вывод: стране нужен ещё один центр."
         },
         {
           label: "Отказать: работайте в старом здании",
           hint: "Скромность украшает разведку",
-          effects: { services: -7, treasury: 10, media: 2, popularity: 2 },
+          effects: { services: -7, treasury: 25, media: 4, popularity: 4 },
           result: "Вы напомнили, что разведка должна быть незаметной. Сотрудники обиделись и в отместку покрасили коридор в камуфляж — теперь в него невозможно попасть."
         },
         {
           label: "Отдать ведомству старый санаторий",
           hint: "Курорт для шпиона",
-          effects: { treasury: -25, services: 4, stability: 2, media: -2 },
+          effects: { treasury: -25, services: 4, stability: 4, media: -4 },
           result: "Ведомство получило санаторий с бассейном, а казна оплатила «косметический ремонт» с мраморной отделкой. Аналитики изучают будущее, плавая в трусах с гербом на спине."
         }
       ]
@@ -4786,19 +4919,19 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Учредить реестр",
           hint: "Бдительность превыше всего",
-          effects: { services: 8, media: -6, reputation: -5, stability: 2 },
+          effects: { services: 8, media: -6, reputation: -5, stability: 4 },
           result: "В реестр попали кафе с ухляндскими булочками, детский хор и дедушка, получающий пенсию из соседней страны. Спецслужбы обещают «уточнить список к кварталу»."
         },
         {
           label: "Отказать: это перебор",
           hint: "Свобода слова и всё такое",
-          effects: { services: -6, media: 4, reputation: 3, stability: -2 },
+          effects: { services: -6, media: 4, reputation: 4, stability: -4 },
           result: "Вы отклонили идею, назвав её «охотой на бабушек». Медиа ликуют, а директор ведомства уже готовит второй вариант списка — «с учётом ваших замечаний»."
         },
         {
           label: "Реестр только для чиновников и СМИ",
           hint: "Честный компромисс с охватом",
-          effects: { services: 4, media: -3, popularity: 1, corruption: -2 },
+          effects: { services: 4, media: -4, popularity: 4, corruption: -2 },
           result: "В реестр будут попадать чиновники и журналисты, проверенные на зарубежные счета. Обе категории в восторге от идеи, особенно те, у кого счетов нет."
         }
       ]
@@ -4817,19 +4950,19 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Расширить штат",
           hint: "Больше кресел, больше дел",
-          effects: { services: 8, treasury: -55, economy: -2, bureaucracy: 3 },
+          effects: { services: 8, treasury: -55, economy: -4, bureaucracy: 4 },
           result: "Штат вырос на треть. На новоселье ведомство заказало мебель по спецзаказу: кресла без кресел, зато с подогревом."
         },
         {
           label: "Отказать в расширении",
           hint: "Хватит и имеющихся",
-          effects: { services: -6, treasury: 10, media: 2, popularity: 2 },
+          effects: { services: -6, treasury: 25, media: 4, popularity: 4 },
           result: "Вы посоветовали ведомству «работать эффективнее». Директор пообещал перевести всех на усиленный режим, начиная с обеденного перерыва."
         },
         {
           label: "Нанять стажёров вместо офицеров",
           hint: "Дешевле, но зеленее",
-          effects: { services: 4, treasury: -20, corruption: 2, stability: 1 },
+          effects: { services: 4, treasury: -25, corruption: 2, stability: 4 },
           result: "Ведомство набрало стажёров из института. Теперь наружное наблюдение ведут студенты-второкурсники, а плата — зачётка по профильному предмету."
         }
       ]
@@ -4848,21 +4981,21 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Запустить «Ритимнет»",
           hint: "Суверенно, зато одиноко",
-          effects: { services: 8, economy: -3, media: -5, popularity: -3, treasury: -40 },
+          effects: { services: 8, economy: -4, media: -5, popularity: -4, treasury: -40 },
           result: "В «Ритимнете» открылись три сайта: портал госуслуг, сайт ведомства и форум, где хвалят оба. Жалобы на скорость видит только ведомство.",
-          delayed: [{ in: 4, effects: { reputation: -4, economy: -2 }, text: "Иностранные партнёры не смогли зайти на сайт министерства и решили, что Ритимбания исчезла. Торговые переговоры прошли без вас." }]
+          delayed: [{ in: 4, effects: { reputation: -4, economy: -4 }, text: "Иностранные партнёры не смогли зайти на сайт министерства и решили, что Ритимбания исчезла. Торговые переговоры прошли без вас." }]
         },
         {
           label: "Оставить обычный интернет",
           hint: "Пусть враг тоже скучает",
-          effects: { services: -6, economy: 3, media: 3, popularity: 3 },
+          effects: { services: -6, economy: 4, media: 4, popularity: 4 },
           result: "Вы сказали, что интернет — как воздух, и незачем подменять его подделкой. Спецслужбы затаили обиду и теперь называют вас «агентом всемирной паутины».",
-          delayed: [{ in: 4, effects: { services: 2, economy: -3, popularity: -2, media: -2 }, text: "Спецслужбы в отместку начали «профилактически» проверять интернет-кафе. Малый бизнес жалуется, ведомство отчитывается о бдительности." }]
+          delayed: [{ in: 4, effects: { services: 4, economy: -4, popularity: -4, media: -4 }, text: "Спецслужбы в отместку начали «профилактически» проверять интернет-кафе. Малый бизнес жалуется, ведомство отчитывается о бдительности." }]
         },
         {
           label: "Сделать «Ритимнет» для чиновников",
           hint: "Госслужащие оценят тишину",
-          effects: { services: 4, bureaucracy: -5, treasury: -25, media: 2 },
+          effects: { services: 4, bureaucracy: -5, treasury: -25, media: 4 },
           result: "Госслужащим выдали «Ритимнет» с почтой и одним разрешённым сайтом — биржей вакансий. Работать стало невыносимо скучно, зато безопасно."
         }
       ]
@@ -4881,19 +5014,19 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Проверить всех на полиграфе",
           hint: "Правда — это вопрос настройки",
-          effects: { services: 8, corruption: -3, bureaucracy: -5, stability: -2 },
+          effects: { services: 8, corruption: -3, bureaucracy: -5, stability: -4 },
           result: "Министры сели на полиграф и дружно признались, что «всё понимают и работают над этим». Прибор показал, что они искренне верят в собственные отчёты."
         },
         {
           label: "Не пускать прибор в кабинет",
           hint: "Министры — тоже люди",
-          effects: { services: -6, bureaucracy: 4, stability: 2, popularity: 2 },
+          effects: { services: -6, bureaucracy: 4, stability: 4, popularity: 4 },
           result: "Вы запретили испытывать министров «техникой неизвестного происхождения». Чиновники выдохнули, а директор ведомства занёс вас в список людей с «подозрительно ровным пульсом»."
         },
         {
           label: "Проверять только новых министров",
           hint: "Пусть врут на входе",
-          effects: { services: 4, corruption: -2, bureaucracy: -3, media: 2 },
+          effects: { services: 4, corruption: -2, bureaucracy: -4, media: 4 },
           result: "Новые министры проходят полиграф при назначении. Старые восприняли компромисс как признание заслуг и теперь подозрительно хвалят прибор."
         }
       ]
@@ -4913,21 +5046,21 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Проиндексировать оклады",
           hint: "Аппарат доволен, казна худеет",
-          effects: { bureaucracy: 9, treasury: -55, popularity: -3, economy: -2 },
+          effects: { bureaucracy: 9, treasury: -55, popularity: -4, economy: -4 },
           result: "Зарплаты чиновников выросли на 15%. Госслужащие тут же взяли по ипотеке, а отдел кадров — по дополнительному сотруднику на оформление бумаг.",
-          delayed: [{ in: 4, effects: { inflation: 3, treasury: -25, popularity: -2 }, text: "Индексация потянула за собой цены на всё, что продаёт государство. Казна снова просит денег, а чиновники — новой индексации." }]
+          delayed: [{ in: 4, effects: { inflation: 3, treasury: -25, popularity: -4 }, text: "Индексация потянула за собой цены на всё, что продаёт государство. Казна снова просит денег, а чиновники — новой индексации." }]
         },
         {
           label: "Отказать: живите на совесть",
           hint: "Казна цела, аппарат обижен",
-          effects: { bureaucracy: -7, treasury: 15, popularity: 3, stability: -2 },
+          effects: { bureaucracy: -7, treasury: 25, popularity: 4, stability: -4 },
           result: "Вы предложили чиновникам индексировать «чувство долга». Аппарат обиделся и ввёл «день вежливого молчания»: на любой запрос теперь отвечают улыбкой и бланком № 12.",
-          delayed: [{ in: 4, effects: { bureaucracy: -3, economy: -2, popularity: -3 }, text: "«Бланк № 12» оказался заявлением на получение заявления. Очереди в мэрии растянулись на квартал, а указы вязнут в новых формах." }]
+          delayed: [{ in: 4, effects: { bureaucracy: -4, economy: -4, popularity: -4 }, text: "«Бланк № 12» оказался заявлением на получение заявления. Очереди в мэрии растянулись на квартал, а указы вязнут в новых формах." }]
         },
         {
           label: "Индексация — только премиями",
           hint: "Платим за достижения, которых нет",
-          effects: { bureaucracy: 4, treasury: -30, corruption: 2, stability: 1 },
+          effects: { bureaucracy: 4, treasury: -30, corruption: 2, stability: 4 },
           result: "Чиновники получат прибавку в виде премий «за высокие показатели». Показатели, судя по отчётам, такие высокие, что не поддаются проверке."
         }
       ]
@@ -4947,19 +5080,19 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Вернуть бумажный документооборот",
           hint: "Очереди — это традиции",
-          effects: { bureaucracy: 9, popularity: -6, economy: -3, media: -2 },
+          effects: { bureaucracy: 9, popularity: -6, economy: -4, media: -4 },
           result: "Портал госуслуг отключили «на профилактику», которая, по традиции, продлится вечно. В МФЦ выстроились очереди, и народ узнал, сколько в стране людей."
         },
         {
           label: "Оставить электронные услуги",
           hint: "Прогресс не остановить",
-          effects: { bureaucracy: -7, popularity: 4, economy: 3, media: 2 },
+          effects: { bureaucracy: -7, popularity: 4, economy: 4, media: 4 },
           result: "Госуслуги остались в телефоне. Чиновники в знак протеста начали писать ответы на обращения от руки и только синими чернилами."
         },
         {
           label: "Оставить одно бумажное окно",
           hint: "Ностальгия по субботам",
-          effects: { bureaucracy: 4, popularity: -2, treasury: -15, economy: 1 },
+          effects: { bureaucracy: 4, popularity: -4, treasury: -25, economy: 4 },
           result: "Все услуги — онлайн, но одно бумажное окно № 7 осталось «для ценителей традиций». В нём работает самый счастливый чиновник страны: к нему стоит очередь из недоверчивых."
         }
       ]
@@ -4977,22 +5110,22 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Строить город",
           hint: "Дорого, зато с метро",
-          effects: { treasury: -75, bureaucracy: 9, economy: 2, popularity: -5, corruption: 3 },
+          effects: { treasury: -75, bureaucracy: 9, economy: 4, popularity: -5, corruption: 3 },
           result: "Стройку открыли салютом и перерезанием ленточки. Чиновники уже выбрали квартиры по жребию, а станцию метро «Согласовано» решили пока не копать.",
-          delayed: [{ in: 7, effects: { treasury: -30, popularity: -3 }, text: "Стройка встала: смета выросла вдвое, а жилой квартал оказался «элитным посёлком с ведомственной пропиской»." }]
+          delayed: [{ in: 7, effects: { treasury: -30, popularity: -4 }, text: "Стройка встала: смета выросла вдвое, а жилой квартал оказался «элитным посёлком с ведомственной пропиской»." }]
         },
         {
           label: "Отказать: работайте в столице",
           hint: "Столица не резиновая",
-          effects: { bureaucracy: -7, treasury: 10, popularity: 3, media: 2 },
+          effects: { bureaucracy: -7, treasury: 25, popularity: 4, media: 4 },
           result: "Вы сказали, что чиновникам и так хорошо. Аппарат печально вздохнул и снял со стенда «Бюрократического города» вашу фотографию — правда, потом повесил обратно, но чуть меньше."
         },
         {
           label: "Переоборудовать старую типографию",
           hint: "Экономия в стиле «бывшая фабрика»",
-          effects: { treasury: -30, bureaucracy: 5, media: -2, popularity: -1 },
+          effects: { treasury: -30, bureaucracy: 5, media: -4, popularity: -4 },
           result: "Министерство разместили в бывшей типографии. Сотрудники называют кабинеты «цехами», совещания — «летучками», а отсутствие окон — «креативным пространством».",
-          delayed: [{ in: 4, effects: { corruption: 3, bureaucracy: -2 }, text: "Типография оказалась памятником архитектуры. Теперь каждую перестановку стола согласуют с министерством культуры за отдельную плату." }]
+          delayed: [{ in: 4, effects: { corruption: 3, bureaucracy: -4 }, text: "Типография оказалась памятником архитектуры. Теперь каждую перестановку стола согласуют с министерством культуры за отдельную плату." }]
         }
       ]
     },
@@ -5009,19 +5142,19 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Учредить праздник",
           hint: "Выходной для аппарата, пробки в стране",
-          effects: { bureaucracy: 8, economy: -3, popularity: -3, stability: 2 },
+          effects: { bureaucracy: 8, economy: -4, popularity: -4, stability: 4 },
           result: "1 декабря чиновники ушли на заслуженный отдых и банкет за государственный счёт. Граждане три дня не могли получить ни одной справки и прониклись благодарностью."
         },
         {
           label: "Отказать в празднике",
           hint: "Спасибо — не выходной",
-          effects: { bureaucracy: -6, economy: 2, popularity: 3, media: 2 },
+          effects: { bureaucracy: -6, economy: 4, popularity: 4, media: 4 },
           result: "Вы сказали, что благодарность в этом государстве выражается не выходным, а налоговой декларацией. Чиновники вздохнули и вернулись к работе — ровно в 9:03."
         },
         {
           label: "Объявить «День открытых дверей»",
           hint: "Выходной отменяется, двери открываются",
-          effects: { bureaucracy: 3, popularity: 2, treasury: -15, media: 1 },
+          effects: { bureaucracy: 4, popularity: 4, treasury: -25, media: 4 },
           result: "Вместо выходного чиновники работают 1 декабря в две смены и улыбаются гражданам по инструкции. Улыбка вышла такой редкой, что попала на обложку журнала."
         }
       ]
@@ -5046,13 +5179,13 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Провести честную перепись",
           hint: "Скучно, зато правда",
-          effects: { bureaucracy: -6, reputation: 3, treasury: -10, popularity: 2 },
+          effects: { bureaucracy: -6, reputation: 4, treasury: -25, popularity: 4 },
           result: "Честная перепись заняла три месяца и показала, что население меньше, чем думали. Ведомство назвало результат «технической погрешностью» и потребовало перепроверки за отдельные деньги."
         },
         {
           label: "Округлить, но не приписывать",
           hint: "Погрешность в пределах приличий",
-          effects: { bureaucracy: 4, treasury: 20, popularity: 1, corruption: 2 },
+          effects: { bureaucracy: 4, treasury: 25, popularity: 4, corruption: 2 },
           result: "Ведомству разрешили округлять вверх — но не больше чем на 3%. Чиновники называют это «статистическим патриотизмом», а иностранные наблюдатели — «творческим подходом»."
         }
       ]
@@ -5071,23 +5204,23 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Ввести обязательные согласования",
           hint: "Никто не виноват, всё по регламенту",
-          effects: { bureaucracy: 9, stability: 2, popularity: -2, economy: -3 },
+          effects: { bureaucracy: 9, stability: 4, popularity: -4, economy: -4 },
           result: "Теперь любой ваш указ проходит 14 кабинетов и возвращается с пометкой «уточнить». Страна впервые за долгое время живёт без резких движений.",
-          delayed: [{ in: 4, effects: { economy: -4, popularity: -3, stability: -2 }, text: "Реформы забуксовали: указ о ремонте дорог согласовывают уже второй месяц. Ямы тем временем растут по собственному графику." }]
+          delayed: [{ in: 4, effects: { economy: -4, popularity: -4, stability: -4 }, text: "Реформы забуксовали: указ о ремонте дорог согласовывают уже второй месяц. Ямы тем временем растут по собственному графику." }]
         },
         {
           label: "Отказать: указы не обсуждаются",
           hint: "Вертикаль во всей красе",
-          effects: { bureaucracy: -7, stability: -2, popularity: 2, media: 2 },
+          effects: { bureaucracy: -7, stability: -4, popularity: 4, media: 4 },
           result: "Вы напомнили, кто в стране издаёт указы. Аппарат обиделся и начал исполнять их «творчески» — то есть сначала делать вид, что не заметил.",
-          delayed: [{ in: 3, effects: { bureaucracy: -3, stability: -3, economy: -2 }, text: "В ответ аппарат начал возвращать указы с пометкой «утратил актуальность в процессе согласования». Половина реформ застряла между кабинетами." }]
+          delayed: [{ in: 3, effects: { bureaucracy: -4, stability: -4, economy: -4 }, text: "В ответ аппарат начал возвращать указы с пометкой «утратил актуальность в процессе согласования». Половина реформ застряла между кабинетами." }]
         },
         {
           label: "Согласовывать только «неважные» указы",
           hint: "Награды и назначения — по регламенту",
-          effects: { bureaucracy: 4, corruption: 2, stability: 1, media: -1 },
+          effects: { bureaucracy: 4, corruption: 2, stability: 4, media: -4 },
           result: "В длинную цепочку согласований отправились награды, назначения и переименования улиц. Важные указы идут напрямую, но теперь чиновники требуют за это «личное спасибо» в письменном виде.",
-          delayed: [{ in: 3, effects: { corruption: 3, bureaucracy: 2 }, text: "«Личное спасибо в письменном виде» превратилось в прейскурант. Аппарат называет это «ускоренной процедурой»." }]
+          delayed: [{ in: 3, effects: { corruption: 3, bureaucracy: 4 }, text: "«Личное спасибо в письменном виде» превратилось в прейскурант. Аппарат называет это «ускоренной процедурой»." }]
         }
       ]
     }
@@ -5097,34 +5230,34 @@ input[type="range"]::-moz-range-thumb {
   var demands_b_default = [
     // ==================== НАРОД (people) ====================
     {
-      id: "dm_people_pensions",
+      id: "dm_people_kindergarten",
       type: "demand",
       faction: "people",
       weight: 1.3,
       cond: (s) => s.stats.inflation > 10,
       art: "crowd",
-      title: "Пенсионеры требуют индексации",
-      text: "Пенсионеры вышли к парламенту с плакатами и термосами: «Мы терпели всё, кроме роста цен на лекарства». Просят индексацию пенсий — не настроение, а цифру. Терпения у них, в отличие от казны, ещё хватает.",
+      title: "Бабушки требуют места в детсаду",
+      text: "Бабушки стоят в очереди за местом в детсаду с 2014 года — очередь давно стала институтом с собственным уставом. «Мы всё стерпим», — говорят они, — «главное, чтобы внуки не ели яблоки у соседки».",
       options: [
         {
-          label: "Проиндексировать пенсии",
-          hint: "Народ доволен, казна стонет",
-          effects: { popularity: 8, stability: 3, treasury: -75 },
-          result: "Индексацию провели. Пенсионеры впервые за год купили не только гречку, но и что-то к ней."
+          label: "Строить детсады потоково",
+          hint: "Дорого, зато очереди тают",
+          effects: { treasury: -70, popularity: 7, stability: 3 },
+          result: "Детсады построили. Очередь сократилась до почтенных двух лет — это уже почти Европа."
         },
         {
-          label: "Отказать: «в бюджете пусто»",
-          hint: "Дёшево и рискованно",
-          effects: { popularity: -7, treasury: 20, stability: -2 },
-          result: "Минфин поблагодарил вас за честность. Пенсионеры за честность не голосуют.",
-          delayed: [{ in: 3, effects: { popularity: -5, stability: -3 }, text: "Пенсионеры устроили «тихий бунт»: не голосуют и не покупают — торговля в провинции просела." }]
+          label: "Отказать: «дачники справятся»",
+          hint: "Экономно и непопулярно",
+          effects: { popularity: -6, treasury: 25, media: -3 },
+          result: "Министерство разослало рекомендации по садоводству. Бабушки восприняли их буквально и начался конкурс с государством за яблоки.",
+          delayed: [{ in: 3, effects: { popularity: -5, stability: -3 }, text: "Бабушки организовали детсады во дворах: без программы, без нормативов, зато с тихим часом по расписанию." }]
         },
         {
-          label: "Обещать индексацию через полгода",
-          hint: "Классика жанра",
-          effects: { popularity: 2, treasury: 5, bureaucracy: 3 },
-          result: "Обещание стоило ноль, а в кабинетах обрадовались: отчёт «о выполнении» уже сочиняется.",
-          delayed: [{ in: 4, effects: { popularity: -6, treasury: -40 }, text: "Полгода прошли. Обещание пришлось выполнить — и доверие, и казна заплатили вдвойне." }]
+          label: "Ваучеры в частные детсады",
+          hint: "Пусть рынок упорядочит",
+          effects: { treasury: -35, popularity: 4, economy: 2, inflation: 2 },
+          result: "Ваучеры розданы. Частные детсады открылись за неделю — большинство в бывших складах элитной бытовой техники.",
+          delayed: [{ in: 4, effects: { popularity: -4 }, text: "Цена ваучера выросла быстрее числа детсадов. Оставшуюся разницу покрыли бабушкины сбережения." }]
         }
       ]
     },
@@ -5140,7 +5273,7 @@ input[type="range"]::-moz-range-thumb {
       options: [
         {
           label: "Заморозить цены на хлеб",
-          hint: "Популярно, но полые",
+          hint: "Популярно, но полки пусты",
           effects: { popularity: 7, economy: -4, treasury: -30, inflation: -2 },
           result: "Цены заморозили. Хлеб исчез с полок, но исчезновение объяснили «патриотическим ажиотажем».",
           delayed: [{ in: 4, effects: { economy: -4, popularity: -5 }, text: "Пекарни ушли в тень: фиксированные цены сожрали поставки. Народ ест макароны по праздникам." }]
@@ -5155,7 +5288,7 @@ input[type="range"]::-moz-range-thumb {
           label: "Субсидировать пекарни",
           hint: "Тихая подстава для бюджета",
           effects: { treasury: -50, popularity: 4, economy: -1 },
-          result: "Хлеб стал дешевле, а пекарни — фактически бюджетниками. Отчётность теперь выше цены булки."
+          result: "Хлеб стал дешевле, а пекарни — фактически бюджетниками: каждая булка теперь под наблюдением ревизоров."
         }
       ]
     },
@@ -5198,19 +5331,19 @@ input[type="range"]::-moz-range-thumb {
       minMonth: 3,
       art: "newyear",
       title: "Народ хочет мандаринов до Нового года",
-      text: "«Дед Мороз, мы хотим мандаринов!» — требуют избиратели. Активисты напомнили, что до Нового года ещё несколько месяцев, а обещаний — на все. Просят бесплатную праздничную программу: мандарины и немного чуда.",
+      text: "«Дед Мороз, мы хотим мандаринов!» — требуют избиратели. Активисты напомнили, что до Нового года ещё несколько месяцев, а обещаний — больше, чем месяцев до праздника. Просят бесплатную праздничную программу: мандарины и немного чуда.",
       options: [
         {
           label: "Раздать мандарины всем",
           hint: "Сладко и разорительно",
           effects: { treasury: -60, popularity: 9, economy: 2 },
           result: "Страна ест мандарины. Деды Морозы дежурят у каждого дома, очередь в аптеку за витаминками — рекордная.",
-          delayed: [{ in: 6, effects: { popularity: -4 }, text: "Праздник кончился. Народ требует чего-то посерьёзнее — и сравнивает с прошлогодними мандаринами." }]
+          delayed: [{ in: 3, effects: { popularity: -4 }, text: "Мандариновая эйфория схлынула. Начали сравнивать этот Новый год с прошлым — и не в пользу нынешнего застолья." }]
         },
         {
           label: "Отказать: «чудо внутри каждого»",
           hint: "Философски и непопулярно",
-          effects: { popularity: -6, treasury: 10, media: -3 },
+          effects: { popularity: -6, treasury: 25, media: -3 },
           result: "Вы объявили, что чудо — внутри каждого гражданина. Интернет смеётся, мандарины — тоже."
         },
         {
@@ -5234,7 +5367,7 @@ input[type="range"]::-moz-range-thumb {
           label: "Отменить повышение",
           hint: "Народ рад, автобусы — нет",
           effects: { popularity: 5, treasury: -25, economy: -2 },
-          result: "Тарифы отменили. Метрополитен купил десять новых автобусов — по «дружеской» цене у поставщика мэра."
+          result: "Тарифы отменили. Автопарк купил десять новых автобусов — по «дружеской» цене у поставщика мэра."
         },
         {
           label: "Поднять тарифы",
@@ -5262,8 +5395,8 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Восстановить больницу",
           hint: "Дорого, но по-человечески",
-          effects: { treasury: -70, popularity: 5, stability: 3 },
-          result: "Больницу достроили. Пациенты довольны, врачи — тоже: им подняли ставки за переезд в столицу."
+          effects: { treasury: -70, popularity: 6, stability: 4 },
+          result: "Больницу достроили. Пациенты довольны, врачи — тоже: им подняли ставки за работу в глубинке."
         },
         {
           label: "Отказать: «потом починим»",
@@ -5276,7 +5409,7 @@ input[type="range"]::-moz-range-thumb {
           label: "Отправить выездных врачей",
           hint: "Дешевле, чем стройка",
           effects: { treasury: -30, popularity: 3, bureaucracy: 3 },
-          result: "Выехали врачи, приехали отчёты. Лечение отложено до следующего отчёта об эффективностью отчётов."
+          result: "Выехали врачи, приехали направления. Лечение отложено до следующего квартального плана."
         }
       ]
     },
@@ -5287,7 +5420,7 @@ input[type="range"]::-moz-range-thumb {
       faction: "media",
       weight: 1.2,
       art: "tv",
-      title: "ГосТВ просит не выпускать сюжет",
+      title: "ГосТВ против сюжета о ёлках",
       text: "Флагманское телевидение просит «временно не выпускать» сюжет о закупках ёлок для президентских резиденций. Журналисты уже всё сняли — вопрос лишь в том, кто это увидит: страна или только редакция.",
       options: [
         {
@@ -5299,14 +5432,14 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Забанить сюжет",
           hint: "Тише едешь — дальше спойлер",
-          effects: { media: -7, oligarchs: 4, popularity: -3 },
+          effects: { media: -6, oligarchs: 6, stability: 3, services: 3, popularity: -3 },
           result: "Сюжет сняли с эфира. Редакция получила благодарность, зрители — ощущение праздника.",
           delayed: [{ in: 3, effects: { media: -5, popularity: -4 }, text: "Сюжет утёк в интернет. Теперь его смотрит вся страна — и злится, что не показали раньше." }]
         },
         {
           label: "Выпустить, но в духе «успеха»",
           hint: "Контроль вместо запрета",
-          effects: { media: 3, oligarchs: 2, reputation: -3 },
+          effects: { media: 4, oligarchs: 3, reputation: -3 },
           result: "Сюжет вышел под заголовком «Как государство заботилось о ёлках». Никто не поверил, но шеф получил премию."
         }
       ]
@@ -5322,22 +5455,23 @@ input[type="range"]::-moz-range-thumb {
       text: "Союз журналистов требует отменить аккредитации «по звонку» и вернуть пресс-секретаря, который «отвечает на все вопросы, кроме неудобных». «Мы хотим работать, а не угадывать, какой вопрос сегодня запретный».",
       options: [
         {
-          label: "Отменить пресс-секретарей",
+          label: "Исполнить требование",
           hint: "Свобода и растерянность",
           effects: { media: 8, reputation: 4, stability: -2, services: -3 },
-          result: "Пресс-секретарей отменили. Журналисты, оставшись наедине со свободой, неделю задавали абсолютно неподготовленные вопросы."
+          result: "Требование исполнено: аккредитации — по экзамену, пресс-секретарь — на месте. Журналисты, оставшись наедине со свободой, неделю задавали неподготовленные вопросы."
         },
         {
           label: "Отказать",
           hint: "Порядок важнее",
-          effects: { media: -8, services: 3, stability: 2 },
+          effects: { media: -7, services: 4, stability: 3 },
           result: "Союз журналистов объявил бойкот пресс-конференциям. Президент, лишившись камер, впервые за год выспался."
         },
         {
-          label: "Оставить, но с правом на «глупый вопрос»",
+          label: "Право на «глупый вопрос»",
           hint: "Формальная либерализация",
-          effects: { media: 3, services: 2, reputation: 2, bureaucracy: 3 },
-          result: "Введена должность «официального глупого вопроса». Замещается по ротации, по отделению, по пятницам."
+          effects: { media: 3, services: 3, reputation: 2, bureaucracy: 3, stability: -3 },
+          result: "Введена должность «официального глупого вопроса». Замещается по ротации, по отделу, по пятницам.",
+          delayed: [{ in: 3, effects: { media: -3 }, text: "После первых же «глупых вопросов» троих шефов редакций лишили аккредитаций — за незнание процедуры." }]
         }
       ]
     },
@@ -5353,11 +5487,11 @@ input[type="range"]::-moz-range-thumb {
           label: "Выделить рекламу",
           hint: "Дружба дружбой, а бюджет в порядке",
           effects: { media: 7, oligarchs: 6, treasury: -40 },
-          result: "Холдинг получил рекламу. Рейтинг вырос с «государственный» до «государственно важный» — критика исчезла синхронно."
+          result: "Холдинг получил рекламу. Рейтинг вырос с «государственного» до «государственно важного» — критика исчезла синхронно."
         },
         {
           label: "Отказать",
-          hint: "Дружба не помеха",
+          hint: "Друг обидится",
           effects: { media: -6, oligarchs: -5, treasury: 25 },
           result: "Холдингу отказали. Друг не принял это лично — он просто перевёл яхту под новый флаг. Но это отдельная история."
         },
@@ -5374,27 +5508,27 @@ input[type="range"]::-moz-range-thumb {
       type: "demand",
       faction: "media",
       weight: 1.1,
-      title: "Регулятор хочет заблокировать соцсеть",
-      text: "Ведомство просит заблокировать единственную соцсеть, где жители обсуждают цены на картошку. «Это угроза информационному суверенитету», — рапортует регулятор. Картошка тем временем дорожает.",
+      title: "Госхолдинги видят врага в соцсети",
+      text: "Госхолдинги требуют заблокировать соцсеть, где жители обсуждают цены на картошку: «Онлайн-площадки отбирают нашу аудиторию». Картошка при этом дорожает — ни один холдинг её пока не удержит.",
       options: [
         {
           label: "Заблокировать соцсеть",
-          hint: "Суверенитет важнее",
-          effects: { media: 5, popularity: -5, services: 3, economy: -3 },
-          result: "Соцсеть заблокирована. Обсуждения картошки перешли в неформальные беседы у подъездов — там их никто не модерировал.",
+          hint: "Аудитория холдингов вернётся",
+          effects: { media: 6, popularity: -5, economy: -3, services: 2 },
+          result: "Соцсеть заблокирована. Обсуждения картошки перешли в дворовые чаты — там их никто не модерирует.",
           delayed: [{ in: 5, effects: { popularity: -4, economy: -3 }, text: "Цены на картошку обсуждают шёпотом. Спорами. Местами — с угрозами конфискации лопат." }]
         },
         {
-          label: "Отказать регулятору",
+          label: "Отказать холдингам",
           hint: "Картошка дороже",
-          effects: { media: -6, popularity: 3, bureaucracy: -4 },
-          result: "Отказ получен. В рапорте «информационный суверенитет» теперь пишется с вопросительным знаком — очень выразительным."
+          effects: { media: -7, popularity: 3, economy: 2 },
+          result: "Отказано. Госхолдинги объявили «информационную забастовку»: программы вышли, но без прежнего воодушевления."
         },
         {
-          label: "Замедлить до 144 кбит/с",
+          label: "Замедлить соцсеть до 144 кбит/с",
           hint: "Суверенный компромисс",
-          effects: { media: 2, popularity: -2, economy: -1, services: 2 },
-          result: "Соцсеть притормозили. Картошка грузится 40 минут — жители успевают обумать жизнь и забыть про цены."
+          effects: { media: 4, popularity: -3, economy: -2, services: 2 },
+          result: "Соцсеть притормозили. Картошка грузится 40 минут — жители успевают обдумать жизнь и забыть про цены."
         }
       ]
     },
@@ -5403,7 +5537,7 @@ input[type="range"]::-moz-range-thumb {
       type: "demand",
       faction: "media",
       weight: 0.9,
-      title: "Популярный ведущий требует эфир",
+      title: "Ведущий вечерних новостей диктует условия",
       text: "Ведущий вечерних новостей, которого любят даже оппоненты, требует прайм-тайм и прибавку. «Я привык к аудитории», — говорит он. Аудитория, в свою очередь, привыкла к нему — и это пугает руководство.",
       options: [
         {
@@ -5414,16 +5548,16 @@ input[type="range"]::-moz-range-thumb {
         },
         {
           label: "Отказать",
-          hint: "Иерархия превыше",
-          effects: { media: -7, popularity: -3 },
-          result: "Отказан. Ведущий продолжает выходить в эфир с лицом человека, которому только что сказали «нет».",
-          delayed: [{ in: 2, effects: { popularity: -4 }, text: "Ведущего перевели в утренний эфир. Половина страны проснулась злой — вторая ещё спала." }]
+          hint: "Экономия и иерархия",
+          effects: { media: -6, popularity: -2, treasury: 18, bureaucracy: 3 },
+          result: "Ему отказали. Ведущий продолжает выходить в эфир с лицом человека, которому только что сказали «нет».",
+          delayed: [{ in: 2, effects: { popularity: -3 }, text: "Ведущего перевели в утренний эфир. Половина страны проснулась злой — вторая ещё спала." }]
         },
         {
           label: "Дать прайм-тайм, но для прогноза погоды",
           hint: "Кадровая ротация",
-          effects: { media: 2, popularity: 2, reputation: -2 },
-          result: "Ведущий получил Weather-слот. Обещает всем солнце — единственный прогноз в Ритимбании, который всегда сбывается."
+          effects: { media: 3, popularity: 3, reputation: -3 },
+          result: "Ведущий получил слот прогноза погоды. Обещает всем солнце — единственный прогноз в Ритимбании, который всегда сбывается."
         }
       ]
     },
@@ -5434,26 +5568,26 @@ input[type="range"]::-moz-range-thumb {
       weight: 1,
       cond: (s) => s.stats.usa < 40,
       art: "prison",
-      title: "Спецслужбы хотят закон об «иноагентах»",
-      text: "Спецслужбы предлагают расширить закон «иноагента» на журналистов, «задающих слишком много неудобных вопросов». Список таких вопросов уже составлен — 400 пунктов, растёт ежедневно.",
+      title: "ГосТВ хочет «иноагентов» среди конкурентов",
+      text: "Госканалы требуют распространить статус «иноагента» на независимые онлайн-СМИ: «наши конкуренты явно кому-то звонят». Независимые редакции уже сменили домены — и, кажется, победили.",
       options: [
         {
-          label: "Подписать закон",
-          hint: "Порядок и международный резонанс",
-          effects: { services: 7, media: -9, reputation: -6, usa: -8 },
-          result: "Закон подписан. Журналисты начали заполнять графу «иноагент» — в двух экземплярах, у нотариуса."
+          label: "Поддержать расширение",
+          hint: "Госканалы довольны, Запад — нет",
+          effects: { media: 6, services: 3, reputation: -6, usa: -8, popularity: -3 },
+          result: "Закон расширен. Госканалы получили лояльных зрителей, независимые редакции — смену домена и новый повод для скандала."
         },
         {
-          label: "Отклонить предложение",
-          hint: "Свобода и недовольство",
-          effects: { services: -5, media: 6, reputation: 5, usa: 5 },
-          result: "Отклонено. Спецслужбы ответили усиленным изучением журналистики — как потенциальной угрозы."
+          label: "Отказать госканалам",
+          hint: "Свобода и ворчание",
+          effects: { media: -7, services: -3, reputation: 5, usa: 5 },
+          result: "Отказано. Госканалы ворчат: конкуренты остались конкурентами — теперь ещё и с моральным преимуществом."
         },
         {
-          label: "Ограничить «почётными иноагентами»",
-          hint: "Звание дороже статуса",
-          effects: { services: 3, media: -4, reputation: -2, bureaucracy: 3 },
-          result: "Введено звание «почётный иноагент»: бейдж, льготы и право позировать с руководством отдела."
+          label: "Дать конкурентам госрекламу",
+          hint: "Вместо закона — контракт",
+          effects: { media: 4, treasury: -25, reputation: -2, bureaucracy: 3 },
+          result: "Вместо закона конкурентам предложили госрекламу: половина согласилась, вторая половина ждёт более выгодных условий."
         }
       ]
     },
@@ -5465,8 +5599,8 @@ input[type="range"]::-moz-range-thumb {
       weight: 1.2,
       cond: (s) => s.stats.inflation > 8,
       art: "globe",
-      title: "Партнёр диктует условия скидки на газ",
-      text: "Соседняя держава предлагает «братскую» скидку на газ — в обмен на транспортные права, порт и «информационное сотрудничество». Скидка — 10%, цена — южное крыло министерства и несколько «дружеских» уступок на международной арене.",
+      title: "Партнёр ставит условие: газ со скидкой",
+      text: "Соседняя держава ставит условие: «братская» скидка на газ — в обмен на транспортные права, порт и «информационное сотрудничество». Скидка — 10%, цена — южное крыло министерства и несколько «дружеских» уступок на международной арене.",
       options: [
         {
           label: "Принять скидку",
@@ -5477,13 +5611,13 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Вежливо отказаться",
           hint: "Суверенитет и подорожание",
-          effects: { reputation: 5, inflation: 2, popularity: -3, china: -4 },
+          effects: { reputation: 5, inflation: 2, popularity: -3, china: -5 },
           result: "Отказали красиво. Партнёр ответил «вежливой нотой» — это в дипломатии значит повестка в посольство."
         },
         {
           label: "Торговаться: скидка без порта",
           hint: "Порт останется нашим",
-          effects: { treasury: 20, reputation: 2, china: -2, bureaucracy: 3 },
+          effects: { treasury: 25, reputation: 2, china: -5, bureaucracy: 3 },
           result: "Торг удался: скидку дали, порт остался нашим. Партнёр улыбался, но глаза — прищурены.",
           delayed: [{ in: 4, effects: { treasury: -30 }, text: "Скидка «временно приостановлена» — до решения вопроса с портом. Решения нет, приостановка — постоянная." }]
         }
@@ -5494,8 +5628,8 @@ input[type="range"]::-moz-range-thumb {
       type: "demand",
       faction: "foreign",
       weight: 1,
-      title: "Держава просит военную базу",
-      text: "Дружественная держава предлагает арендовать «неиспользуемый уголок» Ритимбании под военную базу. «Стратегически это пустое место», — утверждает карта. Карта, впрочем, не живёт там.",
+      title: "Держава требует военную базу",
+      text: "Дружественная держава требует арендовать «неиспользуемый уголок» Ритимбании под военную базу: «это наша историческая потребность». «Стратегически пустое место» подтверждает карта. Карта, впрочем, не живёт там.",
       options: [
         {
           label: "Сдать уголок в аренду",
@@ -5524,11 +5658,11 @@ input[type="range"]::-moz-range-thumb {
       weight: 1.2,
       cond: (s) => s.stats.reputation > 40,
       art: "summit",
-      title: "Организация предлагает саммит мира",
-      text: "Международная организация предлагает Ритимбании провести саммит мира. «Уникальный шанс стать центром мировой дипломатии», — гласит письмо. Цена «центрованности» — бюджет, равный годовому бюджету небольшой области.",
+      title: "Держава требует саммит в Ритимбании",
+      text: "Держава настаивает: саммит мира должен пройти в Ритимбании — «это ваша историческая миссия». Цена «миссии» — бюджет, равный годовому бюджету небольшой области.",
       options: [
         {
-          label: "Провести саммит блеска",
+          label: "Провести саммит с блеском",
           hint: "Дорого, но престижно",
           effects: { treasury: -90, reputation: 12, eu: 5, usa: 5, popularity: 3 },
           result: "Саммит состоялся. История запомнит рукопожатия, ковёр и 4000 одинаковых обедов. Ритимбания — центр дипломатии!"
@@ -5536,13 +5670,13 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Вежливо отказаться",
           hint: "Экономия и закат",
-          effects: { reputation: -5, treasury: 10 },
+          effects: { reputation: -5, treasury: 25 },
           result: "Саммит прошёл в соседней стране. В итоговом коммюнике Ритимбания упомянута однажды — в списке «регионов обеспокоенности»."
         },
         {
           label: "Провести совместно с соседом",
           hint: "Слава разделена",
-          effects: { treasury: -40, reputation: 6, eu: 3, china: 3, bureaucracy: 3 },
+          effects: { treasury: -40, reputation: 6, eu: 5, china: 5, bureaucracy: 3 },
           result: "Совместный саммит прошёл. Ковёр — общий, обед — разный, фотографии — все совместные.",
           delayed: [{ in: 3, effects: { reputation: 3 }, text: "Сосед получил заголовки, Ритимбания — переговорный канал. Честное место в истории." }]
         }
@@ -5554,55 +5688,55 @@ input[type="range"]::-moz-range-thumb {
       faction: "foreign",
       weight: 1.1,
       cond: (s) => s.stats.treasury < 150,
-      title: "Держава предлагает «дружеский» кредит",
-      text: "Банк развития дружественной державы предлагает кредит «ради дружбы»: низкая ставка, долгий срок, но тратить можно только на подрядчиков державы-кредитора. Дружба, оказывается, имеет условия обслуживания.",
+      title: "Кредитор настаивает на своих условиях",
+      text: "Банк развития дружественной державы ставит условие кредита «ради дружбы»: низкая ставка, долгий срок, но тратить — только на подрядчиков державы-кредитора. Дружба, оказывается, имеет условия обслуживания.",
       options: [
         {
-          label: "Взять кредит",
+          label: "Принять «дружеский» транш",
           hint: "Деньги с условиями",
           effects: { treasury: 120, economy: 4, reputation: -3 },
           result: "Деньги пришли и сразу поехали: на дороги, мосты и «семинары повышения квалификации» державы-кредитора."
         },
         {
-          label: "Отказаться",
+          label: "Вернуть долг гордостью",
           hint: "Суверенитет и трудно",
-          effects: { economy: -3, reputation: -2, eu: 3 },
+          effects: { economy: -3, reputation: -2, eu: 5, popularity: 4 },
           result: "Кредит отклонён. Экономика вздохнула, партнёр обиделся, зато подрядчики остались наши — то есть друзья министерства."
         },
         {
-          label: "Взять половину, торговаться",
+          label: "Возьмём половину — и поторговаться",
           hint: "Компромисс с условиями",
           effects: { treasury: 60, economy: 2, bureaucracy: 4, reputation: 1 },
           result: "Половину взяли, половину отложили «до улучшения условий». Условия не улучшаются — это их бизнес-модель.",
-          delayed: [{ in: 5, effects: { treasury: -35 }, text: "Вторая половина кредита «заморожена до пересмотра условий». Пересмотр условий запланирован «после пересмотра»." }]
+          delayed: [{ in: 5, effects: { treasury: -75, reputation: -2 }, text: "Вторая половина «заморожена до пересмотра условий». Пересмотр запланирован «после пересмотра», а проценты капают." }]
         }
       ]
     },
     {
-      id: "dm_foreign_embassy",
+      id: "dm_foreign_consulate",
       type: "demand",
       faction: "foreign",
       weight: 0.9,
-      title: "Минфин хочет закрыть посольства",
-      text: "Минфин предлагает закрыть три посольства «в целях оптимизации». Послы возмущены: «Где же мы будем демонстрировать полное присутствие?» Минфин отвечает: «Дома, перед экраном».",
+      title: "Держава требует консульство",
+      text: "Соседняя держава требует открыть консульство в южной провинции: «у нас там 300 тысяч соотечественников». Соотечественников там нет, но требование уже зарегистрировано и «находится на контроле».",
       options: [
         {
-          label: "Закрыть посольства",
-          hint: "Экономия и одиночество",
-          effects: { treasury: 35, reputation: -6, bureaucracy: -3 },
-          result: "Посольства закрыты. Дипломатам предложена «маятниковая» форма: работать из столицы, приезжать — по четвергам."
+          label: "Открыть консульство",
+          hint: "Дружба и расходы",
+          effects: { treasury: -30, reputation: 4, china: 5, bureaucracy: 3 },
+          result: "Консульство открыли. 300 тысяч соотечественников явились все вместе — двенадцать человек и консул, который их не ищет."
         },
         {
-          label: "Оставить все посольства",
-          hint: "Престиж дороже",
-          effects: { treasury: -30, reputation: 4, bureaucracy: 4 },
-          result: "Посольства остались. Послам назначили надбавку «за усиленную работу в удалённом формате»."
+          label: "Отказать державе",
+          hint: "Вежливый отказ",
+          effects: { china: -5, reputation: -3, stability: 2 },
+          result: "Отказано. Держава отозвала посла «для консультаций» — консультации продлятся не менее трёх лет."
         },
         {
-          label: "Закрыть одно, два «для красоты»",
-          hint: "Оптимизация по-русски",
-          effects: { treasury: 15, reputation: -1, bureaucracy: 2 },
-          result: "Компромисс: одно посольство закрыли, два оставили «для красоты». Красота дорогого стоит — особенно в отчёте."
+          label: "Согласиться, но «с ограниченным штатом»",
+          hint: "Формально — согласие",
+          effects: { reputation: 3, china: 5, treasury: -15, bureaucracy: 3 },
+          result: "Консульство с «ограниченным штатом» открыто: консул, водитель и переводчик, который заодно водитель."
         }
       ]
     },
@@ -5624,15 +5758,15 @@ input[type="range"]::-moz-range-thumb {
         {
           label: "Отказать с патриотичным заявлением",
           hint: "Суверенная гордость",
-          effects: { reputation: -4, usa: -5, eu: -4, popularity: 4, oligarchs: 4 },
+          effects: { reputation: -4, usa: -5, eu: -4, popularity: 6, oligarchs: 5 },
           result: "Отказ обёрнут в патриотическую обёртку. Инвесторы уехали, зато заявление скачали 2 миллиона раз."
         },
         {
           label: "Частичное облегчение ради «партнёрства»",
           hint: "Партнёрство с условиями",
-          effects: { usa: 4, eu: 3, treasury: 40, oligarchs: 3, reputation: 2, bureaucracy: 3 },
+          effects: { usa: 5, eu: 5, treasury: 40, oligarchs: 3, reputation: 2, bureaucracy: 3, popularity: -4 },
           result: "Партнёрство заключено. Первое условие — «гармонизация законодательства» — уже в работе.",
-          delayed: [{ in: 4, effects: { treasury: -25 }, text: "Гармонизация законодательства началась: первый законопроект уже «рассматривается в рабочих целях»." }]
+          delayed: [{ in: 4, effects: { treasury: -25, corruption: 3 }, text: "Гармонизация законодательства шла кипуче: первый законопроект принят, второй «рассматривается в рабочих целях»." }]
         }
       ]
     }
@@ -6121,7 +6255,111 @@ input[type="range"]::-moz-range-thumb {
   ];
 
   // src/js/data/tracks/folk.js
-  var folk_default = [];
+  var folk_default = [
+    {
+      // Ля минор (гармонический: G# в E7-арпеджио). 128 шагов = 8 тактов 4/4.
+      // [0..63] припев (A B C D), где B и D — вариация «в саду ягода-малинка»; [64..127] — повтор с каденциями.
+      // Фраза A: «Калинка, калинка, калинка моя» (E-D-B-C D-B-C D-C-B-A),
+      // B: «В саду ягода малинка, малинка моя», C: «Эх, калинка…», D: повтор B.
+      id: "folk_kalinka",
+      title: "Калинка",
+      bpm: 144,
+      loop: true,
+      gain: 0.9,
+      patterns: {
+        lead: "E5:2 D5:2 B4:2 C5:2 D5:2 B4:2 C5:2 D5:2 C5:2 B4:2 A4:8 -:4 E5:2 E5:2 D5:2 C5:2 B4:2 C5:2 D5:2 B4:2 C5:2 D5:2 C5:2 B4:2 A4:8 E5:2 E5:2 D5:2 B4:2 C5:2 D5:2 B4:2 C5:2 D5:2 C5:2 B4:2 A4:6 -:4 E5:2 E5:2 D5:2 C5:2 B4:2 C5:2 D5:2 B4:2 C5:2 D5:2 C5:2 B4:2 A4:4 -:4",
+        bass: "A2:2 E3:2 A3:2 E3:2 A2:2 E3:2 A3:2 E3:2 A2:2 E3:2 A3:2 E3:2 A2:2 E3:2 E2:2 E3:2 A2:2 E3:2 A3:2 E3:2 A2:2 E3:2 A3:2 E3:2 A2:2 E3:2 A3:2 E3:2 A2:2 E3:2 E2:2 E3:2 A2:2 E3:2 A3:2 E3:2 A2:2 E3:2 A3:2 E3:2 A2:2 E3:2 A3:2 E3:2 A2:2 E3:2 E2:2 E3:2 A2:2 E3:2 A3:2 E3:2 A2:2 E3:2 A3:2 E3:2 A2:2 E3:2 A3:2 E3:2 A2:2 E3:2 E2:2 E3:2",
+        arp: "A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E3:1 G#3:1 B3:1 E4:1 A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E3:1 G#3:1 B3:1 E4:1 A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E3:1 G#3:1 B3:1 E4:1",
+        drums: "K..HS..HK..HS.H.K..HS..HK..HS.H.K..HS..HK..HS.H.K..HS..HK..HS.SSK..HS..HK..HS.H.K..HS..HK..HS.H.K..HS..HK..HS.H.K..HS..HK..HS.SS"
+      }
+    },
+    {
+      // Соль мажор. 128 шагов = 16 тактов 2/4 (по 8 шагов). 152 bpm.
+      // A (такты 1–8): плясовой «галоп» (две 16-х + восьмая) G A B D | D B, C B A | G A B,
+      //   подъём к G5–A5 в тактах 3–6 и каденция B-A-G. B (такты 9–16): контраст в e-moll (такты 9–10),
+      //   затем C | D7 | G | C→G | D7 | D7 с возвратом через доминанту D5 к тонике.
+      id: "folk_kazachok",
+      title: "Казачок",
+      bpm: 152,
+      loop: true,
+      gain: 0.9,
+      patterns: {
+        lead: "G4:1 A4:1 B4:2 D5:1 D5:1 B4:2 C5:1 B4:1 A4:2 G4:1 A4:1 B4:2 G4:1 A4:1 B4:2 D5:1 D5:1 G5:2 F#5:1 E5:1 D5:2 B4:1 A4:1 G4:2 B4:1 C5:1 D5:2 G5:1 F#5:1 G5:2 A5:1 G5:1 F#5:2 E5:1 F#5:1 G5:2 B4:1 C5:1 D5:2 E5:1 D5:1 C5:2 B4:1 A4:1 G4:2 B4:1 A4:1 G4:2 E5:1 E5:1 B4:2 E5:1 E5:1 G5:2 F#5:1 G5:1 E5:2 B4:1 D5:1 E5:2 C5:1 C5:1 E5:2 G5:1 E5:1 C5:2 D5:1 D5:1 F#5:2 A5:2 F#5:2 G5:1 F#5:1 G5:2 B4:1 C5:1 D5:2 E5:1 D5:1 C5:2 B4:1 A4:1 B4:2 D5:1 D5:1 C5:2 A4:1 B4:1 C5:2 D5:1 C5:1 B4:2 A4:1 B4:1 C5:1 D5:1",
+        bass: "G2:2 D3:2 G2:2 D3:2 G2:2 D3:2 G2:2 D3:2 G2:2 D3:2 G2:2 D3:2 G2:2 D3:2 G2:2 D3:2 G2:2 D3:2 G2:2 D3:2 G2:2 D3:2 G2:2 D3:2 C3:2 G3:2 C3:2 G3:2 G2:2 D3:2 G2:2 D3:2 E2:2 B2:2 E2:2 B2:2 E2:2 B2:2 E2:2 B2:2 C3:2 G3:2 C3:2 G3:2 D2:2 A2:2 D3:2 A2:2 G2:2 D3:2 G2:2 D3:2 C3:2 G3:2 G2:2 D3:2 D2:2 A2:2 D3:2 A2:2 D2:2 A2:2 D3:2 A2:2",
+        arp: "G3:2 B3:2 D4:2 B3:2 G3:2 B3:2 D4:2 B3:2 G3:2 B3:2 D4:2 B3:2 G3:2 B3:2 D4:2 B3:2 G3:2 B3:2 D4:2 B3:2 G3:2 B3:2 D4:2 B3:2 C4:2 E4:2 G4:2 E4:2 G3:2 B3:2 D4:2 B3:2 E3:2 G3:2 B3:2 G3:2 E3:2 G3:2 B3:2 G3:2 C4:2 E4:2 G4:2 E4:2 D4:2 F#4:2 A4:2 F#4:2 G3:2 B3:2 D4:2 B3:2 C4:2 E4:2 G3:2 B3:2 D4:2 F#4:2 A4:2 F#4:2 D4:2 F#4:2 A4:2 F#4:2",
+        drums: "K..HS.H.K..HS.H.K..HS.H.K..HS.SSK..HS.H.K..HS.H.K..HS.H.K..HS.SSK..HS.H.K..HS.H.K..HS.H.K..HS.SSK..HS.H.K..HS.H.K..HS.SSK..HS.SS"
+      }
+    },
+    {
+      // Ми минор (оригинал — ля минор, транспонирован на квинту вверх). 128 шагов = 8 тактов 4/4.
+      // A (такты 1–4): B5-F#5-G5 | A5-G5-F#5, E5-E5-G5 | B5-A5-G5, F#5(пунктир)-G5-A5-B5, G5-E5-E5.
+      // B (такты 5–8): подъём A5-C6-E6 и вершина D6-C6, B5-G5-B5-A5-G5-F#5, F#5-G5-A5-B5-G5, каденция E5.
+      // Гармония: Em | Em | B7 | Em || Am | Em | B7 | Em.
+      id: "folk_korobeiniki",
+      title: "Коробейники",
+      bpm: 136,
+      loop: true,
+      gain: 0.9,
+      patterns: {
+        lead: "B5:4 F#5:2 G5:2 A5:4 G5:2 F#5:2 E5:4 E5:2 G5:2 B5:4 A5:2 G5:2 F#5:6 G5:2 A5:4 B5:4 G5:4 E5:4 E5:4 -:4 A5:4 C6:4 E6:4 D6:2 C6:2 B5:4 G5:2 B5:2 A5:2 G5:2 F#5:4 F#5:4 G5:2 A5:2 B5:4 G5:4 E5:4 E5:4 -:8",
+        bass: "E2:2 E3:2 E2:2 E3:2 B2:2 E3:2 E2:2 E3:2 E2:2 E3:2 E2:2 E3:2 B2:2 E3:2 E2:2 E3:2 B2:2 F#3:2 B2:2 F#3:2 B2:2 F#3:2 D#3:2 F#3:2 E2:2 E3:2 E2:2 E3:2 B2:2 E3:2 E2:2 E3:2 A2:2 E3:2 A2:2 E3:2 A2:2 E3:2 A2:2 E3:2 E2:2 E3:2 E2:2 E3:2 B2:2 E3:2 E2:2 E3:2 B2:2 F#3:2 B2:2 F#3:2 B2:2 F#3:2 D#3:2 F#3:2 E2:2 E3:2 E2:2 E3:2 B2:2 E3:2 E2:2 E3:2",
+        arp: "E4:2 G4:2 B4:2 G4:2 E4:2 G4:2 B4:2 G4:2 E4:2 G4:2 B4:2 G4:2 E4:2 G4:2 B4:2 G4:2 B3:2 D#4:2 F#4:2 A4:2 B4:2 A4:2 F#4:2 D#4:2 E4:2 G4:2 B4:2 G4:2 E4:2 G4:2 B4:2 G4:2 A3:2 C4:2 E4:2 C4:2 A3:2 C4:2 E4:2 C4:2 E4:2 G4:2 B4:2 G4:2 E4:2 G4:2 B4:2 G4:2 B3:2 D#4:2 F#4:2 A4:2 B4:2 A4:2 F#4:2 D#4:2 E4:2 G4:2 B4:2 G4:2 E4:2 G4:2 B4:2 G4:2",
+        drums: "K..HS.H.K..HS.H.K..HS.H.K..HS.H.K..HS.H.K..HS.H.K..HS.H.K..HS.SSK..HS.H.K..HS.H.K..HS.H.K..HS.H.K..HS.H.K..HS.H.K..HS.H.K..HS.SS"
+      }
+    },
+    {
+      // До мажор, 2/4 (16 шагов = 1 строка = 2 такта 2/4). 96 шагов = 6 строк куплета. 104 bpm.
+      // Строки: 1) «В лесу родилась ёлочка» G4 E5 E5 D5 E5 C5 G4; 2) «в лесу она росла» G4 E5 E5 F5 D5 G5;
+      // 3) «Зимой и летом стройная» G5 A4 A4 F5 F5 E5 D5 C5; 4) «Зелёная была» G4 E5 E5 D5 E5 C5;
+      // 5–6) повтор строк 3–4 (вторая половина куплета всегда повторяется).
+      // Гармония: C | C→F→G | F→C | C→F→C || F→C | C→F→C.
+      id: "folk_olovianka",
+      title: "В лесу родилась ёлочка",
+      bpm: 104,
+      loop: true,
+      gain: 0.9,
+      patterns: {
+        lead: "G4:2 E5:2 E5:2 D5:2 E5:2 C5:2 G4:4 G4:2 E5:2 E5:2 F5:2 D5:2 G5:6 G5:2 A4:2 A4:2 F5:2 F5:2 E5:2 D5:2 C5:2 G4:2 E5:2 E5:2 D5:2 E5:2 C5:6 G5:2 A4:2 A4:2 F5:2 F5:2 E5:2 D5:2 C5:2 G4:2 E5:2 E5:2 D5:2 E5:2 C5:6",
+        bass: "C3:2 G3:2 C3:2 G3:2 C3:2 G3:2 G2:2 D3:2 C3:2 G3:2 C3:2 G3:2 F2:2 C3:2 G2:2 D3:2 F2:2 C3:2 F2:2 C3:2 F2:2 C3:2 C3:2 G3:2 C3:2 G3:2 C3:2 G3:2 F2:2 C3:2 C3:2 G3:2 F2:2 C3:2 F2:2 C3:2 F2:2 C3:2 C3:2 G3:2 C3:2 G3:2 C3:2 G3:2 F2:2 C3:2 C3:2 G3:2",
+        arp: "E4:2 G4:2 C5:2 G4:2 E4:2 G4:2 D4:2 G4:2 E4:2 G4:2 C5:2 G4:2 F4:2 A4:2 G4:2 B4:2 F4:2 A4:2 C5:2 A4:2 F4:2 A4:2 E4:2 G4:2 E4:2 G4:2 C5:2 G4:2 F4:2 A4:2 E4:2 G4:2 F4:2 A4:2 C5:2 A4:2 F4:2 A4:2 E4:2 G4:2 E4:2 G4:2 C5:2 G4:2 F4:2 A4:2 E4:2 G4:2",
+        drums: "K.H.H.H.S.H.H.H.K.H.H.H.S.H.H.H.K.H.H.H.S.H.H.H.K.H.H.H.S.H.H.H.K.H.H.H.S.H.H.H.K.H.H.H.S.H.H.H."
+      }
+    },
+    {
+      // Оригинальный Военный марш, си-бемоль мажор, 116 bpm. 128 шагов = 8 тактов 4/4.
+      // A (такты 1–4): фанфарный зачин Bb-D-F-D-Bb-A-G, ответ F-G-F-Eb-D, секвенция D-Eb-F-G-A-G-F,
+      //   каденция D-C-Bb … D-F-Bb (подъём к Bb5).
+      // B (такты 5–8): лирическая середина в субдоминанте (Eb: G-Eb-G-Bb-G-Eb, Bb: F-D-F-Bb-F-D),
+      //   подъём C-D-Eb-F-G-A-G и финальная фанфара D-F-Bb-A-G-F. Гармония: Bb|Eb→Bb|F7|Bb || Eb|Bb|F7|Bb.
+      id: "folk_military_march",
+      title: "Военный марш",
+      bpm: 116,
+      loop: true,
+      gain: 0.92,
+      patterns: {
+        lead: "Bb4:2 D5:2 F5:2 D5:2 Bb5:4 A5:2 G5:2 F5:2 G5:2 F5:2 Eb5:2 D5:4 D5:4 D5:2 Eb5:2 F5:2 G5:2 A5:4 G5:2 F5:2 D5:2 C5:2 Bb4:4 D5:2 F5:2 Bb5:4 G5:4 Eb5:2 G5:2 Bb5:2 G5:2 Eb5:4 F5:4 D5:2 F5:2 Bb5:2 F5:2 D5:4 C5:2 D5:2 Eb5:2 F5:2 G5:4 A5:2 G5:2 D5:2 F5:2 Bb5:4 A5:2 G5:2 F5:2 -:2",
+        bass: "Bb2:4 F2:4 Bb2:4 F2:4 Eb2:4 Bb2:4 Bb2:4 F2:4 F2:4 C3:4 F2:4 C3:4 Bb2:4 F2:4 Bb2:4 F2:4 Eb2:4 Bb2:4 Eb2:4 Bb2:4 Bb2:4 F2:4 Bb2:4 F2:4 F2:4 C3:4 F2:4 C3:4 Bb2:4 F2:4 Bb2:4 F2:4",
+        arp: "Bb3:2 D4:2 F4:2 D4:2 Bb3:2 D4:2 F4:2 D4:2 Eb3:2 G3:2 Bb3:2 G3:2 Bb3:2 D4:2 F4:2 D4:2 F3:2 A3:2 C4:2 A3:2 F3:2 A3:2 C4:2 A3:2 Bb3:2 D4:2 F4:2 D4:2 Bb3:2 D4:2 F4:2 D4:2 Eb3:2 G3:2 Bb3:2 G3:2 Eb3:2 G3:2 Bb3:2 G3:2 Bb3:2 D4:2 F4:2 D4:2 Bb3:2 D4:2 F4:2 D4:2 F3:2 A3:2 C4:2 A3:2 F3:2 A3:2 C4:2 A3:2 Bb3:2 D4:2 F4:2 D4:2 Bb3:2 D4:2 F4:2 D4:2",
+        drums: "K.H.S.H.K.K.S.H.K.H.S.H.K.K.S.H.K.H.S.H.K.K.S.H.K.H.S.H.K.SSSSSSK.H.S.H.K.K.S.H.K.H.S.H.K.K.S.H.K.H.S.H.K.K.S.H.K.H.S.H.K.SSSSSS"
+      }
+    },
+    {
+      // Оригинальный Новогодний вальс, ре мажор, 3/4, 132 bpm. 96 шагов = 8 тактов по 12 шагов.
+      // A (такты 1–4): A5-B5-A5-F#5 | G5-F#5-E5-D5 | E5-F#5-G5-B5 | A5-G5-E5-C#5 (D | G | Em | A7).
+      // B (такты 5–8): D5-F#5-A5-D6 (кульминация) | B5-A5-G5-B5 | E5-G5-B5-A5-G5 | A5-G5-E5-C#5-A4 (D | G | Em→A7 | A7).
+      id: "folk_newyear_waltz",
+      title: "Новогодний вальс",
+      bpm: 132,
+      loop: true,
+      gain: 0.9,
+      patterns: {
+        lead: "A5:4 B5:2 A5:2 F#5:4 G5:4 F#5:2 E5:2 D5:4 E5:4 F#5:2 G5:2 B5:4 A5:4 G5:2 E5:2 C#5:4 D5:4 F#5:2 A5:2 D6:4 B5:4 A5:2 G5:2 B5:4 E5:4 G5:2 B5:2 A5:2 G5:2 A5:2 G5:2 E5:2 C#5:2 A4:4",
+        bass: "D3:4 A3:4 A3:4 G2:4 D3:4 D3:4 E2:4 B2:4 B2:4 A2:4 E3:4 E3:4 D3:4 A3:4 A3:4 G2:4 D3:4 D3:4 E2:4 B2:4 A2:4 A2:4 E3:4 E3:4",
+        arp: "D4:2 F#4:2 A4:2 D5:2 A4:2 F#4:2 G3:2 B3:2 D4:2 G4:2 D4:2 B3:2 E3:2 G3:2 B3:2 E4:2 B3:2 G3:2 A3:2 C#4:2 E4:2 G4:2 E4:2 C#4:2 D4:2 F#4:2 A4:2 D5:2 A4:2 F#4:2 G3:2 B3:2 D4:2 G4:2 D4:2 B3:2 E3:2 G3:2 B3:2 E4:2 A3:1 C#4:1 E4:1 G4:1 A3:2 C#4:2 E4:2 G4:2 E4:2 C#4:2",
+        drums: "K...H...H...K...H...H...K...H...H...K...H...S...K...H...H...K...H...H...K...H...H...K...H...S..."
+      }
+    }
+  ];
 
   // src/js/data/tracks/themes-a.js
   var themes_a_default = [
@@ -6240,7 +6478,110 @@ input[type="range"]::-moz-range-thumb {
   ];
 
   // src/js/data/tracks/themes-b.js
-  var themes_b_default = [];
+  var themes_b_default = [
+    {
+      // Мистер Бин: немое кино, кларнет-«квадрат». F-мажор, плутующий мотив с хроматическим
+      // «крадущимся» проходом (такт 5) и комическим октавным падением; лёгкий свинговый бит.
+      id: "theme_mr_bean",
+      title: "Мистер Бин: тихий кинокомик",
+      bpm: 108,
+      loop: true,
+      gain: 0.95,
+      patterns: {
+        lead: "C5:2 F5:2 A5:4 F5:2 D5:2 C5:4 E5:2 F5:2 G5:4 F5:2 E5:2 D5:4 C5:2 D5:2 E5:4 D5:2 C5:2 Bb4:4 A4:2 Bb4:2 C5:4 D5:2 E5:2 F5:4 F4:2 G4:2 Ab4:2 A4:2 Bb4:4 -:4 C5:2 Bb4:2 A4:4 F4:4 -:4",
+        bass: "F3:4 C3:4 F3:4 C3:4 Bb2:4 F3:4 Bb2:4 F3:4 C3:4 G3:4 C3:4 G3:4 F3:4 C3:4 F3:4 C3:4 F3:4 F3:4 Bb2:4 Bb2:4 C3:4 G3:4 F3:8",
+        drums: "K..H..H.S..H..H.K..H..H.S..H..H.K..H..H.S..H..H.K..H..H.S..H..H.K..H..H.S..H..H.K..H..H.S..H..H."
+      }
+    },
+    {
+      // Шрек: болотный фолк, флейта. Ля-минор с дорийским окрасом, напевная тема с арпеджио
+      // и кульминацией (скачок к A5 в такте 5); бас-основа i–VII–iv–i, мягкий плясовой ритм с подхватом.
+      id: "theme_shrek",
+      title: "Шрек: болотная сказка",
+      bpm: 110,
+      loop: true,
+      gain: 0.9,
+      patterns: {
+        lead: "A4:4 C5:4 E5:4 D5:4 C5:4 D5:4 E5:6 -:2 F5:4 E5:4 D5:4 C5:4 D5:6 E5:2 F5:4 E5:4 A5:4 G5:4 E5:4 C5:4 D5:4 E5:4 A4:8",
+        bass: "A2:4 E3:4 A2:4 E3:4 A2:4 E3:4 A2:4 E3:4 F2:4 C3:4 F2:4 C3:4 D3:4 A3:4 D3:4 A3:4 A2:4 E3:4 A2:4 E3:4 E3:4 B2:4 A2:8",
+        drums: "K.H.S.H.K.H.S.HOK.H.S.H.K.H.S.HOK.H.S.H.K.H.S.HOK.H.S.H.K.H.S.HOK.H.S.H.K.H.S.HOK.H.S.H.K.H.S.HO"
+      }
+    },
+    {
+      // Вейдер: мрачная космическая тема. Ре-минор, гулкий дрон, медленные долгие ноты, «пустой»
+      // такт с паузой (вакуум), тревожное сердцебиение кик-двояка; без резких ритмов.
+      id: "theme_vader",
+      title: "Вейдер: тьма и космос",
+      bpm: 88,
+      loop: true,
+      gain: 0.9,
+      patterns: {
+        lead: "A4:4 D5:4 F5:4 E5:4 D5:6 C5:2 Bb4:4 A4:4 D5:4 F5:4 E5:4 C5:4 D5:8 -:8 C5:4 D5:4 C5:4 Bb4:4 A4:4 Bb4:4 A4:8",
+        bass: "D2:8 A2:8 D2:8 A2:8 G2:8 D3:8 D2:8 D3:8 G2:8 D3:8 D2:8 D3:8",
+        arp: "D4:4 F4:4 A4:4 F4:4 D4:8 A4:8 G3:4 Bb3:4 D4:4 Bb3:4 D4:4 F4:4 A4:4 F4:4 G3:4 Bb3:4 D4:4 Bb3:4 D4:4 A3:4 D4:4 A3:4",
+        drums: "K..K............K..K............K..K............K..K............K..K............K..K............"
+      }
+    },
+    {
+      // Наполеон: имперский марш. До-мажор, точечный ритм, арпеджио восходящих трезвучий,
+      // минорное отклонение (Am) в середине и кульминация до C6; маршевый малый барабан.
+      id: "theme_napoleon",
+      title: "Наполеон: имперский марш",
+      bpm: 118,
+      loop: true,
+      gain: 0.95,
+      patterns: {
+        lead: "G4:2 C5:2 E5:4 G5:6 -:2 F5:4 D5:4 E5:6 -:2 E5:4 C5:4 D5:4 B4:4 C5:4 G4:4 C5:8 A4:4 C5:4 E5:4 A5:4 G5:4 F5:4 E5:4 D5:4 E5:4 G5:4 C6:8 G5:4 E5:4 C5:8",
+        bass: "C3:4 G3:4 C3:4 G3:4 F3:8 C3:8 A2:4 E3:4 G2:4 D3:4 C3:4 G3:4 C3:8 A2:4 E3:4 A2:4 E3:4 F3:8 G2:8 C3:4 G3:4 C3:4 G3:4 G2:4 D3:4 C3:8",
+        drums: "K.S.S.S.K.S.S.S.K.S.S.S.K.S.S.S.K.S.S.S.K.S.S.S.K.S.S.S.K.S.S.S.K.S.S.S.K.S.S.S.K.S.S.S.K.S.S.S.K.S.S.S.K.S.S.S.K.S.S.S.K.S.S.S."
+      }
+    },
+    {
+      // Генерал: диванно-штабной марш. Соль-минор, чеканящийся точечный ритм, минорная помпезность
+      // с хроматической окраской (Eb), «парадная» мелодия с кадансом в конце каждой фразы.
+      id: "theme_general_divan",
+      title: "Генерал: диванный марш",
+      bpm: 114,
+      loop: true,
+      gain: 0.9,
+      patterns: {
+        lead: "G4:4 Bb4:4 D5:6 -:2 C5:4 Bb4:4 A4:6 -:2 D5:4 Eb5:4 D5:4 C5:4 Bb4:4 A4:4 G4:8 C5:4 Eb5:4 G5:4 F5:4 D5:4 Bb4:4 G4:8",
+        bass: "G2:4 D3:4 G2:4 D3:4 G2:4 D3:4 G2:4 D3:4 C3:4 G3:4 C3:4 G3:4 G2:4 D3:4 G2:4 D3:4 C3:4 G3:4 C3:4 G3:4 G2:4 D3:4 G2:8",
+        drums: "K..S..S.K..S..S.K..S..S.K..S..S.K..S..S.K..S..S.K..S..S.K..S..S.K..S..S.K..S..S.K..S..S.K..S..S."
+      }
+    },
+    {
+      // Король Пельмень — народная плясовая. Ре-мажор, быстрая, с гудящим «гусли-дроном» (арп-остинато),
+      // нисходящие и восходящие бега, финальный оборот к тонике; двойной кик для разгона.
+      id: "theme_king_pelmeni",
+      title: "Король Пельмень: плясовая",
+      bpm: 136,
+      loop: true,
+      gain: 0.95,
+      patterns: {
+        lead: "D5:4 E5:4 F#5:4 A5:4 F#5:4 E5:4 D5:6 A4:2 G5:4 D5:4 B4:4 D5:4 A4:4 C#5:4 E5:4 A5:4 D5:2 F#5:2 A5:4 F#5:2 D5:2 E5:4 C#5:2 E5:2 A5:4 E5:2 C#5:2 B4:4 B4:2 D5:2 G5:4 D5:2 B4:2 G4:4 F#5:4 E5:4 D5:8",
+        bass: "D3:4 A3:4 D3:4 A3:4 D3:4 A2:4 D3:4 A3:4 G2:4 D3:4 G2:4 D3:4 A2:4 E3:4 A2:4 E3:4 D3:4 A3:4 D3:4 A3:4 A2:4 E3:4 A2:4 E3:4 G2:4 D3:4 G2:4 D3:4 D3:4 A2:4 D3:8",
+        arp: "D4:2 A4:2 D4:2 A4:2 D4:2 A4:2 D4:2 A4:2 D4:2 A4:2 D4:2 A4:2 D4:2 A4:2 D4:2 A4:2 G3:2 D4:2 G3:2 D4:2 G3:2 D4:2 G3:2 D4:2 A3:2 E4:2 A3:2 E4:2 A3:2 E4:2 A3:2 E4:2 D4:2 A4:2 D4:2 A4:2 D4:2 A4:2 D4:2 A4:2 A3:2 E4:2 A3:2 E4:2 A3:2 E4:2 A3:2 E4:2 G3:2 D4:2 G3:2 D4:2 G3:2 D4:2 G3:2 D4:2 A2:2 A2:2 A2:2 A2:2 D3:2 D3:2 D3:2 D3:2",
+        drums: "K.H.S.H.K.K.S.H.K.H.S.H.K.K.S.H.K.H.S.H.K.K.S.H.K.H.S.H.K.K.S.H.K.H.S.H.K.K.S.H.K.H.S.H.K.K.S.H.K.H.S.H.K.K.S.H.K.H.S.H.K.K.S.H."
+      }
+    },
+    {
+      // Профессор Хаос: тема сумасшедшего эксперимента. Ми-минор с хроматикой, асимметричная 7-тактовая
+      // фраза, хроматические взлёты (такты 2 и 4), осцилляторный 16-й арп-«Тесла» с паузами,
+      // нервная дробь с удвоенным малым барабаном.
+      id: "theme_professor_chaos",
+      title: "Профессор Хаос: безумная формула",
+      bpm: 144,
+      loop: true,
+      gain: 0.95,
+      patterns: {
+        lead: "E5:2 G5:2 B5:2 G5:2 E5:2 F#5:2 G5:4 E5:2 F5:2 F#5:2 G5:2 G#5:2 A5:6 A5:4 G5:2 F#5:2 E5:4 D5:4 G4:2 A4:2 Bb4:2 B4:2 C5:4 C#5:4 D5:4 E5:4 F#5:8 E5:2 B4:2 E5:2 B4:2 E5:4 G5:4 B5:2 A5:2 G#5:2 F#5:2 E5:8",
+        bass: "E3:4 B2:4 E3:4 B3:4 E3:4 E3:4 A2:4 A2:4 E3:4 E3:4 D3:4 D3:4 G2:4 A2:4 Bb2:4 B2:4 D3:8 E3:8 E3:4 B2:4 E3:4 E3:4 E3:4 B2:4 E3:8",
+        arp: "E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 -:16 D4:1 A4:1 D4:1 A4:1 D4:1 A4:1 D4:1 A4:1 D4:1 A4:1 D4:1 A4:1 D4:1 A4:1 D4:1 A4:1 -:16 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 -:16 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1 E4:1 B4:1",
+        drums: "K.H.SSH.K.H.SSH.K.H.SSH.K.H.SSH.K.H.SSH.K.H.SSH.K.H.SSH.K.H.SSH.K.H.SSH.K.H.SSH.K.H.SSH.K.H.SSH.K.H.SSH.K.H.SSH."
+      }
+    }
+  ];
 
   // src/js/data/tracks/crises.js
   var crises_default = [
@@ -6618,6 +6959,7 @@ input[type="range"]::-moz-range-thumb {
     "portrait:vader": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAACcFBMVEUdISsPExlBSVceIy45QE4dIissM0AWGyQjKDMuNEA0OkcWGyMaHiZ6LyoXHCUpMD0eIywaHygZHScsMj4aHignLTkgJTAwOkYfJjAgJC8iJzIeIy0aHiccISorMj8eIiwhJjEtMz8sMz8kKTMhJjAnLTgmLDcwN0MZHSYmKzYiKDEZHygdIiwYHSYWHCQdICseJC4cIisYHCUdIi0iKDMZHigcICocISskKjUnLDgwNkMfJC43PkwyOUYoLTkvKzMbICofJS8gJS8WHCUbHykiJzMWGyUiJjIvNUIjKTQjKDIZHicgJC4nLjkrMj4jKjUnLDckKjQxN0Q4P0wlKjU/RlQ5QE07Q1E7QU8/R1QcICslKzYqLzwpMDs6QU8aHSdASFYtMj9ZdJEmKjYoLTgaHyc0RFU9RFJnNDMsMj0kKTQbIiooMDs9V0k2PUkmKzUmLTclKTQsKjRVMTV0Lyw5Mz1DMzqAMy1rMC80ND6eRDxlMDAwND98MCuvTEV5LyphMTG+VE1YMTMiJzCmR0CAMi1SMTYYHScgJDAgJjAiKDIiJTEqMDwiKTMqMD4yOEUxOEYYHCceIi0dISwhJTEXHiU3P0wlKTUYHiY1PEkwNUI0O0k5P00xN0UqMDszOkgpLjoaICkbICktM0AjKTMXHCY4P04sMz40OkghKDI2PkszOkcyN0UjKDRVemE4P00uM0CVRkFsm3kvNkIyRj5RLC07JCfAVk4mNTEuLDYvNEAwLDQuLDUvND8wKzRWMTQ9MzsvKzS/Vk5KMjdSMjarSkS/VU2UPjgyND6wTUZPMTZ8Mi19My5CMzo0Mz6ZQDoNCTm9AAAACXBIWXMAADsOAAA7DgHMtqGDAAADQklEQVRIiZXU91vTQBgH8Gu8tO9h01ppq5YCZbUggmyQjQu3oKKA4FYcgIPhwMVy77333nvvvf2XfC5Jm9EE9ftDn+Z930976V2KTP8ZpFU8d+HMqewsW9q/gcyaoxhjDABwINvyd+DIp+MCAHAV/wVYcunwieOTjgkAIK9HMNKHMT4UNR1kSekJODDGe3Lk4wBQrA/O5mM8KUY1D9vSdMFsjK8EzQMM0gMXr+HbiuWLcY3UAVcx9okz5WVl5ZJI1AE1GBcCQFxBZQXDMExFZUGcALJ1wH2cfxNqZ8xiApk1o5aCMB1wHRcA3GAYpmra1MmTp06rYhjmJAVDdcBpnAsQXdfoI2J8jXXRPYGQS7MB4ogiQyjYogPipgCAVwm8FDi1wRH+F3nR1EIHOzvpa0vTU764WROE8b1X3MpV334RliVf3ret5J7zxXQtYHHxvbfcp6+/f3SwbMf3zx/fcUV8cYRFA4QLm1TErVnf3rWRZTd2ta9fIwII1wCxQmtFM8et697Espu613Fc8wqh6gkGmeK5WfzyzYe2Da0s+3PDqtetzxaL5cwgkCJ2Yuivs3oty65dTd/5T3uKGlgyAGBHKADckW/DeQCIotURaSpAb3kUJrQvB1EAQPAo2W37QToAhPDgMklgxSQQ+uEEh8geOyTbNQGEaoMw3W9YRMjywqXLli0tXE7IIt1vSA2AeYTYBrIDBrADbYTMC4BUFbBRsJseV5gb6gehc+n14dwQ2XPtB8MyAPizTxMfS0FsvP96CEDGMPXGlUh/Ennu+fFmc/x8d55UKwna6USp6ewjxinVbMGHT9YNzlaN0zp2jP78mLEawLRfH6SatMC+0Xrzo8OCn7iD263GaKvVap3YS5GJtBZt3LVzrxIkxxrF5CBFcvx1jxLYIyNodYLD60HVvQOpRh6vYwLtRETa5cCCkMNoHO/kP3SmIZCZfME53mh0oMFJEkgejpArolRchdlw9/HCW/ca5swxmMVSaYQLoSwJ2BFCkeP8yzYbHi589KDhyYIFAYDGRSKE+EVRYFHep9lQ349PvQT48ItCwoKUYEl/PktUgF8UEhYkj1u6aZuqZadAtSAq+opxqzuDk0x/AIZTs6SR5X0sAAAAAElFTkSuQmCC",
     "art:army": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAyBAMAAAA5A0HPAAAACVBMVEUaISwUHCfWpk3+ytJGAAAACXBIWXMAAAsTAAALEwEAmpwYAAAATklEQVRIiWMQJBIwjCocwOARUkIBikNYoRIWIDgkFQphU4bs9aGkUIABB2AcWgoFcKlBAMYho1BQUBDMg2qBexNVbFSh4EAEDxFgKCgEAEvEd4nJ/FQmAAAAAElFTkSuQmCC",
     "art:crowd": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAyBAMAAAA5A0HPAAAAElBMVEUUHCfo4dLWpk3Ga2Nsm3lxlLhC/gNmAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAcklEQVRIiWNggABGQUEoi4GBQVBQAM5mRJYYEgqNIcAAxGYNDQ0NDQCxWFxcXFwcUMwbVchK3+ARBMUZNOLAcYZGDB2FjIKCSkqKgoJQ1UJKSiA2RA1CYlSh4GjwCI4mCgFYVoACcKKAAQZUiSGicPgAAKHJcRerceqhAAAAAElFTkSuQmCC",
+    "art:flag": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAA4BAMAAACYmGKpAAAAD1BMVEXo4dIvX4ryzUpePxa4hit0kPgaAAAACXBIWXMAAAsTAAALEwEAmpwYAAAATElEQVRIiWMQJBIwjCoc8sGDG7i4GBvjkR4ECl1clJSUlIhQOmAKIcqUBrFCl1EX4gajYYgTjLx0aGxsbExUwWRMb4WCA1d9CA4jhQCFrW8JS06V2gAAAABJRU5ErkJggg==",
     "art:food": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAyBAMAAAA5A0HPAAAACVBMVEUUHCfo4dLWpk1Ji7CZAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAUklEQVRIid3TQQ4AEAxE0Ykb1Ala9z+k1IJIaNgZf9d6GxLAn5VFIIQlDIRQvHEsfWSCyQfzdZ5va32nXDBOuaARPLgdQBB8BdzCbeCCrRPzNqxU8KKzI32sgwAAAABJRU5ErkJggg==",
     "art:globe": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAyBAMAAAA5A0HPAAAACVBMVEUUHCfo4dJxlLi1G6meAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAWElEQVRIiWNggAMlVMCAEwxyhUogIIgKlLCpHvQKmUAiisjSULYQiK0w5BQKIskooepTGFWoNBo81EkUSkMgKygRpZBhCBRSDCQoBAMlVMCAEwwFhUMfAABGVXXgfZEmVAAAAABJRU5ErkJggg==",
     "art:lab": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAyBAMAAAA5A0HPAAAADFBMVEUUHCfWpk1sm3no4dJa56vKAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAXElEQVRIiWNgQAfMxsbGxgYMhMGoQroGj6CgMEihoaDgsFAoAKIYh75CRmRpQYiWIapQEF2GEYfXB71CRqigEgjg0cww+BUKQvhMSjCggMPrgqMK6R08+MCQUQgAWRw1Ib66BG0AAAAASUVORK5CYII=",
@@ -6660,7 +7002,7 @@ input[type="range"]::-moz-range-thumb {
       data-action="pick-char" data-char="${c.id}" style="--accent:${c.color}"
       aria-label="${esc(c.name)} — ${esc(c.title)}" ${S.picking ? "disabled" : ""}>
       <span class="sel-portrait">${portraitHTML(c)}</span>
-      <span class="sel-name">${esc(c.short || c.name)}</span>
+      <span class="sel-name${(c.short || c.name).length > 14 ? " is-long" : ""}">${esc(c.short || c.name)}</span>
     </button>`).join("");
     const randomCard = `
     <button type="button" class="sel-card sel-random${S.plate === "random" ? " is-active" : ""}${S.picking === "random" ? " is-picking" : ""}"
@@ -6714,10 +7056,10 @@ input[type="range"]::-moz-range-thumb {
     return fmtInt(v);
   }
   function fmtDelta(key, d) {
-    const n = Number(d) || 0;
+    const n = Math.round((Number(d) || 0) * 10) / 10;
     const sign = n > 0 ? "+" : n < 0 ? MINUS : "";
     const a = Math.abs(n);
-    const body = a < 1 ? (Math.round(a * 10) / 10).toString().replace(".", ",") : fmtInt(a);
+    const body = Number.isInteger(a) ? fmtInt(a) : a.toFixed(1).replace(".", ",");
     if (key === "treasury" || key === "wealth") return `${sign}${body} млн`;
     if (key === "inflation" || key === "corruption") return `${sign}${body}%`;
     return `${sign}${body}`;
@@ -7000,7 +7342,7 @@ input[type="range"]::-moz-range-thumb {
     <div class="shell">
       <header class="topbar">
         <div class="tb-left">
-          <span class="emblem" aria-hidden="true"></span>
+          <img class="emblem" src="${ART["art:flag"] || ""}" alt="" width="38" height="27" draggable="false">
           <div class="tb-country"><b>${t("app.country")}</b><span>Месяц ${st.month} · ${esc(monthLabel(st.month))}</span></div>
         </div>
         <div class="tb-ruler">
@@ -7651,6 +7993,15 @@ input[type="range"]::-moz-range-thumb {
 
   // src/js/main.js
   var root = typeof document !== "undefined" ? document.getElementById("app") : null;
+  if (typeof document !== "undefined" && ART["art:flag"]) {
+    for (const rel of ["icon", "apple-touch-icon"]) {
+      const link = document.createElement("link");
+      link.rel = rel;
+      link.type = "image/png";
+      link.href = ART["art:flag"];
+      document.head.appendChild(link);
+    }
+  }
   var params = typeof location !== "undefined" && location.search ? new URLSearchParams(location.search) : null;
   var seed = params && params.get("seed") ? params.get("seed") : void 0;
   var app = root ? createApp(root, { seed }) : null;

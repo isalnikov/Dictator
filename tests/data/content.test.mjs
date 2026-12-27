@@ -1,0 +1,90 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { CHARACTERS, CHAR_BY_ID } from '../../src/js/data/characters.js';
+import { FACTIONS, FACTION_BY_ID } from '../../src/js/data/factions.js';
+import { ENDINGS, ENDING_BY_ID } from '../../src/js/data/endings.js';
+import { ART } from '../../src/js/data/art.js';
+import { ABILITY_RUNNERS } from '../../src/js/core/abilities.js';
+import { ALL_STATS, STAT_LIMITS } from '../../src/js/core/effects.js';
+import { RANDOM_CHAR_ID } from '../../src/js/data/characters.js';
+
+test('персонажи: ровно 15, уникальные id, полный набор полей', () => {
+  assert.equal(CHARACTERS.length, 15);
+  assert.equal(new Set(CHARACTERS.map((c) => c.id)).size, 15);
+  for (const c of CHARACTERS) {
+    assert.ok(c.name && c.title && c.tagline, c.id);
+    assert.ok(c.short && c.short.length <= 18, c.id + ' short');
+    assert.match(c.color, /^#[0-9a-f]{6}$/i);
+    assert.ok(Array.isArray(c.traits) && c.traits.length === 3, c.id + ' traits');
+    assert.ok(c.weakness && c.weakness.length > 5, c.id + ' weakness');
+    assert.ok(c.ability && c.ability.id === c.id && c.ability.name && c.ability.desc, c.id + ' ability');
+    assert.ok(Number.isInteger(c.ability.cooldown) && c.ability.cooldown >= 2 && c.ability.cooldown <= 6, c.id + ' cooldown');
+    assert.ok(c.goal && c.goal.id && c.goal.desc && c.goal.cond && Object.keys(c.goal.cond).length >= 1, c.id + ' goal');
+    for (const [k, v] of Object.entries(c.goal.cond)) {
+      assert.ok(ALL_STATS.includes(k), `${c.id}: цель по неизвестному показателю ${k}`);
+      assert.ok(v > 0 && v <= 100, `${c.id}: порог ${k}=${v}`);
+    }
+    assert.ok(Array.isArray(c.phrases) && c.phrases.length >= 2, c.id + ' phrases');
+    assert.match(c.theme, /^theme_[a-z_]+$/);
+    assert.equal(CHAR_BY_ID[c.id], c);
+  }
+  assert.equal(CHAR_BY_ID[RANDOM_CHAR_ID], undefined, 'random — не игровой персонаж');
+});
+
+test('стартовые дельты персонажей: только известные показатели, в разумных пределах', () => {
+  for (const c of CHARACTERS) {
+    for (const [k, v] of Object.entries(c.start || {})) {
+      assert.ok(ALL_STATS.includes(k), `${c.id}: ${k}`);
+      assert.ok(Number.isFinite(v), `${c.id}: ${k}=${v}`);
+      const limit = ['treasury', 'wealth'].includes(k) ? 120 : 25;
+      assert.ok(Math.abs(v) <= limit, `${c.id}: ${k}=${v}`);
+    }
+  }
+});
+
+test('способности: обработчик есть у каждого персонажа и только у них', () => {
+  const ids = CHARACTERS.map((c) => c.id).sort();
+  const runIds = Object.keys(ABILITY_RUNNERS).sort();
+  assert.deepEqual(runIds, ids);
+  for (const id of ids) assert.equal(typeof ABILITY_RUNNERS[id].run, 'function');
+});
+
+test('фракции: 7 штук, показатели лояльности валидны', () => {
+  assert.equal(FACTIONS.length, 7);
+  assert.equal(new Set(FACTIONS.map((f) => f.id)).size, 7);
+  const ids = FACTIONS.map((f) => f.id).sort();
+  assert.deepEqual(ids, ['army', 'bureaucracy', 'foreign', 'media', 'oligarchs', 'people', 'services']);
+  for (const f of FACTIONS) {
+    assert.ok(ALL_STATS.includes(f.stat), f.id);
+    assert.ok(f.basePower >= 30 && f.basePower <= 80, f.id);
+    assert.ok(f.name && f.want && f.icon);
+    assert.equal(FACTION_BY_ID[f.id], f);
+  }
+});
+
+test('концовки: 8 штук, tone/music/эпитет заданы', () => {
+  assert.equal(ENDINGS.length, 8);
+  assert.equal(new Set(ENDINGS.map((e) => e.id)).size, 8);
+  assert.deepEqual(ENDINGS.map((e) => e.id).sort(), ['ambition', 'bankruptcy', 'coup', 'escape', 'impeachment', 'reelection', 'resignation', 'revolution']);
+  const tones = new Set(['good', 'neutral', 'bad']);
+  for (const e of ENDINGS) {
+    assert.ok(tones.has(e.tone), e.id);
+    assert.ok(e.title.length > 3 && e.text.length > 20 && e.epithet.length > 2, e.id);
+    assert.ok(e.music && e.icon, e.id);
+    assert.equal(ENDING_BY_ID[e.id], e);
+  }
+  assert.equal(ENDINGS.filter((e) => e.tone === 'bad').length, 4);
+});
+
+test('арт: портреты всех 15 персонажей, 14 иконок событий, флаг', () => {
+  for (const c of CHARACTERS) {
+    const key = `portrait:${c.portrait}`;
+    assert.ok(ART[key] && ART[key].startsWith('data:image/png;base64,'), key);
+  }
+  const icons = ['palace', 'crowd', 'army', 'summit', 'press', 'treasury', 'food', 'lab', 'parliament', 'newyear', 'prison', 'market', 'globe', 'tv'];
+  for (const k of icons) assert.ok(ART['art:' + k], 'art:' + k);
+  assert.ok(ART['art:flag'], 'art:flag');
+  // портреты уникальны (не один и тот же файл)
+  const portraits = CHARACTERS.map((c) => ART[`portrait:${c.portrait}`]);
+  assert.equal(new Set(portraits).size, 15);
+});

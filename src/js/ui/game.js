@@ -217,7 +217,7 @@ export function renderGame(S) {
     <div class="shell">
       <header class="topbar">
         <div class="tb-left">
-          <span class="emblem" aria-hidden="true"></span>
+          <img class="emblem" src="${ART['art:flag'] || ''}" alt="" width="38" height="27" draggable="false">
           <div class="tb-country"><b>${t('app.country')}</b><span>Месяц ${st.month} · ${esc(monthLabel(st.month))}</span></div>
         </div>
         <div class="tb-ruler">

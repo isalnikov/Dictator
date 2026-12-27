@@ -32,7 +32,7 @@ export function renderSelect(S) {
       data-action="pick-char" data-char="${c.id}" style="--accent:${c.color}"
       aria-label="${esc(c.name)} — ${esc(c.title)}" ${S.picking ? 'disabled' : ''}>
       <span class="sel-portrait">${portraitHTML(c)}</span>
-      <span class="sel-name">${esc(c.short || c.name)}</span>
+      <span class="sel-name${(c.short || c.name).length > 14 ? ' is-long' : ''}">${esc(c.short || c.name)}</span>
     </button>`).join('');
 
   const randomCard = `

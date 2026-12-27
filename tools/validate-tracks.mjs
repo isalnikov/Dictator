@@ -6,7 +6,7 @@ import { buildSchedule, renderTrack, parseNotes } from '../src/js/audio/synth-co
 import { REQUIRED_TRACK_IDS } from '../src/js/data/tracks/index.js';
 
 const REQUIRED = new Set(REQUIRED_TRACK_IDS);
-const LOOP_REQUIRED = new Set(REQUIRED_TRACK_IDS.filter((id) => id.startsWith('theme_') || id.startsWith('ambient_')));
+const LOOP_REQUIRED = new Set(REQUIRED_TRACK_IDS.filter((id) => id.startsWith('theme_') || id.startsWith('ambient_') || id.startsWith('folk_')));
 
 export function leadIntervals(track) {
   const { events } = parseNotes(track.patterns?.lead || '');

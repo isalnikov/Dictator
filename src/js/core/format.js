@@ -20,12 +20,12 @@ export function fmtStat(key, v) {
   return fmtInt(v);
 }
 
-/** Дельта со знаком: «+5», «−45 млн», «+1.5%». */
+/** Дельта со знаком: «+5», «−45 млн», «+1,5%». Дробные значения — с одним знаком после запятой. */
 export function fmtDelta(key, d) {
-  const n = Number(d) || 0;
+  const n = Math.round((Number(d) || 0) * 10) / 10;
   const sign = n > 0 ? '+' : n < 0 ? MINUS : '';
   const a = Math.abs(n);
-  const body = a < 1 ? (Math.round(a * 10) / 10).toString().replace('.', ',') : fmtInt(a);
+  const body = Number.isInteger(a) ? fmtInt(a) : a.toFixed(1).replace('.', ',');
   if (key === 'treasury' || key === 'wealth') return `${sign}${body} млн`;
   if (key === 'inflation' || key === 'corruption') return `${sign}${body}%`;
   return `${sign}${body}`;

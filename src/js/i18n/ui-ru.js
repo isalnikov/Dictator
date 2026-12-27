@@ -6,7 +6,7 @@ export const UI_RU = {
 
   // Выбор персонажа
   'select.prompt': 'Выбери, кто будет править страной',
-  'select.hint': 'Наведи на портрет — клик запускает игру',
+  'select.hint': 'Нажми на портрет — игра начнётся сразу',
   'select.randomName': 'Случайный президент',
   'select.randomTitle': 'Судьба решит за тебя',
   'select.randomShort': 'Случайный',

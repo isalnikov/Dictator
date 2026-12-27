@@ -1,7 +1,19 @@
 // Точка входа: монтирует приложение в #app.
 import { createApp } from './ui/app.js';
+import { ART } from './data/art.js';
 
 const root = typeof document !== 'undefined' ? document.getElementById('app') : null;
+
+// Favicon и иконка для домашнего экрана iPhone — банановый флаг Республики Ритимбания
+if (typeof document !== 'undefined' && ART['art:flag']) {
+  for (const rel of ['icon', 'apple-touch-icon']) {
+    const link = document.createElement('link');
+    link.rel = rel;
+    link.type = 'image/png';
+    link.href = ART['art:flag'];
+    document.head.appendChild(link);
+  }
+}
 const params = typeof location !== 'undefined' && location.search ? new URLSearchParams(location.search) : null;
 const seed = params && params.get('seed') ? params.get('seed') : undefined;
 const app = root ? createApp(root, { seed }) : null;

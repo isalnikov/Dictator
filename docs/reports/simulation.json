@@ -1,0 +1,611 @@
+{
+  "generatedAt": "2026-12-27T20:16:32.316Z",
+  "nPerStrategy": 200,
+  "seed": 7,
+  "totalGames": 4000,
+  "elapsedMs": 5363,
+  "byStrategy": {
+    "random": {
+      "n": 200,
+      "meanMonths": 17.8,
+      "medianMonths": 13,
+      "p25": 7,
+      "p75": 22,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 58,
+      "survive24": 21.5,
+      "reelected": 12,
+      "meanScore": 425,
+      "endings": {
+        "ambition": 153,
+        "reelection": 24,
+        "bankruptcy": 22,
+        "revolution": 1
+      }
+    },
+    "populist": {
+      "n": 200,
+      "meanMonths": 19.9,
+      "medianMonths": 11,
+      "p25": 5,
+      "p75": 38.8,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 49,
+      "survive24": 30,
+      "reelected": 23,
+      "meanScore": 497,
+      "endings": {
+        "ambition": 148,
+        "reelection": 46,
+        "bankruptcy": 6
+      }
+    },
+    "hardliner": {
+      "n": 200,
+      "meanMonths": 17,
+      "medianMonths": 13,
+      "p25": 6,
+      "p75": 24,
+      "p90": 40.3,
+      "maxMonths": 49,
+      "survive12": 51,
+      "survive24": 25.5,
+      "reelected": 4.5,
+      "meanScore": 349,
+      "endings": {
+        "ambition": 117,
+        "revolution": 10,
+        "bankruptcy": 64,
+        "reelection": 9
+      }
+    },
+    "economist": {
+      "n": 200,
+      "meanMonths": 17.3,
+      "medianMonths": 12,
+      "p25": 5,
+      "p75": 23,
+      "p90": 44,
+      "maxMonths": 49,
+      "survive12": 50.5,
+      "survive24": 24.5,
+      "reelected": 7.5,
+      "meanScore": 463,
+      "endings": {
+        "ambition": 146,
+        "revolution": 28,
+        "reelection": 15,
+        "coup": 10,
+        "bankruptcy": 1
+      }
+    },
+    "oligarch": {
+      "n": 200,
+      "meanMonths": 23.1,
+      "medianMonths": 19,
+      "p25": 9.8,
+      "p75": 36,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 64.5,
+      "survive24": 41,
+      "reelected": 15.5,
+      "meanScore": 523,
+      "endings": {
+        "ambition": 106,
+        "revolution": 54,
+        "reelection": 31,
+        "coup": 7,
+        "bankruptcy": 2
+      }
+    },
+    "balanced": {
+      "n": 200,
+      "meanMonths": 16.4,
+      "medianMonths": 9,
+      "p25": 5,
+      "p75": 22.3,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 36,
+      "survive24": 24,
+      "reelected": 17,
+      "meanScore": 475,
+      "endings": {
+        "ambition": 165,
+        "reelection": 34,
+        "bankruptcy": 1
+      }
+    },
+    "survivor": {
+      "n": 200,
+      "meanMonths": 23.2,
+      "medianMonths": 14.5,
+      "p25": 6.8,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 54,
+      "survive24": 38,
+      "reelected": 30,
+      "meanScore": 559,
+      "endings": {
+        "reelection": 60,
+        "ambition": 140
+      }
+    },
+    "gambler": {
+      "n": 200,
+      "meanMonths": 20.1,
+      "medianMonths": 16,
+      "p25": 8,
+      "p75": 26,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 63.5,
+      "survive24": 31,
+      "reelected": 12,
+      "meanScore": 482,
+      "endings": {
+        "ambition": 139,
+        "revolution": 31,
+        "bankruptcy": 5,
+        "reelection": 24,
+        "coup": 1
+      }
+    }
+  },
+  "byChar": {
+    "obama": {
+      "name": "Барак Обама",
+      "n": 160,
+      "meanMonths": 14.5,
+      "medianMonths": 11.5,
+      "p25": 8,
+      "p75": 17,
+      "p90": 29,
+      "maxMonths": 49,
+      "survive12": 50,
+      "survive24": 16.3,
+      "reelected": 2.5,
+      "meanScore": 427,
+      "endings": {
+        "ambition": 155,
+        "reelection": 4,
+        "coup": 1
+      }
+    },
+    "trump": {
+      "name": "Дональд Трамп",
+      "n": 160,
+      "meanMonths": 42.7,
+      "medianMonths": 49,
+      "p25": 37,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 100,
+      "survive24": 97.5,
+      "reelected": 56.9,
+      "meanScore": 776,
+      "endings": {
+        "bankruptcy": 26,
+        "reelection": 91,
+        "revolution": 34,
+        "coup": 9
+      }
+    },
+    "putin": {
+      "name": "Владимир Путин",
+      "n": 160,
+      "meanMonths": 13.5,
+      "medianMonths": 11,
+      "p25": 7,
+      "p75": 16,
+      "p90": 25,
+      "maxMonths": 49,
+      "survive12": 47.5,
+      "survive24": 10.6,
+      "reelected": 0.6,
+      "meanScore": 381,
+      "endings": {
+        "ambition": 156,
+        "bankruptcy": 3,
+        "reelection": 1
+      }
+    },
+    "boss_baby": {
+      "name": "Босс-молокосос",
+      "n": 160,
+      "meanMonths": 45,
+      "medianMonths": 49,
+      "p25": 45.8,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 100,
+      "survive24": 95.6,
+      "reelected": 70,
+      "meanScore": 904,
+      "endings": {
+        "reelection": 112,
+        "revolution": 27,
+        "bankruptcy": 12,
+        "coup": 9
+      }
+    },
+    "boris": {
+      "name": "Борис Джонсон",
+      "n": 160,
+      "meanMonths": 12.1,
+      "medianMonths": 6.5,
+      "p25": 6,
+      "p75": 18.3,
+      "p90": 25.1,
+      "maxMonths": 49,
+      "survive12": 31.9,
+      "survive24": 15,
+      "reelected": 3.1,
+      "meanScore": 377,
+      "endings": {
+        "ambition": 138,
+        "bankruptcy": 16,
+        "reelection": 5,
+        "revolution": 1
+      }
+    },
+    "musk": {
+      "name": "Илон Маск",
+      "n": 160,
+      "meanMonths": 26.1,
+      "medianMonths": 21,
+      "p25": 13,
+      "p75": 40.3,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 78.8,
+      "survive24": 47.5,
+      "reelected": 17.5,
+      "meanScore": 585,
+      "endings": {
+        "ambition": 94,
+        "bankruptcy": 11,
+        "revolution": 26,
+        "reelection": 28,
+        "coup": 1
+      }
+    },
+    "kim": {
+      "name": "Ким Чен Ын",
+      "n": 160,
+      "meanMonths": 9.4,
+      "medianMonths": 5,
+      "p25": 5,
+      "p75": 10.5,
+      "p90": 22.1,
+      "maxMonths": 45,
+      "survive12": 25,
+      "survive24": 8.8,
+      "reelected": 0,
+      "meanScore": 309,
+      "endings": {
+        "ambition": 132,
+        "bankruptcy": 11,
+        "revolution": 17
+      }
+    },
+    "homer": {
+      "name": "Гомер Симпсон",
+      "n": 160,
+      "meanMonths": 20.8,
+      "medianMonths": 21,
+      "p25": 19,
+      "p75": 23,
+      "p90": 25,
+      "maxMonths": 32,
+      "survive12": 99.4,
+      "survive24": 23.1,
+      "reelected": 0,
+      "meanScore": 452,
+      "endings": {
+        "ambition": 140,
+        "bankruptcy": 20
+      }
+    },
+    "mr_bean": {
+      "name": "Мистер Бин",
+      "n": 160,
+      "meanMonths": 6.6,
+      "medianMonths": 5,
+      "p25": 5,
+      "p75": 5,
+      "p90": 9,
+      "maxMonths": 49,
+      "survive12": 7.5,
+      "survive24": 4.4,
+      "reelected": 0.6,
+      "meanScore": 328,
+      "endings": {
+        "ambition": 157,
+        "revolution": 1,
+        "bankruptcy": 1,
+        "reelection": 1
+      }
+    },
+    "shrek": {
+      "name": "Шрек",
+      "n": 160,
+      "meanMonths": 9,
+      "medianMonths": 8,
+      "p25": 5,
+      "p75": 10,
+      "p90": 16,
+      "maxMonths": 49,
+      "survive12": 18.8,
+      "survive24": 1.9,
+      "reelected": 0.6,
+      "meanScore": 366,
+      "endings": {
+        "ambition": 159,
+        "reelection": 1
+      }
+    },
+    "vader": {
+      "name": "Дарт Вейдер",
+      "n": 160,
+      "meanMonths": 12.4,
+      "medianMonths": 11,
+      "p25": 11,
+      "p75": 15,
+      "p90": 16,
+      "maxMonths": 21,
+      "survive12": 41.9,
+      "survive24": 0,
+      "reelected": 0,
+      "meanScore": 339,
+      "endings": {
+        "ambition": 135,
+        "revolution": 25
+      }
+    },
+    "napoleon": {
+      "name": "Наполеон",
+      "n": 160,
+      "meanMonths": 42,
+      "medianMonths": 49,
+      "p25": 34,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 100,
+      "survive24": 88.8,
+      "reelected": 60,
+      "meanScore": 706,
+      "endings": {
+        "reelection": 96,
+        "bankruptcy": 33,
+        "ambition": 3,
+        "revolution": 24,
+        "coup": 4
+      }
+    },
+    "general_divan": {
+      "name": "Генерал Диван",
+      "n": 160,
+      "meanMonths": 13.4,
+      "medianMonths": 8,
+      "p25": 4,
+      "p75": 17.5,
+      "p90": 33.1,
+      "maxMonths": 49,
+      "survive12": 35.6,
+      "survive24": 17.5,
+      "reelected": 3.8,
+      "meanScore": 365,
+      "endings": {
+        "bankruptcy": 9,
+        "ambition": 125,
+        "reelection": 6,
+        "revolution": 20
+      }
+    },
+    "king_pelmeni": {
+      "name": "Король Пельменей",
+      "n": 160,
+      "meanMonths": 3.2,
+      "medianMonths": 2,
+      "p25": 1,
+      "p75": 5,
+      "p90": 5,
+      "maxMonths": 41,
+      "survive12": 1.9,
+      "survive24": 0.6,
+      "reelected": 0,
+      "meanScore": 278,
+      "endings": {
+        "ambition": 159,
+        "coup": 1
+      }
+    },
+    "professor_chaos": {
+      "name": "Профессор Хаос",
+      "n": 160,
+      "meanMonths": 17.4,
+      "medianMonths": 15.5,
+      "p25": 10,
+      "p75": 22,
+      "p90": 29,
+      "maxMonths": 49,
+      "survive12": 70.6,
+      "survive24": 21.9,
+      "reelected": 0.6,
+      "meanScore": 471,
+      "endings": {
+        "bankruptcy": 5,
+        "ambition": 135,
+        "revolution": 17,
+        "coup": 2,
+        "reelection": 1
+      }
+    }
+  },
+  "perCharStrategy": {
+    "obama": {
+      "random": 9.5,
+      "populist": 20.6,
+      "hardliner": 9.1,
+      "economist": 18.4,
+      "oligarch": 16.9,
+      "balanced": 15.4,
+      "survivor": 10.7,
+      "gambler": 15.2
+    },
+    "trump": {
+      "random": 44.6,
+      "populist": 49,
+      "hardliner": 33,
+      "economist": 33.3,
+      "oligarch": 38.2,
+      "balanced": 49,
+      "survivor": 49,
+      "gambler": 45.2
+    },
+    "putin": {
+      "random": 14,
+      "populist": 9.3,
+      "hardliner": 6,
+      "economist": 16.1,
+      "oligarch": 23.8,
+      "balanced": 8.8,
+      "survivor": 10.8,
+      "gambler": 19.4
+    },
+    "boss_baby": {
+      "random": 48.1,
+      "populist": 49,
+      "hardliner": 42.5,
+      "economist": 38.1,
+      "oligarch": 39.2,
+      "balanced": 49,
+      "survivor": 49,
+      "gambler": 44.9
+    },
+    "boris": {
+      "random": 11.3,
+      "populist": 5.7,
+      "hardliner": 21.6,
+      "economist": 18.1,
+      "oligarch": 15.4,
+      "balanced": 7.5,
+      "survivor": 7.3,
+      "gambler": 10.2
+    },
+    "musk": {
+      "random": 27.4,
+      "populist": 29.8,
+      "hardliner": 21.6,
+      "economist": 21.6,
+      "oligarch": 30.3,
+      "balanced": 23.9,
+      "survivor": 33.5,
+      "gambler": 20.6
+    },
+    "kim": {
+      "random": 9.2,
+      "populist": 5.6,
+      "hardliner": 5.8,
+      "economist": 15.7,
+      "oligarch": 14.3,
+      "balanced": 5.3,
+      "survivor": 5.1,
+      "gambler": 14.7
+    },
+    "homer": {
+      "random": 21.4,
+      "populist": 22.2,
+      "hardliner": 19.4,
+      "economist": 19.1,
+      "oligarch": 20.1,
+      "balanced": 22.1,
+      "survivor": 21.8,
+      "gambler": 20.5
+    },
+    "mr_bean": {
+      "random": 8.3,
+      "populist": 4.5,
+      "hardliner": 3.2,
+      "economist": 7.5,
+      "oligarch": 10.6,
+      "balanced": 4.3,
+      "survivor": 4.8,
+      "gambler": 9.2
+    },
+    "shrek": {
+      "random": 9,
+      "populist": 8.1,
+      "hardliner": 9.3,
+      "economist": 6.4,
+      "oligarch": 9.1,
+      "balanced": 6.8,
+      "survivor": 8.7,
+      "gambler": 14.6
+    },
+    "vader": {
+      "random": 13.1,
+      "populist": 13.2,
+      "hardliner": 9.3,
+      "economist": 13.3,
+      "oligarch": 12.7,
+      "balanced": 11.4,
+      "survivor": 13.8,
+      "gambler": 12.8
+    },
+    "napoleon": {
+      "random": 36.8,
+      "populist": 49,
+      "hardliner": 22.9,
+      "economist": 45,
+      "oligarch": 41.1,
+      "balanced": 48.9,
+      "survivor": 49,
+      "gambler": 43.4
+    },
+    "general_divan": {
+      "random": 15.5,
+      "populist": 7.2,
+      "hardliner": 8.3,
+      "economist": 19.6,
+      "oligarch": 20.3,
+      "balanced": 8.3,
+      "survivor": 7.3,
+      "gambler": 20.9
+    },
+    "king_pelmeni": {
+      "random": 3.5,
+      "populist": 1.5,
+      "hardliner": 2.8,
+      "economist": 6.5,
+      "oligarch": 4.3,
+      "balanced": 1.6,
+      "survivor": 2.4,
+      "gambler": 3
+    },
+    "professor_chaos": {
+      "random": 18.2,
+      "populist": 18.1,
+      "hardliner": 18.3,
+      "economist": 12.7,
+      "oligarch": 18,
+      "balanced": 15.1,
+      "survivor": 15.8,
+      "gambler": 23.1
+    }
+  },
+  "invariants": {
+    "bad": 0,
+    "guardHit": 0,
+    "notEnded": 0
+  }
+}
