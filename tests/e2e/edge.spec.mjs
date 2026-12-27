@@ -118,7 +118,7 @@ test.describe('Краевые условия (UI)', () => {
     const errors = collectErrors(page);
     await startWithCharacter(page, 'trump', 'edge-ab');
     await page.locator('[data-testid="ability-btn"]').click();
-    await expect(page.locator('[data-testid="ability-note"]')).toBeVisible();
+    await expect(page.locator('[data-testid="toast"]')).toBeVisible();
     const after = await page.evaluate(() => ({ treasury: window.__dictator.S.game.stats.treasury, used: window.__dictator.S.game.counters.abilitiesUsed }));
     expect(after.used).toBe(1);
     // принудительно «включаем» отключённую кнопку и жмём — движок обязан отказать
@@ -243,6 +243,69 @@ test.describe('Краевые условия (UI)', () => {
     // вертолёт → пометка
     await page.evaluate(() => { window.__dictator.S.game.flags.helicopter = true; window.__dictator.render(); });
     await expect(risks).toContainText('вертолёт спасёт');
+    await expectNoErrors(errors);
+  });
+
+  test('клавиатура: стрелки ↑↓ выбирают вариант, Enter и Пробел подтверждают; в исходе Enter/Пробел жмут «Следующий месяц»', async ({ page }) => {
+    const errors = collectErrors(page);
+    await startWithCharacter(page, 'obama', 'edge-arrows');
+    const labels = await page.locator('.opt-label').allInnerTexts();
+    expect(labels.length).toBe(3);
+    // по умолчанию подсвечен первый вариант
+    await expect(page.locator('.option').nth(0)).toHaveClass(/is-kbd/);
+    // вниз → второй, ещё вниз → третий, вниз → снова первый (по кругу)
+    await page.keyboard.press('ArrowDown');
+    await expect(page.locator('.option').nth(1)).toHaveClass(/is-kbd/);
+    await page.keyboard.press('ArrowDown');
+    await expect(page.locator('.option').nth(2)).toHaveClass(/is-kbd/);
+    await page.keyboard.press('ArrowDown');
+    await expect(page.locator('.option').nth(0)).toHaveClass(/is-kbd/);
+    await page.keyboard.press('ArrowUp');
+    await expect(page.locator('.option').nth(2)).toHaveClass(/is-kbd/);
+    // Enter подтверждает подсвеченный (третий) вариант
+    await page.keyboard.press('Enter');
+    await expect(page.locator('[data-testid="outcome-card"]')).toBeVisible();
+    await expect(page.locator('[data-testid="outcome-label"]')).toHaveText(labels[2]);
+    // в исходе основная кнопка подсвечена, Enter жмёт «Следующий месяц»
+    await expect(page.locator('[data-action="next-month"]')).toHaveClass(/is-kbd/);
+    await page.keyboard.press('Enter');
+    await expect(page.locator('[data-testid="event-card"]')).toBeVisible();
+    expect((await gameState(page)).month).toBe(2);
+    // в новом месяце снова подсвечен первый вариант; стрелка вниз + Пробел подтверждают второй
+    await expect(page.locator('.option').nth(0)).toHaveClass(/is-kbd/);
+    const labels2 = await page.locator('.opt-label').allInnerTexts();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press(' ');
+    await expect(page.locator('[data-testid="outcome-card"]')).toBeVisible();
+    await expect(page.locator('[data-testid="outcome-label"]')).toHaveText(labels2[1]);
+    // Пробел в исходе → следующий месяц
+    await page.keyboard.press('Space');
+    await expect(page.locator('[data-testid="event-card"]')).toBeVisible();
+    expect((await gameState(page)).month).toBe(3);
+    await expectNoErrors(errors);
+  });
+
+  test('звук: джингл ставит фоновую музыку на паузу и возвращает её после окончания (без наложения)', async ({ page }) => {
+    const errors = collectErrors(page);
+    await startWithCharacter(page, 'obama', 'edge-audio');
+    await choose(page, 0);
+    await page.locator('[data-action="next-month"]').click();
+    await expect(page.locator('[data-testid="event-card"]')).toBeVisible();
+    // ждём, пока короткий джингл отыграет и включится фоновый эмбиент
+    await page.waitForFunction(() => !window.__dictator.audio._sfxPlaying && ['ambient_calm', 'ambient_crisis'].includes(window.__dictator.audio.currentMusicId), null, { timeout: 9000 });
+    const idle = await page.evaluate(() => ({ sfx: window.__dictator.audio._sfxPlaying, music: window.__dictator.audio.currentMusicId }));
+    expect(idle.sfx).toBe(false);
+    expect(['ambient_calm', 'ambient_crisis']).toContain(idle.music);
+    // нанимаем охрану (джингл money_gain): фоновая музыка уходит на паузу — наложения нет
+    await page.locator('[data-action="open-menu"]').click();
+    await page.locator('[data-testid="menu-hire-guard"]').click();
+    const during = await page.evaluate(() => ({ sfx: window.__dictator.audio._sfxPlaying, music: window.__dictator.audio.currentMusicId, resume: window.__dictator.audio._resumeMusicId }));
+    expect(during.sfx).toBe(true);
+    expect(during.music).toBeNull();
+    expect(['ambient_calm', 'ambient_crisis']).toContain(during.resume);
+    // джингл отыграл → фоновая музыка вернулась
+    await page.waitForFunction(() => !window.__dictator.audio._sfxPlaying && ['ambient_calm', 'ambient_crisis'].includes(window.__dictator.audio.currentMusicId), null, { timeout: 6000 });
+    await page.locator('[data-action="menu-resume"]').click();
     await expectNoErrors(errors);
   });
 });

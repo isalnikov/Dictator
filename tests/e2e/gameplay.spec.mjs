@@ -63,8 +63,9 @@ test.describe('Игровой цикл', () => {
     await expect(btn).toBeEnabled();
     await expect(btn).toContainText('The Greatest Deal');
     await btn.click();
-    await expect(page.locator('[data-testid="ability-note"]')).toContainText('The Greatest Deal');
-    await expect(page.locator('[data-testid="ability-note"]')).toContainText('Сделка века');
+    // результат способности показывается тостом (не сдвигая карточку) и пишется в ленту
+    await expect(page.locator('[data-testid="toast"]')).toContainText('The Greatest Deal');
+    await expect(page.locator('[data-testid="toast"]')).toContainText('Сделка века');
     await expect(btn).toBeDisabled();
     await expect(btn).toContainText('через 5 мес.');
     const st = await gameState(page);
@@ -102,27 +103,65 @@ test.describe('Игровой цикл', () => {
     await page.screenshot({ path: 'docs/screenshots/e2e/settings-desktop.png' });
     await page.locator('[data-action="modal-close"]').click();
     await expect(page.locator('.modal')).toHaveCount(0);
-    // перезагрузка — настройки сохранились, партия доступна в «Продолжить»
+    // перезагрузка — настройки сохранились, партия продолжается автоматически (без экрана выбора)
     await page.reload();
-    await expect(page.locator('.sel-plate [data-action="continue"]')).toBeVisible();
+    await expect(page.locator('.screen.game')).toBeVisible();
+    await expect(page.locator('.screen.select')).toHaveCount(0);
     const s2 = await page.evaluate(() => JSON.parse(localStorage.getItem('dictator_ny_settings_v1')));
     expect(s2.musicOn).toBe(false);
     expect(s2.sfxOn).toBe(false);
     expect(s2.musicVolume).toBeCloseTo(0.25, 2);
+    // в шапке отражено выключенное состояние музыки и звуков
+    await expect(page.locator('[data-action="toggle-music"]')).toHaveClass(/is-off/);
+    await expect(page.locator('[data-action="toggle-sfx"]')).toHaveClass(/is-off/);
     await expectNoErrors(errors);
   });
 
-  test('сохранение: reload → «Продолжить» → партия на том же месяце; сброс сохранения', async ({ page }) => {
+  test('перезагрузка страницы сохраняет прогресс: возвращаемся в ту же партию, а не на выбор президента', async ({ page }) => {
+    const errors = collectErrors(page);
+    await startWithCharacter(page, 'putin', 'reload-continue');
+    await choose(page, 0);
+    await page.locator('[data-action="next-month"]').click();
+    await expect(page.locator('[data-testid="event-card"]')).toBeVisible();
+    const before = await gameState(page);
+    expect(before.month).toBe(2);
+    const titleBefore = await page.locator('[data-testid="event-title"]').innerText();
+    // перезагружаем — должны остаться в игре с тем же состоянием
+    await page.reload();
+    await expect(page.locator('.screen.game')).toBeVisible();
+    await expect(page.locator('.screen.select')).toHaveCount(0);
+    const after = await gameState(page);
+    expect(after.month).toBe(2);
+    expect(after.charId).toBe('putin');
+    expect(after.phase).toBe('event');
+    expect(after.stats).toEqual(before.stats);
+    await expect(page.locator('.tb-ruler b')).toHaveText('Владимир Путин');
+    await expect(page.locator('[data-testid="event-title"]')).toHaveText(titleBefore);
+    // партия продолжается: выбор → исход → следующий месяц
+    await choose(page, 0);
+    await expect(page.locator('[data-testid="outcome-card"]')).toBeVisible();
+    await page.locator('[data-action="next-month"]').click();
+    await expect(page.locator('[data-testid="event-card"]')).toBeVisible();
+    expect((await gameState(page)).month).toBe(3);
+    // «Новая игра» из меню открывает выбор президента, а «Продолжить» возвращает в сохранённую партию
+    await page.locator('[data-action="open-menu"]').click();
+    await page.locator('[data-action="menu-newgame"]').click();
+    await expect(page.locator('.screen.select')).toBeVisible();
+    await expect(page.locator('[data-action="continue"]')).toContainText('Продолжить · месяц 3');
+    await page.locator('[data-action="continue"]').click();
+    await expect(page.locator('.screen.game')).toBeVisible();
+    expect((await gameState(page)).month).toBe(3);
+    await expectNoErrors(errors);
+  });
+
+  test('сохранение: сброс сохранения через настройки; после сброса reload открывает экран выбора', async ({ page }) => {
     const errors = collectErrors(page);
     await startWithCharacter(page, 'boris', 'save-1');
     await choose(page, 0);
     await page.locator('[data-action="next-month"]').click();
     await expect(page.locator('[data-testid="event-card"]')).toBeVisible();
-    const st = await gameState(page);
-    expect(st.month).toBe(2);
+    expect((await gameState(page)).month).toBe(2);
     await page.reload();
-    await expect(page.locator('[data-action="continue"]')).toContainText('Продолжить · месяц 2');
-    await page.locator('[data-action="continue"]').click();
     await expect(page.locator('.screen.game')).toBeVisible();
     const st2 = await gameState(page);
     expect(st2.month).toBe(2);
@@ -136,6 +175,11 @@ test.describe('Игровой цикл', () => {
     await page.locator('[data-action="confirm-yes"]').click();
     await expect(page.locator('.modal')).toHaveCount(0);
     expect(await page.evaluate(() => localStorage.getItem('dictator_ny_save_v1'))).toBeNull();
+    // после сброса перезагрузка ведёт на экран выбора без «Продолжить»
+    await page.reload();
+    await expect(page.locator('.screen.select')).toBeVisible();
+    await expect(page.locator('.sel-card')).toHaveCount(16);
+    await expect(page.locator('[data-action="continue"]')).toHaveCount(0);
     await expectNoErrors(errors);
   });
 

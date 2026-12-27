@@ -1,4 +1,11 @@
 // WebAudio-плеер: фоновые лупы, темы персонажей, джинглы. Независимые громкости музыки и SFX.
+//
+// Правило синхронизации (без какофонии): одновременно звучит ТОЛЬКО ОДНА мелодическая дорожка.
+//  — playSfx() ставит фоновую музыку-луп на паузу и возвращает её после окончания джингла;
+//  — новый джингл обрывает предыдущий (джинглы не накладываются друг на друга);
+//  — одиночные треки (инаугурация, финальные темы) после джингла не перезапускаются;
+//  — playMusic(id, { cutSfx: true }) прерывает джингл и сразу запускает музыку (финал, возврат к выбору);
+//  — музыка, поставленная в очередь до первого жеста или во время джингла, стартует, когда можно.
 import { buildSchedule, noteEnvelope, CHANNEL_DEFAULTS } from './synth-core.js';
 import { TRACKS } from '../data/tracks.js';
 
@@ -21,9 +28,14 @@ export class AudioManager {
     this.ctx = null;
     this.musicMaster = null;
     this.sfxMaster = null;
-    this.currentMusicId = null;
+    this.currentMusicId = null; // что звучит сейчас (музыка)
+    this._pendingMusicId = null; // музыка ждёт разблокировки AudioContext (первого жеста)
+    this._resumeMusicId = null; // музыка-луп, которую вернуть после окончания джингла
     this.loopTimer = null;
-    this.passNodes = [];
+    this.musicNodes = [];
+    this.sfxNodes = [];
+    this._sfxPlaying = false;
+    this._sfxTimer = null;
     this.noiseBuf = null;
     this._pulseCache = new Map();
   }
@@ -51,15 +63,91 @@ export class AudioManager {
         }
       }
     }
-    if (this.ctx && this.ctx.state === 'suspended') {
-      try { this.ctx.resume(); } catch { /* ignore */ }
+    if (!this.ctx) return;
+    if (this.ctx.state === 'suspended') {
+      // до первого жеста контекст «спит»: поставленная в очередь музыка заиграет после resume()
+      try { this.ctx.resume().then(() => this._startPendingMusic()).catch(() => {}); } catch { /* ignore */ }
+    } else {
+      this._startPendingMusic();
     }
   }
 
+  _startPendingMusic() {
+    if (!this._pendingMusicId || !this.settings.musicOn) return;
+    if (!this.ctx || this.ctx.state !== 'running') return;
+    if (this._sfxPlaying) return; // джингл в приоритете — музыка стартует после него
+    const id = this._pendingMusicId;
+    this._pendingMusicId = null;
+    this.currentMusicId = id;
+    this._scheduleMusicLoop(id);
+  }
+
+  _stopNodes(nodes) {
+    for (const n of nodes) {
+      try { if (typeof n.stop === 'function') n.stop(); } catch { /* ignore */ }
+      try { n.disconnect(); } catch { /* ignore */ }
+    }
+  }
+
+  _stopMusicNodes() {
+    this._stopNodes(this.musicNodes);
+    this.musicNodes = [];
+  }
+
+  _stopSfxNodes() {
+    if (this._sfxTimer) { clearTimeout(this._sfxTimer); this._sfxTimer = null; }
+    this._stopNodes(this.sfxNodes);
+    this.sfxNodes = [];
+  }
+
+  /** Джингл закончился (или прерван): запускаем отложенную фоновую музыку. */
+  _stopSfxAndResume() {
+    this._stopSfxNodes();
+    this._sfxPlaying = false;
+    const next = this._resumeMusicId;
+    this._resumeMusicId = null;
+    if (next && this.settings.musicOn) this.playMusic(next);
+  }
+
+  /** Перед джинглом: фоновая музыка-луп уходит на паузу; одиночные треки не перезапускаем. */
+  _pauseMusicForSfx() {
+    const cur = this.currentMusicId || this._pendingMusicId;
+    if (cur) {
+      const track = this.tracks[cur];
+      if (track && track.loop) this._resumeMusicId = cur;
+    }
+    this.currentMusicId = null;
+    this._pendingMusicId = null;
+    if (this.loopTimer) { clearTimeout(this.loopTimer); this.loopTimer = null; }
+    this._stopMusicNodes();
+  }
+
+  _scheduleMusicLoop(id) {
+    const track = this.tracks[id];
+    if (!track || !this.ctx) return;
+    if (this.loopTimer) { clearTimeout(this.loopTimer); this.loopTimer = null; }
+    const loop = !!track.loop;
+    const scheduleOnce = () => {
+      if (this.currentMusicId !== id || !this.ctx) return;
+      const { sch, nodes } = this._schedulePass(track, this.musicMaster, 0.06);
+      this.musicNodes = nodes;
+      if (loop) {
+        const delay = Math.max(500, (sch.duration - 0.08) * 1000);
+        this.loopTimer = setTimeout(() => {
+          scheduleOnce();
+        }, delay);
+      }
+    };
+    scheduleOnce();
+  }
+
   configure(settings) {
+    const prevSfxOn = this.settings.sfxOn;
     this.settings = { ...this.settings, ...settings };
     this.applyVolumes();
     if (!this.settings.musicOn) this.stopMusic();
+    // выключили SFX во время джингла — обрываем его и возвращаем фоновую музыку
+    if (prevSfxOn && !this.settings.sfxOn && this._sfxPlaying) this._stopSfxAndResume();
   }
 
   applyVolumes() {
@@ -81,6 +169,7 @@ export class AudioManager {
     return ev.wave;
   }
 
+  /** Планирует один проход трека. Возвращает { sch, nodes } — узлы принадлежат вызывающему. */
   _schedulePass(track, master, when = 0.06) {
     const ctx = this.ctx;
     const sch = buildSchedule(track);
@@ -112,8 +201,7 @@ export class AudioManager {
       osc.start(start); osc.stop(end + 0.02);
       nodes.push(osc, g);
     }
-    this.passNodes.push(...nodes);
-    return sch;
+    return { sch, nodes };
   }
 
   _scheduleDrum(start, kind, gain, master, nodes) {
@@ -155,47 +243,60 @@ export class AudioManager {
     }
   }
 
-  playMusic(id) {
-    if (!this.settings.musicOn) { this.currentMusicId = null; return; }
+  /**
+   * Запустить музыку. opts.cutSfx=true — прервать звучащий джингл и начать сразу (финал, смена экрана).
+   * Если сейчас играет джингл (а cutSfx не задан) — музыка запомнится и стартует после него.
+   */
+  playMusic(id, opts = {}) {
+    if (!this.settings.musicOn) { this.currentMusicId = null; this._pendingMusicId = null; this._resumeMusicId = null; return; }
     const track = this.tracks[id];
     if (!track) return;
+    if (this._sfxPlaying) {
+      if (opts.cutSfx) {
+        this._stopSfxNodes();
+        this._sfxPlaying = false;
+        this._resumeMusicId = null;
+      } else {
+        if (this._resumeMusicId !== id) this._resumeMusicId = id; // заиграет после джингла — без наложения
+        return;
+      }
+    }
     if (this.currentMusicId === id) return;
     this.stopMusic();
     this.unlock();
     if (!this.ctx) return;
     this.currentMusicId = id;
-    const loop = !!track.loop;
-    const scheduleOnce = () => {
-      if (this.currentMusicId !== id || !this.ctx) return;
-      const sch = this._schedulePass(track, this.musicMaster, 0.06);
-      if (loop) {
-        const delay = Math.max(500, (sch.duration - 0.08) * 1000);
-        this.loopTimer = setTimeout(() => {
-          this.passNodes = [];
-          scheduleOnce();
-        }, delay);
-      }
-    };
-    scheduleOnce();
+    if (this.ctx.state !== 'running') {
+      // AudioContext ещё не разблокирован жестом — запомним трек и запустим после первого клика/клавиши
+      this._pendingMusicId = id;
+      return;
+    }
+    this._scheduleMusicLoop(id);
   }
 
   stopMusic() {
     this.currentMusicId = null;
+    this._pendingMusicId = null;
+    this._resumeMusicId = null;
     if (this.loopTimer) { clearTimeout(this.loopTimer); this.loopTimer = null; }
-    for (const n of this.passNodes) {
-      try { if (typeof n.stop === 'function') n.stop(); } catch { /* ignore */ }
-      try { n.disconnect(); } catch { /* ignore */ }
-    }
-    this.passNodes = [];
+    this._stopMusicNodes();
   }
 
+  /** Джингл/тема-сигнатура: ставит фоновую музыку на паузу и возвращает её после окончания. */
   playSfx(id) {
     if (!this.settings.sfxOn) return;
     const track = this.tracks[id];
     if (!track) return;
     this.unlock();
     if (!this.ctx) return;
-    this._schedulePass(track, this.sfxMaster, 0.02);
+    // одновременно звучит только один джингл — предыдущий обрывается
+    this._stopSfxNodes();
+    // фоновая музыка уходит на паузу (вернётся после джингла)
+    this._pauseMusicForSfx();
+    const { sch, nodes } = this._schedulePass(track, this.sfxMaster, 0.02);
+    this.sfxNodes = nodes;
+    this._sfxPlaying = true;
+    this._sfxTimer = setTimeout(() => this._stopSfxAndResume(), Math.max(150, (sch.duration + 0.15) * 1000));
   }
 }
 

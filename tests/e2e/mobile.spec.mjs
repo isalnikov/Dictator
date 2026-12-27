@@ -100,6 +100,40 @@ test.describe('iPhone 16 Pro Max (440×763, DPR 3, touch)', () => {
     await page.screenshot({ path: 'docs/screenshots/iphone/ending.png', fullPage: true });
     await expectNoErrors(errors);
   });
+
+  test('геометрия на iPhone: карточка одной высоты в обеих фазах, кнопки на месте, без обрезки', async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.goto(gameUrl('mob-layout'));
+    await page.locator('.sel-card[data-char="obama"]').tap();
+    await expect(page.locator('.screen.game')).toBeVisible();
+    await dismissTutorialTap(page);
+    // координаты считаем относительно документа (страница на телефоне прокручивается к кнопке)
+    const cardBox = () => page.locator('.main-col .card').evaluate((e) => { const r = e.getBoundingClientRect(); return { y: Math.round(r.top + window.scrollY), height: Math.round(r.height) }; });
+    const card1 = await cardBox();
+    const optsInfo = () => page.locator('.option').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { top: Math.round(r.top + window.scrollY), h: Math.round(r.height) }; }));
+    const opts1 = await optsInfo();
+    expect(opts1.length).toBe(3);
+    expect(new Set(opts1.map((o) => o.h)).size).toBe(1);
+    const over1 = await page.evaluate(() => Array.from(document.querySelectorAll('.event-card, .month-report')).map((e) => e.scrollHeight - e.clientHeight));
+    expect(Math.max(...over1)).toBeLessThanOrEqual(1);
+    await page.locator('.option').first().tap();
+    await expect(page.locator('[data-testid="outcome-card"]')).toBeVisible();
+    const card2 = await cardBox();
+    expect(card2.height).toBe(card1.height);
+    expect(card2.y).toBe(card1.y);
+    const np = await page.locator('[data-testid="newspaper"]').boundingBox();
+    expect(Math.round(np.height)).toBe(168);
+    const over2 = await page.evaluate(() => Array.from(document.querySelectorAll('.outcome-card, .newspaper')).map((e) => e.scrollHeight - e.clientHeight));
+    expect(Math.max(...over2)).toBeLessThanOrEqual(1);
+    await page.locator('[data-action="next-month"]').tap();
+    await expect(page.locator('[data-testid="event-card"]')).toBeVisible();
+    const opts2 = await optsInfo();
+    expect(opts2.map((o) => o.top)).toEqual(opts1.map((o) => o.top));
+    const over3 = await page.evaluate(() => Array.from(document.querySelectorAll('.event-card, .month-report')).map((e) => e.scrollHeight - e.clientHeight));
+    expect(Math.max(...over3)).toBeLessThanOrEqual(1);
+    await page.screenshot({ path: 'docs/screenshots/iphone/month2-fixed-layout.png' });
+    await expectNoErrors(errors);
+  });
 });
 
 test.describe('Узкий экран 360×740', () => {
@@ -117,4 +151,5 @@ test.describe('Узкий экран 360×740', () => {
     expect(m.sw).toBeLessThanOrEqual(m.iw);
     await expectNoErrors(errors);
   });
+
 });

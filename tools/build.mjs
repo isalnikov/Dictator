@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const CSS_FILES = [
-  'tokens.css', 'base.css', 'select.css', 'game.css', 'screens.css', 'responsive.css',
+  'fonts.css', 'tokens.css', 'base.css', 'select.css', 'game.css', 'screens.css', 'responsive.css',
 ];
 
 export async function bundleJS() {

@@ -5,7 +5,7 @@
   font: 700 11px/1 var(--font-mono); letter-spacing: .24em; text-transform: uppercase; color: var(--muted);
 }
 .ending h1 {
-  font: 800 clamp(28px, 5.2vw, 46px) / 1.05 var(--font-mono); letter-spacing: .01em;
+  font: 700 clamp(30px, 5.4vw, 48px) / 1.05 var(--font-pixel); letter-spacing: .01em;
   text-transform: uppercase; margin: 10px 0 12px; color: var(--gold); text-wrap: balance;
 }
 .ending.tone-bad h1 { color: var(--danger-2); }
@@ -20,7 +20,7 @@
 
 .ending-nickname {
   margin: 18px auto 4px; text-align: center;
-  font: 800 clamp(18px, 2.6vw, 24px) / 1.2 var(--font-mono); color: var(--text);
+  font: 700 clamp(20px, 2.8vw, 26px) / 1.2 var(--font-pixel); color: var(--text);
 }
 .ending-grade {
   display: flex; justify-content: center; align-items: baseline; gap: 12px; margin-bottom: 16px;
@@ -83,7 +83,7 @@
   padding: 18px; box-shadow: 0 14px 44px rgba(0, 0, 0, .55);
 }
 .modal-title {
-  font: 800 17px/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  font: 700 20px/1.2 var(--font-pixel); letter-spacing: .03em; text-transform: uppercase;
   color: var(--gold); margin-bottom: 12px;
 }
 .modal-text { font-size: 14.5px; line-height: 1.5; color: var(--text); margin-bottom: 14px; }

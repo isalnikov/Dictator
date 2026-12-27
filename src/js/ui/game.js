@@ -70,16 +70,23 @@ function morePanelHTML(st) {
 
 function monthReportHTML(st) {
   const r = st.monthReport;
-  if (!r) return '';
+  if (!r) {
+    // Месяц 1: отчёт ещё не считался, но полоса всегда на месте — карточка ниже не прыгает
+    return `<div class="month-report is-placeholder" data-testid="month-report">
+      <span class="mr-title">${t('game.monthReport')}</span>
+      <span class="mr-note">${t('game.monthReportEmpty')}</span>
+    </div>`;
+  }
   const net = r.economy.net;
-  const pending = r.pending.length
-    ? `<div class="mr-pending">${t('game.delayed')}: ${r.pending.map((p) => `<span>${esc(p.text)}</span>`).join(' · ')}</div>`
-    : '';
+  const first = r.pending[0];
+  const pending = first
+    ? `<span class="mr-pending" title="${esc(r.pending.map((p) => p.text).join(' · '))}">${t('game.delayed')}: ${esc(first.text)}${r.pending.length > 1 ? ` +${r.pending.length - 1}` : ''}</span>`
+    : '<span class="mr-pending"></span>';
   return `<div class="month-report" data-testid="month-report">
     <span class="mr-title">${t('game.monthReport')}</span>
-    <span>${t('game.income')}: <b>+${fmtInt(r.economy.income)}</b></span>
-    <span>${t('game.expenses')}: <b>−${fmtInt(r.economy.expenses)}</b></span>
-    <span>${t('game.net')}: <b class="${net >= 0 ? 'up' : 'down'}">${net > 0 ? '+' : net < 0 ? '−' : ''}${fmtInt(Math.abs(net))}</b></span>
+    <span class="mr-eco">${t('game.income')}: <b>+${fmtInt(r.economy.income)}</b></span>
+    <span class="mr-eco">${t('game.expenses')}: <b>−${fmtInt(r.economy.expenses)}</b></span>
+    <span class="mr-eco">${t('game.net')}: <b class="${net >= 0 ? 'up' : 'down'}">${net > 0 ? '+' : net < 0 ? '−' : ''}${fmtInt(Math.abs(net))}</b></span>
     ${pending}
   </div>`;
 }
@@ -142,13 +149,13 @@ function outcomeCardHTML(st, ch) {
   const endingId = o.endingId;
   const title = ev ? ev.title : '';
   const html = `
-  <article class="card outcome-card" data-testid="outcome-card">
+  <article class="card outcome-card${endingId ? ' is-ending' : ''}" data-testid="outcome-card">
     <div class="card-body outcome">
       <div class="outcome-label">${t('game.yourChoice')}${title ? ` · ${esc(title)}` : ''}</div>
       <h2 class="card-title" data-testid="outcome-label">${esc(o.label)}</h2>
       <p class="card-text" data-testid="outcome-result">${esc(o.result)}</p>
       ${deltaChipsHTML(o.deltas)}
-      ${o.delayed && o.delayed.length ? `<div class="delayed-list">${o.delayed.map((d) => `<div class="delayed-item"><b>${t('game.pendingIn', { n: d.in })}</b> — ${esc(d.text)}</div>`).join('')}</div>` : ''}
+      <div class="delayed-list">${(o.delayed || []).map((d) => `<div class="delayed-item"><b>${t('game.pendingIn', { n: d.in })}</b> — ${esc(d.text)}</div>`).join('')}</div>
       ${newspaperHTML(st, o, { title })}
       ${endingId ? `<div class="ending-banner" data-testid="ending-banner">${t('game.endingBanner')}</div>` : ''}
       <div class="outcome-actions">
@@ -212,15 +219,6 @@ export function renderGame(S) {
 
   const mainCard = isOutcome ? outcomeCardHTML(st, ch) : eventCardHTML(st, ch);
 
-  // Личная цель достигнута (с 12-го месяца): партия продолжается, можно «уйти на пике» из меню ≡
-  const goalNote = st.counters && st.counters.goalDone && !(st.phase === 'ended' && !st.outcome)
-    ? `<div class="month-report goal-note" data-testid="goal-note"><span class="mr-title">★ ${esc(t('game.goalDone'))}</span><span>${esc(ch.goal.desc)} — можно уйти на пике (меню ≡).</span></div>`
-    : '';
-
-  const abilityNote = S.abilityNote && S.abilityNote.month === st.month
-    ? `<div class="month-report" data-testid="ability-note"><span class="mr-title">✦ ${esc(S.abilityNote.name)}</span><span>${esc(S.abilityNote.text)}</span>${deltaChipsHTML(S.abilityNote.deltas)}</div>`
-    : '';
-
   return `
   <div class="screen game">
     <div class="shell">
@@ -232,6 +230,9 @@ export function renderGame(S) {
         <div class="tb-ruler">
           <img src="${portrait || ''}" alt="">
           <div><b>${esc(ch.name)}</b><span>«${esc(ch.tagline)}»</span></div>
+          ${st.counters && st.counters.goalDone && !(st.phase === 'ended' && !st.outcome)
+            ? `<span class="badge badge-gold goal-badge" data-testid="goal-note" title="${esc(ch.goal.desc)} — можно уйти на пике (меню ≡)">★ ${esc(t('game.goalDone'))}</span>`
+            : ''}
         </div>
         <div class="tb-actions">
           <button type="button" class="icon-btn ${S.settings.musicOn ? '' : 'is-off'}" data-action="toggle-music"
@@ -249,9 +250,7 @@ export function renderGame(S) {
 
       <div class="layout">
         <main class="main-col">
-          ${goalNote}
-          ${abilityNote}
-          ${!isOutcome ? monthReportHTML(st) : ''}
+          ${monthReportHTML(st)}
           ${mainCard}
         </main>
         <aside class="side-col">

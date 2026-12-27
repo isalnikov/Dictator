@@ -7,8 +7,8 @@
 }
 .logo { display: flex; flex-direction: column; line-height: 1; }
 .logo-main {
-  font: 800 clamp(26px, 4.4vw, 40px) / 1 var(--font-mono);
-  letter-spacing: .06em; color: var(--gold);
+  font: 400 clamp(20px, 3.4vw, 30px) / 1.15 var(--font-8bit); /* Press Start 2P: 8-битный логотип */
+  letter-spacing: 0; color: var(--gold);
   text-shadow: 3px 3px 0 #5c2c1e;
 }
 .logo-sub {
@@ -22,8 +22,8 @@
   align-items: center; justify-content: center; padding: 4px 16px 0;
 }
 .sel-title {
-  font: 700 clamp(14px, 2.1vw, 19px) / 1.25 var(--font-mono);
-  text-transform: uppercase; letter-spacing: .12em; color: var(--text);
+  font: 700 clamp(15px, 2.2vw, 20px) / 1.25 var(--font-pixel);
+  text-transform: uppercase; letter-spacing: .1em; color: var(--text);
   text-align: center; margin: 10px 0 14px;
 }
 .sel-grid {
@@ -83,8 +83,8 @@
 }
 .sel-plate .plate-info { min-width: 0; }
 .plate-name {
-  font: 800 18px/1.15 var(--font-mono); color: var(--text);
-  text-transform: uppercase; letter-spacing: .03em;
+  font: 700 21px/1.1 var(--font-pixel); color: var(--text);
+  text-transform: uppercase; letter-spacing: .02em;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .plate-title { font-size: 13px; color: var(--muted); margin-top: 2px; }

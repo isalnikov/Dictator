@@ -35,6 +35,7 @@ export function createApp(root, opts = {}) {
     endingShown: false,
     abilityNote: null,
     gameCounter: 0,
+    kbdIdx: 0, // подсвеченный клавиатурой вариант ответа (стрелки ↑↓)
   };
   audio.configure(S.settings);
 
@@ -71,6 +72,22 @@ export function createApp(root, opts = {}) {
     html += renderModal(S);
     if (S.toast) html += `<div class="toast${S.toast.kind === 'error' ? ' is-error' : ''}" role="status" data-testid="toast">${esc(S.toast.text)}</div>`;
     root.innerHTML = html;
+    syncKbdHighlight();
+  }
+
+  // Подсветка клавиатурного выбора: в фазе события — вариант ответа, в фазе исхода — основная кнопка
+  function syncKbdHighlight() {
+    if (S.screen !== 'game' || !S.game) return;
+    const st = S.game;
+    if (st.phase === 'event') {
+      const opts = Array.from(root.querySelectorAll('.option'));
+      if (!opts.length) return;
+      if (!(S.kbdIdx >= 0) || S.kbdIdx >= opts.length) S.kbdIdx = 0;
+      opts.forEach((el, i) => el.classList.toggle('is-kbd', i === S.kbdIdx));
+    } else {
+      const primary = root.querySelector('.outcome-actions .btn-primary');
+      if (primary) primary.classList.add('is-kbd');
+    }
   }
 
   function updatePlate(id) {
@@ -143,6 +160,7 @@ export function createApp(root, opts = {}) {
     S.abilityNote = null;
     S.newScoreKey = null;
     S.scoreAddedFor = null;
+    S.kbdIdx = 0;
     persist();
     audio.unlock();
     // Дань оригиналу: инаугурация — My Bonnie Lies Over the Ocean; со 2-го месяца — фоновый эмбиент
@@ -160,6 +178,7 @@ export function createApp(root, opts = {}) {
     S.moreOpen = false;
     S.endingShown = false;
     S.abilityNote = null;
+    S.kbdIdx = 0;
     audio.unlock();
     updateMusic();
     render();
@@ -174,6 +193,7 @@ export function createApp(root, opts = {}) {
     if (!out) return;
     S.moreOpen = false;
     S.abilityNote = null;
+    S.kbdIdx = 0;
     audio.unlock();
     if (out.endingId) {
       const def = ENDING_BY_ID[out.endingId];
@@ -195,6 +215,7 @@ export function createApp(root, opts = {}) {
     engine.nextMonth(st);
     S.abilityNote = null;
     S.moreOpen = false;
+    S.kbdIdx = 0;
     if (st.phase === 'ended' && !st.outcome) {
       finalizeEnding();
       return;
@@ -210,7 +231,6 @@ export function createApp(root, opts = {}) {
     if (!st) return;
     const r = engine.useAbility(st);
     if (!r.ok) { toast(r.reason, 'error'); return; }
-    S.abilityNote = { month: st.month, name: r.name, text: r.text, deltas: r.deltas };
     audio.unlock();
     if (r.endingId) {
       const def = ENDING_BY_ID[r.endingId];
@@ -218,10 +238,11 @@ export function createApp(root, opts = {}) {
       finalizeEnding();
       return;
     }
-    // Фирменный момент: при использовании способности звучит персональная тема персонажа
+    // Фирменный момент: при использовании способности звучит персональная тема персонажа.
+    // Результат показываем тостом (не сдвигая карточку) и пишем в ленту.
     audio.playSfx(CHAR_BY_ID[st.charId].theme);
     persist();
-    render();
+    toast(`${r.name}: ${r.text}`);
   }
 
   function finalizeEnding() {
@@ -254,7 +275,7 @@ export function createApp(root, opts = {}) {
     const def = ENDING_BY_ID[st.ending.id];
     // Дань оригиналу: печальный финал (переворот, революция, импичмент, банкротство) — Похоронный марш Шопена
     const musicId = def && def.tone === 'bad' ? 'tribute_funeral' : (def && def.music);
-    if (musicId) audio.playMusic(musicId);
+    if (musicId) audio.playMusic(musicId, { cutSfx: true }); // финальная тема прерывает джингл исхода
     render();
     scrollTop();
   }
@@ -288,7 +309,7 @@ export function createApp(root, opts = {}) {
       case 'menu-settings': S.modal = 'settings'; render(); break;
       case 'menu-newgame':
         S.modal = null; S.game = null; S.screen = 'select'; S.plate = null;
-        refreshSaveInfo(); audio.stopMusic(); audio.unlock(); audio.playMusic('tribute_bonnie'); render(); break;
+        refreshSaveInfo(); audio.stopMusic(); audio.unlock(); audio.playMusic('tribute_bonnie', { cutSfx: true }); render(); break;
       case 'menu-ambition': S.modal = 'confirm'; S.confirmKind = 'ambition'; render(); break;
       case 'menu-hire-guard': {
         const r = engine.hireGuard(S.game);
@@ -350,16 +371,16 @@ export function createApp(root, opts = {}) {
       }
       case 'to-select':
         S.game = null; S.screen = 'select'; S.plate = null; S.modal = null;
-        refreshSaveInfo(); audio.stopMusic(); audio.unlock(); audio.playMusic('tribute_bonnie'); render(); break;
+        refreshSaveInfo(); audio.stopMusic(); audio.unlock(); audio.playMusic('tribute_bonnie', { cutSfx: true }); render(); break;
       default: break;
     }
   }
 
   function onClick(e) {
+    audio.unlock(); // первый жест разблокирует звук (в т.ч. отложенную после перезагрузки музыку)
     const el = e.target.closest('[data-action]');
     if (!el || el.disabled) return;
     const action = el.dataset.action;
-    if (action === 'ability') audio.unlock();
     handleAction(action, el, e);
   }
 
@@ -387,6 +408,7 @@ export function createApp(root, opts = {}) {
   }
 
   function onKeyDown(e) {
+    audio.unlock();
     if (e.key === 'Escape') {
       if (S.modal) {
         S.modal = S.confirmKind ? 'menu' : null;
@@ -412,7 +434,7 @@ export function createApp(root, opts = {}) {
         updatePlate(ids[idx]);
         const card = root.querySelector(`.sel-card[data-char="${ids[idx]}"]`);
         if (card) card.focus();
-      } else if (e.key === 'Enter' && S.plate && !S.picking) {
+      } else if ((e.key === 'Enter' || e.key === ' ') && S.plate && !S.picking) {
         e.preventDefault();
         pick(S.plate);
       }
@@ -420,6 +442,41 @@ export function createApp(root, opts = {}) {
     }
     if (S.screen === 'game' && S.game) {
       const st = S.game;
+      const active = document.activeElement;
+      const activeIsButton = !!(active && active.tagName === 'BUTTON' && root.contains(active));
+      const activeIsOption = activeIsButton && active.classList.contains('option');
+
+      // Стрелки ↑/↓ — навигация по вариантам ответа (по кругу), фокус и подсветка переезжают вместе с выбором
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && st.phase === 'event') {
+        const opts = Array.from(root.querySelectorAll('.option'));
+        if (!opts.length) return;
+        e.preventDefault();
+        const cur = (S.kbdIdx >= 0 && S.kbdIdx < opts.length) ? S.kbdIdx : 0;
+        const next = e.key === 'ArrowDown' ? (cur + 1) % opts.length : (cur + opts.length - 1) % opts.length;
+        S.kbdIdx = next;
+        opts.forEach((el, i) => el.classList.toggle('is-kbd', i === next));
+        opts[next].focus();
+        return;
+      }
+
+      // Enter / Пробел — подтвердить выбор: вариант ответа в фазе события или «Следующий месяц» в исходе.
+      // Если фокус стоит на другой кнопке (способность, «Ещё», меню, ссылки) — не мешаем её родному клику.
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        if (st.phase === 'event') {
+          if (activeIsButton && !activeIsOption) return;
+          e.preventDefault();
+          choose(S.kbdIdx || 0);
+          return;
+        }
+        if (st.phase === 'outcome') {
+          if (activeIsButton) return;
+          e.preventDefault();
+          const primary = root.querySelector('.outcome-actions .btn-primary');
+          if (primary) primary.click();
+          return;
+        }
+      }
+
       if (st.phase === 'event' && ['1', '2', '3'].includes(e.key)) {
         e.preventDefault();
         choose(Number(e.key) - 1);
@@ -444,6 +501,19 @@ export function createApp(root, opts = {}) {
 
   refreshSaveInfo();
   S.scores = save.getScores(storage);
+
+  // Перезагрузка страницы не выбрасывает на выбор президента: если есть валидное сохранение —
+  // сразу продолжаем партию с сохранённого месяца (незавершённую игру).
+  if (S.saveInfo) {
+    const g = save.loadGame(storage);
+    if (g && g.phase !== 'ended') {
+      S.game = g;
+      S.screen = 'game';
+      S.kbdIdx = 0;
+      if (!S.settings.tutorialSeen) S.modal = 'tutorial';
+      updateMusic(); // заиграет после первого жеста (AudioContext ждёт разблокировки)
+    }
+  }
   render();
 
   const api = {

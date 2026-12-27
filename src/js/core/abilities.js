@@ -87,6 +87,6 @@ export const ABILITY_RUNNERS = {
   professor_chaos: {
     run: (state, rng) => (rng.chance(0.5)
       ? { effects: { treasury: 150, economy: 10, reputation: 5 }, text: '«Эксперимент» — Изобретение работает! Кажется, это безопасно.' }
-      : { effects: { treasury: -80, stability: -7, popularity: -5, economy: -3 }, text: '«Эксперимент» — Лаборатория накрыла половину города. В хорошем смысле... почти.' }),
+      : { effects: { treasury: -80, stability: -7, popularity: -5, economy: -3 }, text: '«Эксперимент» — Лаборатория накрыла половину города. В хорошем смысле… почти.' }),
   },
 };

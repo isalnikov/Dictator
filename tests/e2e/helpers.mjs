@@ -9,6 +9,11 @@ export function gameUrl(seed = 'e2e') {
   return `${DIST}?seed=${encodeURIComponent(seed)}`;
 }
 
+/** URL с чистым localStorage (сброс сохранения и настроек до загрузки) — для независимых прогонов. */
+export function freshUrl(seed = 'e2e') {
+  return `${DIST}?seed=${encodeURIComponent(seed)}&fresh=1`;
+}
+
 /** Подписка на ошибки консоли/страницы. Возвращает массив ошибок. */
 export function collectErrors(page) {
   const errors = [];

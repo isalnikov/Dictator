@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gameUrl, collectErrors, expectNoErrors, gameState } from './helpers.mjs';
+import { gameUrl, freshUrl, collectErrors, expectNoErrors, gameState } from './helpers.mjs';
 import { CHARACTERS } from '../../src/js/data/characters.js';
 
 test.describe('Экран выбора персонажа', () => {
@@ -30,7 +30,8 @@ test.describe('Экран выбора персонажа', () => {
     test.setTimeout(120_000);
     const errors = collectErrors(page);
     for (const ch of CHARACTERS) {
-      await page.goto(gameUrl('pick-' + ch.id));
+      // fresh=1: каждый прогон начинается с чистого хранилища (иначе reload откроет прошлую партию)
+      await page.goto(freshUrl('pick-' + ch.id));
       await page.locator(`.sel-card[data-char="${ch.id}"]`).click();
       await expect(page.locator('.screen.game')).toBeVisible({ timeout: 5000 });
       await expect(page.locator('.tb-ruler b')).toHaveText(ch.name);
@@ -46,7 +47,7 @@ test.describe('Экран выбора персонажа', () => {
     const errors = collectErrors(page);
     const ids = new Set(CHARACTERS.map((c) => c.id));
     for (let i = 0; i < 4; i++) {
-      await page.goto(gameUrl('rand-' + i));
+      await page.goto(freshUrl('rand-' + i));
       await page.locator('.sel-card.sel-random').click();
       await expect(page.locator('.screen.game')).toBeVisible({ timeout: 5000 });
       const st = await gameState(page);
@@ -69,6 +70,18 @@ test.describe('Экран выбора персонажа', () => {
     await expect(page.locator('.screen.game')).toBeVisible({ timeout: 5000 });
     const st = await gameState(page);
     expect(st.charId).toBe('musk');
+    await expectNoErrors(errors);
+  });
+
+  test('клавиатура: Пробел на выборе персонажа запускает игру', async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.goto(gameUrl('kbd-space'));
+    await page.keyboard.press('ArrowRight'); // Обама
+    await expect(page.locator('.plate-name')).toHaveText('Барак Обама');
+    await page.keyboard.press('Space');
+    await expect(page.locator('.screen.game')).toBeVisible({ timeout: 5000 });
+    const st = await gameState(page);
+    expect(st.charId).toBe('obama');
     await expectNoErrors(errors);
   });
 });

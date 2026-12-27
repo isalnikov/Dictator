@@ -1,5 +1,5 @@
 /* ===== Игровой экран ===== */
-.game { padding-bottom: 28px; }
+.game { padding-bottom: 28px; --card-h: 590px; }
 
 .topbar {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -16,7 +16,8 @@
   text-transform: uppercase; color: var(--gold); white-space: nowrap;
 }
 .tb-country span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
-.tb-ruler { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.tb-ruler { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
+.goal-badge { margin-left: 2px; }
 .tb-ruler img {
   width: 44px; height: 44px; flex-shrink: 0; border: 2px solid var(--border-2);
   border-radius: 3px; image-rendering: pixelated; background: var(--panel-2);
@@ -88,16 +89,24 @@
 .side-col { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
 
 .month-report {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
-  padding: 8px 12px; border: 1px dashed var(--border-2); border-radius: var(--radius-sm);
+  display: flex; align-items: center; flex-wrap: nowrap; gap: 6px 14px;
+  height: 38px; padding: 0 12px; overflow: hidden;
+  border: 1px dashed var(--border-2); border-radius: var(--radius-sm);
   font-size: 12.5px; color: var(--muted); background: rgba(37, 47, 60, .45);
+  white-space: nowrap;
 }
 .month-report b { color: var(--text); font-family: var(--font-mono); }
 .month-report .mr-title {
   font: 700 10.5px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--gold);
+  flex-shrink: 0;
 }
-.month-report .mr-pending { flex-basis: 100%; color: var(--text); }
-.month-report .mr-pending span { color: var(--muted); }
+.month-report .mr-eco { flex-shrink: 0; }
+.month-report .mr-pending {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--text); text-align: right;
+}
+.month-report .mr-note { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.month-report.is-placeholder { border-style: dotted; }
 
 /* Карточка события */
 .card {
@@ -105,6 +114,11 @@
   border: 2px solid var(--border); border-radius: var(--radius);
   box-shadow: var(--shadow-hard); overflow: hidden;
 }
+/* Фиксированная геометрия: карточка события и карточка исхода одной высоты,
+   кнопки прижаты к низу — при смене месяца и вопроса ничего не «прыгает» */
+.main-col .card { height: var(--card-h); display: flex; flex-direction: column; }
+.event-card .card-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.card-art { flex-shrink: 0; }
 .card-art {
   height: 84px; display: flex; align-items: center; gap: 14px; padding: 0 16px;
   background:
@@ -124,20 +138,24 @@
 .card-body { padding: 16px 18px 18px; }
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .card-title {
-  font: 800 clamp(20px, 2.6vw, 27px) / 1.12 var(--font-mono); letter-spacing: -.01em;
+  font: 700 clamp(21px, 2.7vw, 28px) / 1.12 var(--font-pixel); letter-spacing: 0;
   color: var(--text); margin-bottom: 10px; text-wrap: balance;
+  min-height: 2.24em; /* резерв под 2 строки */
 }
 .card-text { font-size: 16px; line-height: 1.5; color: #d3cec3; max-width: 62ch; }
+.event-card .card-text { min-height: 144px; } /* 6 строк: самый длинный текст — 273 символа */
 
 .options { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.event-card .options { margin-top: auto; padding-top: 16px; } /* кнопки-варианты всегда внизу карточки */
 .option {
   display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px;
-  width: 100%; padding: 10px 12px; text-align: left;
+  width: 100%; height: 62px; padding: 8px 12px; text-align: left;
   background: var(--panel-2); border: 2px solid var(--border-2); border-radius: var(--radius-sm);
   transition: border-color .1s, background .1s, transform .05s;
   touch-action: manipulation;
 }
-.option:hover, .option:focus-visible { border-color: var(--gold); background: var(--panel-3); }
+.option:hover, .option:focus-visible, .option.is-kbd { border-color: var(--gold); background: var(--panel-3); }
+.option.is-kbd { box-shadow: 0 0 0 2px rgba(214, 166, 77, .28); }
 .option:active { transform: translateY(1px); }
 .option .opt-key {
   display: inline-grid; place-items: center; width: 28px; height: 28px; flex-shrink: 0;
@@ -150,11 +168,16 @@
 
 /* Исход */
 .outcome .card-body { padding-bottom: 16px; }
-.outcome-label {
-  font: 700 10.5px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 6px;
+.outcome-card .card-body {
+  display: flex; flex-direction: column; flex: 1; min-height: 0; height: 100%;
 }
-.deltas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.outcome-label {
+  font: 700 10.5px/1.25 var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 6px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.25em;
+}
+.outcome .card-text { min-height: 72px; } /* 3 строки: результат — до 184 символов */
+.deltas { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; margin-top: 12px; min-height: 58px; } /* 2 ряда чипов */
 .delta-chip {
   display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px;
   border: 1px solid var(--border-2); border-radius: 3px; background: var(--panel-2);
@@ -163,7 +186,7 @@
 .delta-chip .dc-label { color: var(--muted); font-weight: 600; }
 .delta-chip.up { border-color: rgba(108, 155, 121, .55); }
 .delta-chip.down { border-color: rgba(198, 107, 99, .55); }
-.delayed-list { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.delayed-list { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; min-height: 38px; } /* 2 строки */
 .delayed-item { font-size: 13px; color: var(--muted); }
 .delayed-item b { color: var(--special); font-family: var(--font-mono); font-weight: 600; }
 
@@ -171,6 +194,7 @@
   margin-top: 14px; padding: 10px 12px; border-radius: var(--radius-sm);
   background: #121821; border: 2px solid var(--border);
   font-family: var(--font-mono);
+  height: 150px; overflow: hidden; flex-shrink: 0; /* фиксированная панель THE RITIMBA TIMES */
 }
 .np-head {
   display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
@@ -179,14 +203,21 @@
   font: 700 12px/1.2 var(--font-mono); letter-spacing: .1em;
 }
 .np-head .np-issue { color: var(--dim); font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
-.np-title { font: 700 13.5px/1.3 var(--font-mono); text-transform: uppercase; color: var(--text); letter-spacing: .02em; }
+.np-title {
+  font: 700 15px/1.3 var(--font-pixel); text-transform: uppercase; color: var(--text); letter-spacing: .02em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .np-lines { margin-top: 5px; }
 .np-lines li { font-family: var(--font-body); font-size: 12.5px; color: var(--muted); line-height: 1.4; }
 .np-lines li::before { content: "— "; color: var(--gold); }
 .np-ending { margin-top: 6px; font: 700 12px/1.35 var(--font-mono); color: var(--danger-2); }
 
-.outcome-actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
-.outcome-actions .btn { flex: 1; }
+.outcome-actions { margin-top: auto; padding-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
+.outcome-actions .btn { flex: 1; height: 58px; } /* как вариант решения в карточке события */
+.outcome-actions .btn-primary.is-kbd { box-shadow: 0 0 0 2px rgba(214, 166, 77, .35), var(--shadow-hard); }
+/* Карточка с финалом партии не ограничена по высоте: там баннер финала и кнопка «Итоги правления» */
+.outcome-card.is-ending { height: auto; }
+.outcome-card.is-ending .newspaper { height: auto; }
 
 .ending-banner {
   margin-top: 12px; padding: 10px 12px; border: 2px solid var(--danger);

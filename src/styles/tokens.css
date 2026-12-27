@@ -26,6 +26,9 @@
 
   --font-body: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Noto Sans", "DejaVu Sans", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  /* пиксельные шрифты (встроены в fonts.css): заголовки и логотип */
+  --font-pixel: "Pixelify Sans", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-8bit: "Press Start 2P", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --sp-1: 4px;
   --sp-2: 8px;
