@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#161b24"/>
+  <!-- shoulders / cape -->
+  <path d="M2 64 L10 52 Q20 46 32 46 Q44 46 54 52 L62 64 Z" fill="#1d212b"/>
+  <path d="M10 52 Q16 49 22 49 L22 54 Q16 54 12 58 Z" fill="#2c3340"/>
+  <path d="M54 52 Q48 49 42 49 L42 54 Q48 54 52 58 Z" fill="#2c3340"/>
+  <!-- chest control box -->
+  <rect x="25" y="54" width="14" height="9" rx="1" fill="#0f1319"/>
+  <rect x="27" y="56" width="3" height="2" fill="#c0564e"/>
+  <rect x="31" y="56" width="3" height="2" fill="#6c9b79"/>
+  <rect x="35" y="56" width="2" height="2" fill="#7194b8"/>
+  <rect x="27" y="59" width="10" height="1.5" fill="#3a4655"/>
+  <!-- helmet -->
+  <path d="M32 2 C20 2 14 11 15 22 L10 34 C9 41 12 47 16 51 L48 51 C52 47 55 41 54 34 L49 22 C50 11 44 2 32 2 Z" fill="#232833"/>
+  <path d="M32 2 C20 2 14 11 15 22 L18 21 C18 13 23 6 32 6 Z" fill="#39404e"/>
+  <!-- face plate -->
+  <path d="M22 17 Q32 12 42 17 L41 39 Q32 47 23 39 Z" fill="#2e3440"/>
+  <path d="M22 17 Q32 12 42 17 L41.5 20 Q32 16 22.5 20 Z" fill="#414957"/>
+  <!-- eye lenses -->
+  <path d="M22.5 23 L30.5 26 L29.5 31 L22.5 29 Z" fill="#7a2f2a"/>
+  <path d="M41.5 23 L33.5 26 L34.5 31 L41.5 29 Z" fill="#7a2f2a"/>
+  <path d="M24 25 L29 26.7 L28.6 28.3 L24 27.2 Z" fill="#c0564e"/>
+  <path d="M40 25 L35 26.7 L35.4 28.3 L40 27.2 Z" fill="#c0564e"/>
+  <!-- nose bridge -->
+  <rect x="31" y="23" width="2" height="9" fill="#181c24"/>
+  <!-- mouth grille -->
+  <rect x="26" y="35" width="12" height="2" fill="#181c24"/>
+  <rect x="27" y="38" width="1.6" height="5" fill="#141820"/>
+  <rect x="29.8" y="38" width="1.6" height="5.5" fill="#141820"/>
+  <rect x="32.6" y="38" width="1.6" height="5.5" fill="#141820"/>
+  <rect x="35.4" y="38" width="1.6" height="5" fill="#141820"/>
+  <rect x="26" y="43" width="12" height="1.6" fill="#181c24"/>
+  <!-- helmet cheek highlights -->
+  <path d="M15 34 L18 32 L18 40 L15 42 Z" fill="#39404e"/>
+  <path d="M49 34 L46 32 L46 40 L49 42 Z" fill="#39404e"/>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#232a20"/>
+  <!-- armchair back hint -->
+  <path d="M2 64 L2 40 Q2 34 8 34 L10 34 L10 64 Z" fill="#4a3226"/>
+  <path d="M62 64 L62 40 Q62 34 56 34 L54 34 L54 64 Z" fill="#4a3226"/>
+  <!-- uniform shoulders -->
+  <path d="M6 64 Q8 52 22 48 L42 48 Q56 52 58 64 Z" fill="#5c6338"/>
+  <path d="M22 48 L32 60 L42 48 Z" fill="#2f341f"/>
+  <path d="M28 48 L32 53 L36 48 Z" fill="#8a3a34"/>
+  <!-- epaulettes -->
+  <rect x="8" y="51" width="11" height="3.4" rx="1" fill="#D6A64D"/>
+  <rect x="45" y="51" width="11" height="3.4" rx="1" fill="#D6A64D"/>
+  <circle cx="10.5" cy="52.7" r="1" fill="#f0c877"/>
+  <circle cx="53.5" cy="52.7" r="1" fill="#f0c877"/>
+  <!-- medals -->
+  <circle cx="22" cy="58" r="2" fill="#D6A64D"/>
+  <circle cx="27" cy="59" r="2" fill="#c0564e"/>
+  <circle cx="23.5" cy="62" r="1.6" fill="#7194b8"/>
+  <circle cx="42" cy="58" r="2" fill="#8cc49a"/>
+  <circle cx="37.5" cy="59.5" r="2" fill="#9b83b8"/>
+  <!-- head -->
+  <ellipse cx="32" cy="28" rx="13" ry="14.5" fill="#e7ba91"/>
+  <ellipse cx="32" cy="36" rx="10" ry="9" fill="#dcab82" opacity="0.55"/>
+  <!-- ears -->
+  <circle cx="19.5" cy="29" r="2.4" fill="#e7ba91"/>
+  <circle cx="44.5" cy="29" r="2.4" fill="#e7ba91"/>
+  <!-- cap -->
+  <path d="M15 17 Q17 4 32 3 Q47 4 49 17 L49 20 L15 20 Z" fill="#4c5230"/>
+  <path d="M15 18.5 L49 18.5 L49 22 L15 22 Z" fill="#8a3a34"/>
+  <path d="M12 23 Q32 17 52 23 L53 26 Q32 21 11 26 Z" fill="#1b1e15"/>
+  <circle cx="32" cy="11" r="2.6" fill="#D6A64D"/>
+  <circle cx="32" cy="11" r="1" fill="#8a3a34"/>
+  <path d="M18 15 Q32 6 46 15" stroke="#6b7444" stroke-width="1.2" fill="none"/>
+  <!-- brows -->
+  <path d="M21 24 Q25 22 29 24" stroke="#6d5c4c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M43 24 Q39 22 35 24" stroke="#6d5c4c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <!-- eyes -->
+  <ellipse cx="25.5" cy="27.5" rx="2.6" ry="1.7" fill="#f4f1e6"/>
+  <ellipse cx="38.5" cy="27.5" rx="2.6" ry="1.7" fill="#f4f1e6"/>
+  <circle cx="25.8" cy="27.6" r="1" fill="#1c1a18"/>
+  <circle cx="38.2" cy="27.6" r="1" fill="#1c1a18"/>
+  <!-- nose -->
+  <path d="M32 27 L31 33 Q32 34.5 33.5 33.2 L32.6 27 Z" fill="#d6a178"/>
+  <!-- moustache -->
+  <path d="M21 35 Q26 31 32 34 Q38 31 43 35 Q39 39 32 36.5 Q25 39 21 35 Z" fill="#6d5c4c"/>
+  <!-- mouth under moustache -->
+  <path d="M27 39.5 Q32 41.5 37 39.5" stroke="#8a5a48" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+</svg>

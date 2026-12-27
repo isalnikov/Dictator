@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#1c2432"/>
+  <!-- shoulders shirt -->
+  <path d="M4 64 Q6 53 22 49 L42 49 Q58 53 60 64 Z" fill="#ece8dc"/>
+  <path d="M25 49 L32 58 L39 49 Z" fill="#cfc8b8"/>
+  <path d="M22 49 L27 56 L22 63 Z" fill="#d9d3c4"/>
+  <path d="M42 49 L37 56 L42 63 Z" fill="#d9d3c4"/>
+  <!-- head -->
+  <ellipse cx="32" cy="27" rx="14" ry="16" fill="#f2cd4a"/>
+  <ellipse cx="32" cy="37" rx="12" ry="11" fill="#e9c043" opacity="0.55"/>
+  <!-- ear -->
+  <circle cx="17.5" cy="30" r="2.6" fill="#f2cd4a"/>
+  <circle cx="17.5" cy="30" r="1.1" fill="#d9b33d"/>
+  <!-- hairs -->
+  <path d="M30 11 Q30 5 34 4" stroke="#2a2622" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <path d="M33.5 10.5 Q35 5.5 39 6" stroke="#2a2622" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <!-- eyes -->
+  <circle cx="25.5" cy="25" r="5.6" fill="#ffffff"/>
+  <circle cx="38.5" cy="25" r="5.6" fill="#ffffff"/>
+  <circle cx="26.6" cy="26" r="1.9" fill="#1c1a18"/>
+  <circle cx="37.4" cy="26" r="1.9" fill="#1c1a18"/>
+  <!-- nose -->
+  <ellipse cx="32" cy="31.5" rx="3.6" ry="3.2" fill="#e2b83f"/>
+  <!-- muzzle -->
+  <path d="M22 36 Q32 33 42 36 Q44 45 32 47 Q20 45 22 36 Z" fill="#e4bd42"/>
+  <!-- mouth -->
+  <path d="M24 39 Q32 44.5 40 39" stroke="#6e5218" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M27 43.5 Q32 46 37 43.5" stroke="#6e5218" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <circle cx="44" cy="39" r="1.6" fill="#8a6520"/>
+</svg>

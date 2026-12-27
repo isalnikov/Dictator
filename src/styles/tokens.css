@@ -1,0 +1,38 @@
+/* ===== Дизайн-токены: Modern Retro Political Strategy ===== */
+:root {
+  --bg: #171D27;
+  --bg-deep: #10151d;
+  --panel: #252F3C;
+  --panel-2: #2E3A49;
+  --panel-3: #384757;
+  --text: #E8E1D2;
+  --muted: #89939F;
+  --dim: #66717f;
+  --border: #3A4655;
+  --border-2: #4C5B6D;
+  --gold: #D6A64D;
+  --gold-2: #F0C877;
+  --ok: #6C9B79;
+  --ok-2: #8CC49A;
+  --danger: #C66B63;
+  --danger-2: #E38B82;
+  --info: #7194B8;
+  --special: #9B83B8;
+  --ink: #0d1219;
+
+  --radius: 6px;
+  --radius-sm: 4px;
+  --shadow-hard: 0 3px 0 rgba(0, 0, 0, .38);
+
+  --font-body: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Noto Sans", "DejaVu Sans", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+
+  --maxw: 1180px;
+}
