@@ -46,3 +46,11 @@ Append-only. Каждый участник (integrator, author, reviewer) доп
 - artifacts: —
 - handoff: Метрики: 42 варианта, delayed 13/42 (31%), cond 7/14 (50%), art 7/14 (50%). Все варианты имеют компромиссы (плюсы+минусы). ev_per_bean_satellite — once: true. У ev_per_divan_remote и ev_per_divan_parade в текстах есть слово «странно» (проверено после правки). personal-a.js — пока заглушка: если T-036 не готов, при --all прогонять после его заполнения.
 - next: Ревью (local-deepseek); после готовности personal-a/demands-* — прогон validate-events.mjs --all интегратором.
+
+## 2026-12-27T20:05Z · T-035 · author:qwen4 · status:REVIEW
+- files: src/js/data/events/demands-b.js
+- did: Написал 18 требований фракций (people ×6, media ×6, foreign ×6): пенсии/хлеб/зарплаты/мандарины/тарифы/больница; сюжет/пресс-секретари/госреклама/блокировка/ведущий/иноагенты; газ/база/саммит/кредит/посольства/санкции. Все варианты — компромиссы (принять/отказать/торговаться), без строго лучшего.
+- tests: node tools/validate-events.mjs src/js/data/events/demands-b.js → OK, 0 ошибок. 18 событий, 54 варианта; delayed у 15 вариантов (28%), art у 8 (44%), cond у 9 (50%), дублей id нет.
+- artifacts: —
+- handoff: cond используют s.stats.inflation/treasury/reputation/usa/media — сверить с формой state при интеграции (предполагал s.stats). dm_people_newyear — once:true, minMonth:3 (привязка к НГ-сезону). Темы не пересекаются с core.js (там был МВФ-кредит — здесь «дружеский» кредит от державы, другой угол).
+- next: можно брать T-036 (если есть) или ждать ревью; при интеграции прогнать validate --all для проверки уникальности id со всеми файлами.
