@@ -2,6 +2,7 @@
 import { Rng, hashSeed } from './rng.js';
 import { clampStat } from './effects.js';
 import { CHAR_BY_ID } from '../data/characters.js';
+import { initMeters } from './mechanics.js';
 
 export const SAVE_VERSION = 1;
 export const TERM_MONTHS = 48; // 4 года — после этого переизбрание (концовка)
@@ -48,13 +49,14 @@ export function createInitialState(charId, seed = Date.now()) {
   for (const [k, v] of Object.entries(ch.start || {})) {
     if (k in stats) stats[k] = clampStat(k, stats[k] + v);
   }
-  return {
+  const state = {
     v: SAVE_VERSION,
     charId,
     seed: String(seed),
     month: 1,
     phase: 'event', // event → outcome → ended
     stats,
+    meters: {}, // шкалы секретных президентов (см. core/mechanics.js)
     flags: {},
     used: {},
     pending: [],
@@ -67,6 +69,8 @@ export function createInitialState(charId, seed = Date.now()) {
     counters: { eventsSeen: 0, choices: 0, promisesKept: 0, abilitiesUsed: 0, goalDone: 0 },
     ability: { lastUsed: -99 },
   };
+  initMeters(state);
+  return state;
 }
 
 /** Независимый детерминированный поток ГПСЧ на (seed, месяц, назначение). */

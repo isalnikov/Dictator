@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as engine from '../../src/js/core/engine.js';
 import { createInitialState, TERM_MONTHS } from '../../src/js/core/state.js';
 import { checkEnding, goalMet } from '../../src/js/core/endings.js';
-import { CHARACTERS, CHAR_BY_ID } from '../../src/js/data/characters.js';
+import { CHARACTERS, ALL_CHARACTERS, CHAR_BY_ID } from '../../src/js/data/characters.js';
 import { EVENTS, EVENT_BY_ID } from '../../src/js/data/events/index.js';
 import { abilityCooldownLeft } from '../../src/js/core/engine.js';
 import { clampStat, ALL_STATS, STAT_LIMITS } from '../../src/js/core/effects.js';
@@ -187,18 +187,29 @@ test('chooseOption: эффект, уводящий показатель за п�
   assert.ok(st.ending.result && st.ending.result.score >= 0);
 });
 
-test('goalMet: пороги личной цели работают для всех 15 персонажей', () => {
-  for (const ch of CHARACTERS) {
+test('goalMet: пороги личной цели работают для всех 23 персонажей (15 + 8 секретных)', () => {
+  for (const ch of ALL_CHARACTERS) {
     const st = createInitialState(ch.id, 'goal');
     assert.equal(goalMet(st), false, `${ch.id}: на старте цель не выполнена`);
-    for (const [k, min] of Object.entries(ch.goal.cond)) st.stats[k] = Math.min(100, min);
-    assert.equal(goalMet(st), true, `${ch.id}: при достижении порогов цель выполнена`);
+    if (typeof ch.goal.check === 'function') {
+      // секретные: удовлетворяем шкалы/флаги и профильные показатели
+      if (ch.id === 'lenin') Object.assign(st.stats, { popularity: 100, oligarchs: 0 }); st.meters.revolution = 100;
+      if (ch.id === 'bender') Object.assign(st.stats, { wealth: 300, treasury: 100 });
+      if (ch.id === 'vito') Object.assign(st.stats, { oligarchs: 100, bureaucracy: 100 }); st.meters.family = 100;
+      if (ch.id === 'megamind') Object.assign(st.stats, { economy: 100 }); st.meters.tech = 100;
+      if (ch.id === 'plankton') st.flags.schemeComplete = true;
+      assert.equal(goalMet(st), true, `${ch.id}: при выполнении условий цель выполнена`);
+    } else {
+      for (const [k, min] of Object.entries(ch.goal.cond)) st.stats[k] = Math.min(100, min);
+      assert.equal(goalMet(st), true, `${ch.id}: при достижении порогов цель выполнена`);
+    }
   }
 });
 
-test('способности: у всех 15 персонажей есть рабочий обработчик и кулдаун', () => {
+test('способности: у всех 23 персонажей есть рабочий обработчик и кулдаун', () => {
   assert.equal(CHARACTERS.length, 15);
-  for (const ch of CHARACTERS) {
+  assert.equal(ALL_CHARACTERS.length, 23);
+  for (const ch of ALL_CHARACTERS) {
     const st = createInitialState(ch.id, 'ab');
     st.current = { id: EVENTS[0].id };
     st.phase = 'event';

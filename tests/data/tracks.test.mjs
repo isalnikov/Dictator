@@ -2,11 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { TRACKS, ALL_TRACKS, REQUIRED_TRACK_IDS } from '../../src/js/data/tracks/index.js';
 import { validateTrack, leadIntervals, similarity } from '../../tools/validate-tracks.mjs';
-import { CHARACTERS } from '../../src/js/data/characters.js';
+import { ALL_CHARACTERS } from '../../src/js/data/characters.js';
 import { ENDINGS } from '../../src/js/data/endings.js';
 
-test('все 43 обязательных трека (39 + 4 дани оригиналу) определены и валидны', () => {
-  assert.equal(REQUIRED_TRACK_IDS.length, 43);
+test('все 51 обязательный трек (39 + 4 дани оригиналу + 8 тем секретных) определены и валидны', () => {
+  assert.equal(REQUIRED_TRACK_IDS.length, 51);
   const errors = [];
   const seen = new Set();
   for (const t of ALL_TRACKS) {
@@ -22,7 +22,7 @@ test('все 43 обязательных трека (39 + 4 дани ориги�
 });
 
 test('трек-маппинг: темы персонажей, концовки, кризисы', () => {
-  for (const c of CHARACTERS) assert.ok(TRACKS[c.theme], `${c.id}: тема ${c.theme}`);
+  for (const c of ALL_CHARACTERS) assert.ok(TRACKS[c.theme], `${c.id}: тема ${c.theme}`);
   for (const e of ENDINGS) {
     const ok = !!TRACKS[e.music] || e.tone === 'bad';
     assert.ok(ok, `${e.id}: музыка ${e.music}`);
@@ -33,7 +33,7 @@ test('трек-маппинг: темы персонажей, концовки, 
 });
 
 test('анти-клонирование: темы персонажей не похожи друг на друга', () => {
-  const themes = CHARACTERS.map((c) => TRACKS[c.theme]);
+  const themes = ALL_CHARACTERS.map((c) => TRACKS[c.theme]);
   for (let i = 0; i < themes.length; i++) {
     for (let j = i + 1; j < themes.length; j++) {
       const s = similarity(leadIntervals(themes[i]), leadIntervals(themes[j]));
@@ -45,7 +45,7 @@ test('анти-клонирование: темы персонажей не по
 test('общая длительность библиотеки и распределение loop/джингл', () => {
   const loops = ALL_TRACKS.filter((t) => t.loop);
   const jingles = ALL_TRACKS.filter((t) => !t.loop);
-  assert.ok(loops.length >= 23, 'лупы: 15 тем + 2 фона + 6 народных');
+  assert.ok(loops.length >= 31, 'лупы: 23 темы + 2 фона + 6 народных');
   assert.ok(jingles.length >= 16, 'джинглы: действия 6 + кризисы 6 + финалы 4');
   assert.ok(ALL_TRACKS.length === REQUIRED_TRACK_IDS.length, 'лишних/недостающих треков нет');
 });

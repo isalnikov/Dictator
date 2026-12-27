@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CHARACTERS, CHAR_BY_ID } from '../../src/js/data/characters.js';
+import { CHARACTERS, SECRET_CHARACTERS, ALL_CHARACTERS, SECRET_CHARACTER_IDS, CHAR_BY_ID } from '../../src/js/data/characters.js';
+import { METER_KEYS } from '../../src/js/data/meters.js';
 import { FACTIONS, FACTION_BY_ID } from '../../src/js/data/factions.js';
 import { ENDINGS, ENDING_BY_ID } from '../../src/js/data/endings.js';
 import { ART } from '../../src/js/data/art.js';
@@ -8,7 +9,7 @@ import { ABILITY_RUNNERS } from '../../src/js/core/abilities.js';
 import { ALL_STATS, STAT_LIMITS } from '../../src/js/core/effects.js';
 import { RANDOM_CHAR_ID } from '../../src/js/data/characters.js';
 
-test('персонажи: ровно 15, уникальные id, полный набор полей', () => {
+test('персонажи: 15 основных + 8 секретных, уникальные id, полный набор полей', () => {
   assert.equal(CHARACTERS.length, 15);
   assert.equal(new Set(CHARACTERS.map((c) => c.id)).size, 15);
   for (const c of CHARACTERS) {
@@ -22,7 +23,7 @@ test('персонажи: ровно 15, уникальные id, полный �
     assert.ok(c.goal && c.goal.id && c.goal.desc && c.goal.cond && Object.keys(c.goal.cond).length >= 1, c.id + ' goal');
     for (const [k, v] of Object.entries(c.goal.cond)) {
       assert.ok(ALL_STATS.includes(k), `${c.id}: цель по неизвестному показателю ${k}`);
-      assert.ok(v > 0 && v <= 100, `${c.id}: порог ${k}=${v}`);
+      assert.ok(v > 0 && v <= (['wealth', 'treasury'].includes(k) ? 500 : 100), `${c.id}: порог ${k}=${v}`);
     }
     assert.ok(Array.isArray(c.phrases) && c.phrases.length >= 2, c.id + ' phrases');
     assert.match(c.theme, /^theme_[a-z_]+$/);
@@ -31,8 +32,46 @@ test('персонажи: ровно 15, уникальные id, полный �
   assert.equal(CHAR_BY_ID[RANDOM_CHAR_ID], undefined, 'random — не игровой персонаж');
 });
 
+test('секретные президенты: 8 штук, не пересекаются с основными, полный набор полей стратегии', () => {
+  assert.equal(SECRET_CHARACTERS.length, 8);
+  assert.equal(SECRET_CHARACTER_IDS.length, 8);
+  assert.equal(ALL_CHARACTERS.length, 23);
+  assert.equal(new Set(ALL_CHARACTERS.map((c) => c.id)).size, 23);
+  const mainIds = new Set(CHARACTERS.map((c) => c.id));
+  for (const c of SECRET_CHARACTERS) {
+    assert.equal(c.secret, true, c.id);
+    assert.ok(!mainIds.has(c.id), c.id + ' не должен быть в основной сетке');
+    assert.ok(c.unlockHint && c.unlockHint.length > 5, c.id + ' unlockHint');
+    assert.ok(c.passive && c.passive.name && c.passive.desc, c.id + ' passive');
+    assert.ok(c.name && c.title && c.tagline && c.short && c.short.length <= 18, c.id);
+    assert.match(c.color, /^#[0-9a-f]{6}$/i);
+    assert.ok(Array.isArray(c.traits) && c.traits.length === 3, c.id + ' traits');
+    assert.ok(c.weakness && c.weakness.length > 5, c.id);
+    assert.ok(c.ability && c.ability.id === c.id && c.ability.name && c.ability.desc, c.id + ' ability');
+    assert.ok(Number.isInteger(c.ability.cooldown) && c.ability.cooldown >= 2 && c.ability.cooldown <= 6, c.id);
+    assert.ok(c.goal && c.goal.id && c.goal.desc && c.goal.cond && Object.keys(c.goal.cond).length >= 1, c.id);
+    for (const [k, v] of Object.entries(c.goal.cond)) {
+      assert.ok(ALL_STATS.includes(k), `${c.id}: цель по неизвестному показателю ${k}`);
+      assert.ok(v > 0 && v <= (['wealth', 'treasury'].includes(k) ? 500 : 100), `${c.id}: порог ${k}=${v}`);
+    }
+    if (c.meter) {
+      assert.ok(METER_KEYS.includes(c.meter.key), `${c.id}: неизвестная шкала ${c.meter.key}`);
+      assert.ok(c.meter.start >= 0 && c.meter.start <= 100, c.id);
+    }
+    assert.ok(Array.isArray(c.phrases) && c.phrases.length >= 2, c.id);
+    assert.match(c.theme, /^theme_[a-z_]+$/);
+    assert.equal(CHAR_BY_ID[c.id], c);
+  }
+  // шкалы есть у 5 персонажей (Ленин, Сталин, Вито, Мегамозг, Планктон); Бендер использует wealth
+  assert.deepEqual(SECRET_CHARACTERS.filter((c) => c.meter).map((c) => c.meter.key).sort(), ['family', 'plan', 'revolution', 'scheme', 'tech']);
+  // у 5 персонажей с шкалами — своя проверка goal.check; Бендер тоже (казна ≥ −100)
+  for (const id of ['lenin', 'bender', 'vito', 'megamind', 'plankton']) {
+    assert.equal(typeof CHAR_BY_ID[id].goal.check, 'function', `${id}: goal.check`);
+  }
+});
+
 test('стартовые дельты персонажей: только известные показатели, в разумных пределах', () => {
-  for (const c of CHARACTERS) {
+  for (const c of ALL_CHARACTERS) {
     for (const [k, v] of Object.entries(c.start || {})) {
       assert.ok(ALL_STATS.includes(k), `${c.id}: ${k}`);
       assert.ok(Number.isFinite(v), `${c.id}: ${k}=${v}`);
@@ -43,7 +82,7 @@ test('стартовые дельты персонажей: только изв�
 });
 
 test('способности: обработчик есть у каждого персонажа и только у них', () => {
-  const ids = CHARACTERS.map((c) => c.id).sort();
+  const ids = ALL_CHARACTERS.map((c) => c.id).sort();
   const runIds = Object.keys(ABILITY_RUNNERS).sort();
   assert.deepEqual(runIds, ids);
   for (const id of ids) assert.equal(typeof ABILITY_RUNNERS[id].run, 'function');
@@ -76,8 +115,8 @@ test('концовки: 8 штук, tone/music/эпитет заданы', () =>
   assert.equal(ENDINGS.filter((e) => e.tone === 'bad').length, 4);
 });
 
-test('арт: портреты всех 15 персонажей, 14 иконок событий, флаг', () => {
-  for (const c of CHARACTERS) {
+test('арт: портреты всех 23 персонажей (15 + 8 секретных), 14 иконок событий, флаг', () => {
+  for (const c of ALL_CHARACTERS) {
     const key = `portrait:${c.portrait}`;
     assert.ok(ART[key] && ART[key].startsWith('data:image/png;base64,'), key);
   }
@@ -85,6 +124,6 @@ test('арт: портреты всех 15 персонажей, 14 иконок
   for (const k of icons) assert.ok(ART['art:' + k], 'art:' + k);
   assert.ok(ART['art:flag'], 'art:flag');
   // портреты уникальны (не один и тот же файл)
-  const portraits = CHARACTERS.map((c) => ART[`portrait:${c.portrait}`]);
-  assert.equal(new Set(portraits).size, 15);
+  const portraits = ALL_CHARACTERS.map((c) => ART[`portrait:${c.portrait}`]);
+  assert.equal(new Set(portraits).size, 23);
 });

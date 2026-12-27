@@ -24,28 +24,40 @@ export const PHOTO_PORTRAITS = {
   shrek: { src: 'docs/art/raw/shrek_src.png', preCrop: { left: 0.06, top: 0, width: 0.7, height: 0.4565 } }, // крупный план улыбающегося Шрека
   vader: { src: 'docs/art/raw/vader_src.jpg', preCrop: { left: 0, top: 0, width: 1, height: 0.386 } },    // шлем + панель на груди
   napoleon: { src: 'docs/art/raw/napoleon_src.jpg' },
+  // Секретные президенты (T-076): исторические фото PD с Викисклада
+  lenin: { src: 'docs/art/raw/lenin_src.jpg', preCrop: { left: 0.12, top: 0.05, width: 0.74, height: 0.555 } },  // квадрат: голова + воротник крупнее
+  stalin: { src: 'docs/art/raw/stalin_src.jpg', preCrop: { left: 0.17, top: 0.03, width: 0.64, height: 0.48 } },  // квадрат: фуражка + лицо, без столба фона слева
+  // Секретные вымышленные персонажи: узнаваемые эталонные изображения (см. docs/art/CREDITS.md), фон подложен под прозрачность
+  bender: { src: 'docs/art/raw/bender_src.png', preCrop: { left: 0.1136, top: 0, width: 0.8333, height: 0.5729 }, bg: '#22303f' },     // голова робота с антенной
+  borat: { src: 'docs/art/raw/borat_src.jpg', preCrop: { left: 0.3425, top: 0.0697, width: 0.5137, height: 0.5976 }, bg: '#3a2a22' },   // лицо с усами
+  vito: { src: 'docs/art/raw/vito_src.png', preCrop: { left: 0.2611, top: 0.0833, width: 0.5222, height: 0.4667 }, bg: '#2a2119' },      // Дон Вито (Марлон Брандо)
+  megamind: { src: 'docs/art/raw/megamind_src.webp', preCrop: { left: 0.636, top: 0.1406, width: 0.3534, height: 0.2344 }, bg: '#1f2f4a' }, // синяя голова крупным планом
+  plankton: { src: 'docs/art/raw/plankton_src.webp', preCrop: { left: 0.36, top: 0.424, width: 0.4, height: 0.4 }, bg: '#1f3324' },       // одноглазая ухмылка
+  cartman: { src: 'docs/art/raw/cartman_src.webp', preCrop: { left: 0.124, top: 0.0224, width: 0.7438, height: 0.8081 }, bg: '#22384a' },  // синяя шапка с помпоном + красная куртка
 };
 
 // Оригинальные персонажи, нарисованные процедурно (SVG → пикселизация)
 export const SVG_PORTRAITS = ['boss_baby', 'general_divan', 'king_pelmeni', 'professor_chaos'];
 
-const PORTRAIT_ORDER = ['obama', 'trump', 'putin', 'boss_baby', 'boris', 'musk', 'kim', 'homer', 'mr_bean', 'shrek', 'vader', 'napoleon', 'general_divan', 'king_pelmeni', 'professor_chaos'];
+const PORTRAIT_ORDER = ['obama', 'trump', 'putin', 'boss_baby', 'boris', 'musk', 'kim', 'homer', 'mr_bean', 'shrek', 'vader', 'napoleon', 'general_divan', 'king_pelmeni', 'professor_chaos', 'lenin', 'stalin', 'bender', 'borat', 'vito', 'megamind', 'plankton', 'cartman'];
 
 async function processPhoto(id, cfg) {
   const src = r(cfg.src);
   let img;
   if (cfg.preCrop) {
     const meta = await sharp(src).metadata();
+    const left = Math.max(0, Math.min(meta.width - 1, Math.floor(cfg.preCrop.left * meta.width)));
+    const top = Math.max(0, Math.min(meta.height - 1, Math.floor(cfg.preCrop.top * meta.height)));
     const v = {
-      left: Math.round(cfg.preCrop.left * meta.width),
-      top: Math.round(cfg.preCrop.top * meta.height),
-      width: Math.round(cfg.preCrop.width * meta.width),
-      height: Math.round(cfg.preCrop.height * meta.height),
+      left, top,
+      width: Math.min(meta.width - left, Math.round(cfg.preCrop.width * meta.width)),
+      height: Math.min(meta.height - top, Math.round(cfg.preCrop.height * meta.height)),
     };
     img = sharp(src).extract(v);
   } else {
     img = sharp(src);
   }
+  if (cfg.bg) img = img.flatten({ background: cfg.bg });
   return img
     .resize(SIZE, SIZE, { fit: 'cover', position: cfg.preCrop ? 'centre' : sharp.strategy.attention })
     .modulate({ saturation: 1.2 })
@@ -78,12 +90,14 @@ export async function buildPortraits() {
   return Object.keys(out);
 }
 
-/** Контакт-лист 4×4 (15 персонажей + ?) с подписями. */
+/** Контакт-лист (4 колонки, все персонажи + клетка ?) с подписями. */
 export async function buildContactSheet() {
-  const cell = 144, pad = 8, cols = 4, rows = 4;
+  const cell = 144, pad = 8, cols = 4;
+  const total = PORTRAIT_ORDER.length + 1; // + клетка RANDOM
+  const rows = Math.ceil(total / cols);
   const W = cols * (cell + pad) + pad, H = rows * (cell + 26 + pad) + pad;
   const tiles = [];
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < total; i++) {
     const id = PORTRAIT_ORDER[i];
     const x = pad + (i % cols) * (cell + pad);
     const y = pad + Math.floor(i / cols) * (cell + 26 + pad);

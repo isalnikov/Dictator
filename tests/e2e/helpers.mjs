@@ -14,6 +14,11 @@ export function freshUrl(seed = 'e2e') {
   return `${DIST}?seed=${encodeURIComponent(seed)}&fresh=1`;
 }
 
+/** URL с чистой коллекцией и всеми открытыми секретными президентами (?fresh=1&unlock=all) — для тестов секретов. */
+export function unlockedUrl(seed = 'e2e') {
+  return `${DIST}?seed=${encodeURIComponent(seed)}&fresh=1&unlock=all`;
+}
+
 /** Подписка на ошибки консоли/страницы. Возвращает массив ошибок. */
 export function collectErrors(page) {
   const errors = [];

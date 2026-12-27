@@ -2,6 +2,8 @@
 import { t } from '../core/i18n.js';
 import { GUARD_HIRE_COST, GUARD_HIRE_STEP, HELICOPTER_COST } from '../core/engine.js';
 import { LOCALES } from '../core/i18n.js';
+import { SECRET_CHARACTERS, CHAR_BY_ID } from '../data/characters.js';
+import { ART } from '../data/art.js';
 import { esc } from './html.js';
 
 function confirmHTML(S) {
@@ -85,6 +87,52 @@ function settingsHTML(S) {
   </div>`;
 }
 
+function secretsHTML(S) {
+  const unlocked = S.unlockedSecrets || [];
+  const total = SECRET_CHARACTERS.length;
+  const cards = SECRET_CHARACTERS.map((c) => {
+    const open = unlocked.includes(c.id);
+    if (open) {
+      const img = ART[`portrait:${c.portrait}`] || '';
+      return `<button type="button" class="secret-card is-open" data-action="pick-secret" data-char="${c.id}" data-testid="secret-card-${c.id}" style="--accent:${c.color}" title="${esc(c.title)} · ${esc(c.tagline)}">
+        <span class="secret-portrait"><img src="${img}" alt="" draggable="false"></span>
+        <span class="secret-name">${esc(c.name)}</span>
+        <span class="secret-role">${esc(c.title)}</span>
+      </button>`;
+    }
+    return `<div class="secret-card is-locked" data-testid="secret-card-${c.id}">
+      <span class="secret-portrait"><span class="secret-lock" aria-hidden="true">?</span></span>
+      <span class="secret-name">${t('secrets.locked')}</span>
+      <span class="secret-role">${esc(c.unlockHint || '')}</span>
+    </div>`;
+  }).join('');
+  return `<div class="modal-card secrets-card" role="dialog" aria-modal="true" aria-label="${t('secrets.title')}" data-testid="secrets-modal">
+    <div class="modal-title">★ ${t('secrets.title')}</div>
+    <p class="secrets-lead">${t('secrets.lead')}</p>
+    <div class="secrets-count" data-testid="secrets-modal-count">${t('secrets.count', { n: unlocked.length, total })}${unlocked.length >= total ? ` · ${t('secrets.allOpen')}` : ''}</div>
+    <div class="secret-grid">${cards}</div>
+    <div class="modal-actions">
+      <button type="button" class="btn" data-action="modal-close">${t('secrets.close')}</button>
+    </div>
+  </div>`;
+}
+
+function unlockHTML(S) {
+  const c = CHAR_BY_ID[S.unlockChar];
+  if (!c) return '';
+  const img = ART[`portrait:${c.portrait}`] || '';
+  return `<div class="modal-card unlock-card" role="dialog" aria-modal="true" aria-label="${t('unlock.kicker')}" data-testid="unlock-modal" style="--accent:${c.color}">
+    <div class="unlock-kicker">★ ${t('unlock.kicker')} ★</div>
+    <div class="unlock-portrait"><img src="${img}" alt="" draggable="false"></div>
+    <div class="unlock-name" data-testid="unlock-name">${esc(c.name)}</div>
+    <div class="unlock-title">${esc(c.title)} · «${esc(c.tagline)}»</div>
+    <p class="unlock-text">${t('unlock.text')}</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" data-action="unlock-close" data-testid="unlock-close">${t('unlock.go')}</button>
+    </div>
+  </div>`;
+}
+
 export function renderModal(S) {
   if (!S.modal) return '';
   let card = '';
@@ -92,6 +140,8 @@ export function renderModal(S) {
   else if (S.modal === 'menu') card = menuHTML(S);
   else if (S.modal === 'settings') card = settingsHTML(S);
   else if (S.modal === 'tutorial') card = tutorialHTML(S);
+  else if (S.modal === 'secrets') card = secretsHTML(S);
+  else if (S.modal === 'unlock') card = unlockHTML(S);
   if (!card) return '';
   return `<div class="modal" data-action="modal-backdrop">${card}</div>`;
 }

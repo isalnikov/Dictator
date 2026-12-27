@@ -1,4 +1,5 @@
 // Месячная экономика: доходы, расходы, дрейф показателей. Чистые вычисления без мутаций.
+import { economyMods } from './mechanics.js';
 function r2(x) {
   return Math.round(x * 100) / 100;
 }
@@ -9,6 +10,8 @@ function r2(x) {
  */
 export function computeEconomy(state) {
   const s = state.stats;
+  // Пассивные поправки секретных президентов (Ленин, Бендер, Вито, Мегамозг, Планктон, Картман)
+  const mods = economyMods(state);
   // Баланс (после симуляций, docs/reports/BALANCE.md):
   // — содержание силового блока умеренное, чтобы «силовик» не разорялся мгновенно;
   // — инфляция ожиданий: расходы растут ~0.8% в месяц;
@@ -49,11 +52,15 @@ export function computeEconomy(state) {
     + (s.reputation < 25 ? -0.3 : 0)
     + (s.media > 60 && s.popularity > 60 ? 0.15 : 0),
   );
-  drifts.wealth = r2(s.corruption * 0.02);
+  drifts.wealth = r2(s.corruption * 0.02 * (mods.wealthMult || 1));
+  drifts.corruption = r2((drifts.corruption || 0) + (mods.corruptionExtra || 0));
+  drifts.inflation = r2((drifts.inflation || 0) + (mods.inflationExtra || 0));
+  for (const [k, v] of Object.entries(mods.drift || {})) drifts[k] = r2((drifts[k] || 0) + v);
 
   // Усталость избирателей (после первого года): чем дольше правление, тем сильнее эрозия поддержки.
   // Калибровка: к 24-му месяцу ≈ −1.2 популярности/мес, к 48-му ≈ −2.6/мес.
-  const fatigue = Math.max(0, state.month - 6);
+  // Картман («Respect My Authority!») оттягивает усталость до 10-го месяца ценой инфляции и экономики.
+  const fatigue = Math.max(0, state.month - (mods.fatigueStart ?? 6));
   if (fatigue > 0) {
     drifts.popularity = r2((drifts.popularity || 0) - (1.5 + fatigue * 0.092));
     drifts.stability = r2((drifts.stability || 0) - (0.6 + fatigue * 0.066));

@@ -204,3 +204,12 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
+
+/* Секретная коллекция на узких экранах */
+@media (max-width: 520px) {
+  .secret-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .unlock-portrait { width: 96px; height: 96px; }
+}
+@media (max-width: 420px) {
+  .secret-btn .secret-count { font-size: 8px; right: -4px; bottom: -5px; }
+}

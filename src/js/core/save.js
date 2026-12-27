@@ -1,9 +1,11 @@
 // Сохранение/загрузка/рекорды/настройки. storage передаётся параметром (удобно тестировать).
 import { SAVE_VERSION } from './state.js';
+import { SECRET_CHARACTER_IDS } from '../data/characters.js';
 
 export const SAVE_KEY = 'dictator_ny_save_v1';
 export const SCORES_KEY = 'dictator_ny_scores_v1';
 export const SETTINGS_KEY = 'dictator_ny_settings_v1';
+export const SECRET_KEY = 'dictator_ny_secrets_v1';
 
 export const DEFAULT_SETTINGS = {
   musicOn: true,
@@ -105,4 +107,49 @@ export function saveSettings(storage, settings) {
   } catch {
     /* ignore */
   }
+}
+
+
+// ---------- Секретная коллекция (T-072) ----------
+// Открытые секретные президенты хранятся отдельно от сохранения партии и НЕ сбрасываются resetAll:
+// каждое успешное переизбрание (48 месяцев) открывает ровно одного случайного ещё закрытого.
+
+export function getUnlockedSecrets(storage) {
+  try {
+    const raw = storage?.getItem(SECRET_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(list)) return [];
+    // только известные id, без дублей, в порядке открытия
+    const seen = new Set();
+    const out = [];
+    for (const id of list) {
+      if (SECRET_CHARACTER_IDS.includes(id) && !seen.has(id)) { seen.add(id); out.push(id); }
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
+export function saveUnlockedSecrets(storage, ids) {
+  try {
+    storage?.setItem(SECRET_KEY, JSON.stringify([...new Set(ids.filter((id) => SECRET_CHARACTER_IDS.includes(id)))]));
+  } catch { /* ignore */ }
+}
+
+/** Открыть одного случайного ещё закрытого секретного президента. Возвращает id или null, если все открыты. */
+export function unlockRandomSecret(storage, rng = Math.random) {
+  const unlocked = getUnlockedSecrets(storage);
+  const locked = SECRET_CHARACTER_IDS.filter((id) => !unlocked.includes(id));
+  if (locked.length === 0) return null;
+  const r = Number(rng());
+  const idx = Math.max(0, Math.min(locked.length - 1, Math.floor((Number.isFinite(r) ? r : 0) * locked.length)));
+  const id = locked[idx];
+  saveUnlockedSecrets(storage, [...unlocked, id]);
+  return id;
+}
+
+/** Все ли 8 секретных президентов открыты. */
+export function allSecretsUnlocked(storage) {
+  return getUnlockedSecrets(storage).length >= SECRET_CHARACTER_IDS.length;
 }

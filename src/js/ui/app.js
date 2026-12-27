@@ -36,6 +36,9 @@ export function createApp(root, opts = {}) {
     abilityNote: null,
     gameCounter: 0,
     kbdIdx: 0, // подсвеченный клавиатурой вариант ответа (стрелки ↑↓)
+    unlockedSecrets: save.getUnlockedSecrets(storage), // открытые секретные президенты (коллекция)
+    unlockChar: null, // персонаж, только что открытый за переизбрание (для попапа)
+    unlockKey: null, // ключ финала, к которому относится попап открытия
   };
   audio.configure(S.settings);
 
@@ -48,6 +51,10 @@ export function createApp(root, opts = {}) {
   function persist() {
     if (S.game && S.game.phase !== 'ended') save.saveGame(storage, S.game);
     save.saveSettings(storage, S.settings);
+  }
+
+  function refreshSecrets() {
+    S.unlockedSecrets = save.getUnlockedSecrets(storage);
   }
 
   function toast(text, kind = 'info') {
@@ -130,7 +137,10 @@ export function createApp(root, opts = {}) {
       const arr = CHARACTERS;
       id = arr[Math.floor(Math.random() * arr.length)].id;
     }
-    if (!CHAR_BY_ID[id]) return;
+    const ch = CHAR_BY_ID[id];
+    if (!ch) return;
+    // секретный президент доступен только после открытия в коллекции
+    if (ch.secret && !S.unlockedSecrets.includes(id)) return;
     S.picking = charId;
     S.plate = charId;
     render();
@@ -160,6 +170,7 @@ export function createApp(root, opts = {}) {
     S.abilityNote = null;
     S.newScoreKey = null;
     S.scoreAddedFor = null;
+    S.unlockChar = null;
     S.kbdIdx = 0;
     persist();
     audio.unlock();
@@ -250,6 +261,8 @@ export function createApp(root, opts = {}) {
     if (!st || !st.ending) return;
     const res = st.ending.result;
     const key = `${st.ending.id}:${res.months}:${res.score}:${res.grade}`;
+    let unlockedNew = null;
+    const wasUnlockOpen = S.modal === 'unlock' && S.unlockKey === key && !!S.unlockChar;
     if (S.scoreAddedFor !== key) {
       const entry = {
         key,
@@ -264,6 +277,11 @@ export function createApp(root, opts = {}) {
       S.scores = save.addScore(storage, entry);
       S.scoreAddedFor = key;
       S.newScoreKey = key;
+      // Успешное переизбрание открывает ровно одного случайного ещё закрытого секретного президента
+      if (st.ending.id === 'reelection') {
+        unlockedNew = save.unlockRandomSecret(storage);
+        refreshSecrets();
+      }
     }
     save.clearSave(storage);
     refreshSaveInfo();
@@ -272,6 +290,9 @@ export function createApp(root, opts = {}) {
     S.moreOpen = false;
     S.abilityNote = null;
     S.endingShown = true;
+    if (unlockedNew) { S.unlockChar = unlockedNew; S.unlockKey = key; S.modal = 'unlock'; }
+    else if (wasUnlockOpen) { S.modal = 'unlock'; }
+    else { S.unlockChar = null; S.unlockKey = null; }
     const def = ENDING_BY_ID[st.ending.id];
     // Дань оригиналу: печальный финал (переворот, революция, импичмент, банкротство) — Похоронный марш Шопена
     const musicId = def && def.tone === 'bad' ? 'tribute_funeral' : (def && def.music);
@@ -284,6 +305,15 @@ export function createApp(root, opts = {}) {
   function handleAction(action, el, e) {
     switch (action) {
       case 'pick-char': pick(el.dataset.char); break;
+      case 'open-secrets': refreshSecrets(); S.modal = 'secrets'; render(); break;
+      case 'pick-secret': {
+        const sid = el.dataset.char;
+        if (!sid || !S.unlockedSecrets.includes(sid)) break;
+        S.modal = null;
+        pick(sid);
+        break;
+      }
+      case 'unlock-close': S.modal = null; S.unlockChar = null; render(); break;
       case 'continue': continueGame(); break;
       case 'choose': choose(Number(el.dataset.idx)); break;
       case 'next-month': nextMonth(); break;
@@ -308,7 +338,7 @@ export function createApp(root, opts = {}) {
       case 'menu-resume': S.modal = null; render(); break;
       case 'menu-settings': S.modal = 'settings'; render(); break;
       case 'menu-newgame':
-        S.modal = null; S.game = null; S.screen = 'select'; S.plate = null;
+        S.modal = null; S.game = null; S.screen = 'select'; S.plate = null; refreshSecrets();
         refreshSaveInfo(); audio.stopMusic(); audio.unlock(); audio.playMusic('tribute_bonnie', { cutSfx: true }); render(); break;
       case 'menu-ambition': S.modal = 'confirm'; S.confirmKind = 'ambition'; render(); break;
       case 'menu-hire-guard': {
@@ -370,7 +400,7 @@ export function createApp(root, opts = {}) {
         break;
       }
       case 'to-select':
-        S.game = null; S.screen = 'select'; S.plate = null; S.modal = null;
+        S.game = null; S.screen = 'select'; S.plate = null; S.modal = null; refreshSecrets();
         refreshSaveInfo(); audio.stopMusic(); audio.unlock(); audio.playMusic('tribute_bonnie', { cutSfx: true }); render(); break;
       default: break;
     }

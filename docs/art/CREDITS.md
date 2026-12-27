@@ -19,11 +19,22 @@
 | homer | en.wikipedia «Homer Simpson» — Homer_Simpson_2006.png (эталонный рендер персонажа) | добросовестное использование (fair use), пародия |
 | shrek | en.wikipedia «Shrek (character)» — Shrek_(character).png (эталонный рендер персонажа) | добросовестное использование (fair use), пародия |
 | vader | en.wikipedia «Darth Vader» — Vader_ROTJ.jpeg (кадр из фильма) | добросовестное использование (fair use), пародия |
+| lenin | en.wikipedia «Vladimir Lenin» — [Lenin in 1920 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Lenin_in_1920_(cropped).jpg) (фото 1920-04) | общественное достояние (PD на Викискладе, автор «Unknown, presumably official») |
+| stalin | en.wikipedia «Joseph Stalin» — [StalinCropped1943.jpg](https://commons.wikimedia.org/wiki/File:StalinCropped1943.jpg) (фото 1943-11-28, FDR Library) | общественное достояние (PD на Викискладе) |
+| bender | en.wikipedia «Bender (Futurama)» — Bender_Rodriguez.png (эталонный рендер персонажа) | добросовестное использование (fair use), пародия |
+| borat | [Borat in Cologne](https://commons.wikimedia.org/wiki/File:Borat_in_Cologne.jpg) (фото 2006-10-11, Michael Bulcik / SKS Soft GmbH Düsseldorf) | CC BY 2.5 (Викисклад), пародия |
+| vito | [Marlon Brando as Vito Corleone (high quality).png](https://commons.wikimedia.org/wiki/File:Marlon_Brando_as_Vito_Corleone_(high_quality).png) (промо NBC Television, ок. 1972) | общественное достояние (PD на Викискладе) |
+| megamind | megamind.fandom.com — Megamind (Character), MegamindPromo04 | добросовестное использование (fair use), пародия |
+| plankton | spongebob.fandom.com — Sheldon J. Plankton, EvilPlankton24.png | добросовестное использование (fair use), пародия |
+| cartman | southpark.fandom.com — Eric Cartman, Eric-cartman.png | добросовестное использование (fair use), пародия |
 
 ## Процедурные портреты (собственные SVG → пикселизация)
 
-`boss_baby`, `general_divan`, `king_pelmeni`, `professor_chaos` — нарисованы командой
-(`docs/art/procedural/*.svg`), оригинальные карикатуры.
+`boss_baby`, `general_divan`, `king_pelmeni`, `professor_chaos` — оригинальные процедурные SVG (`docs/art/procedural/*.svg`),
+созданы для проекта; не копии чужих изображений, а самостоятельные пиксель-арт карикатуры.
+
+Секретные `lenin`, `stalin`, `bender`, `borat`, `vito`, `megamind`, `plankton`, `cartman` переведены на
+узнаваемые эталонные изображения (таблица выше) — процедурные SVG-версии не походили на прототипов и удалены.
 
 ## Иконки событий и флаг
 

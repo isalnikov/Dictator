@@ -6,6 +6,7 @@ import { pickEvent } from './picker.js';
 import { checkEnding, goalMet } from './endings.js';
 import { buildResult } from './scoring.js';
 import { ABILITY_RUNNERS } from './abilities.js';
+import { ensureMeters, applyMeters, settleMeters, monthlyMechanics } from './mechanics.js';
 import { CHAR_BY_ID } from '../data/characters.js';
 import { EVENTS, EVENT_BY_ID } from '../data/events/index.js';
 
@@ -54,13 +55,16 @@ export function startGame(charId, seed = Date.now()) {
 
 /** Начало месяца state.month: отложенные эффекты → экономика → проверка конца → выбор события. */
 export function startMonth(state) {
-  const report = { pending: [], economy: null, deltas: {} };
+  const report = { pending: [], economy: null, deltas: {}, meterDeltas: {}, notes: [] };
+  ensureMeters(state);
+  const metersBefore = { ...state.meters };
 
   // 1. Отложенные последствия
   const due = state.pending.filter((p) => p.due <= state.month);
   state.pending = state.pending.filter((p) => p.due > state.month);
   for (const p of due) {
     const d = applyEffects(state, p.effects);
+    applyMeters(state, p.meters);
     report.pending.push({ text: p.text, deltas: d });
     report.deltas = mergeDeltas(report.deltas, d);
     addLog(state, p.text, 'delayed');
@@ -71,6 +75,19 @@ export function startMonth(state) {
   const econDeltas = applyEffects(state, { ...econ.drifts, treasury: econ.net });
   report.economy = { income: econ.income, expenses: econ.expenses, net: econ.net };
   report.deltas = mergeDeltas(report.deltas, econDeltas);
+
+  // 2b. Механики секретных президентов: пассивки, шкалы, завершение шкал
+  const mech = monthlyMechanics(state);
+  if (Object.keys(mech.effects).length) report.deltas = mergeDeltas(report.deltas, applyEffects(state, mech.effects));
+  applyMeters(state, mech.meters);
+  for (const n of mech.notes) { report.notes.push(n); addLog(state, n, 'mechanic'); }
+  const settled = settleMeters(state);
+  if (Object.keys(settled.effects).length) report.deltas = mergeDeltas(report.deltas, applyEffects(state, settled.effects));
+  for (const t of settled.texts) { report.notes.push(t); addLog(state, `⚙ ${t}`, 'mechanic'); }
+  for (const k of Object.keys(state.meters)) {
+    const diff = Math.round((state.meters[k] - (metersBefore[k] ?? 0)) * 10) / 10;
+    if (diff !== 0) report.meterDeltas[k] = diff;
+  }
   state.monthReport = report;
 
   // 3. Достижение личной цели и концовка (например, банкротство после списаний)
@@ -107,6 +124,8 @@ export function chooseOption(state, idx) {
   if (!opt) return null;
 
   const deltas = applyEffects(state, opt.effects);
+  ensureMeters(state);
+  const metricDeltas = applyMeters(state, opt.meters);
   if (opt.effects && opt.effects.stability !== undefined && deltas.stability > 0) {
     // «обещания»: крупный рост стабильности или популярности считаем выполненным обещанием
     if (Math.abs(opt.effects.stability) >= 5 || Math.abs(opt.effects.popularity || 0) >= 7) {
@@ -117,9 +136,21 @@ export function chooseOption(state, idx) {
   const delayed = [];
   for (const d of opt.delayed || []) {
     const inMonths = Math.max(1, Math.round(d.in || 1));
-    state.pending.push({ due: state.month + inMonths, effects: d.effects || {}, text: d.text || '', src: ev.id });
+    const p = { due: state.month + inMonths, effects: d.effects || {}, text: d.text || '', src: ev.id };
+    if (d.meters) p.meters = d.meters;
+    state.pending.push(p);
     delayed.push({ in: inMonths, text: d.text || '' });
   }
+
+  // Завершение шкал (например, «Пятилетка» или «План захвата мира» дошли до 100%)
+  const settled = settleMeters(state);
+  const settledDeltas = settled.effects && Object.keys(settled.effects).length ? applyEffects(state, settled.effects) : {};
+  if (Object.keys(settledDeltas).length) {
+    const merged = mergeDeltas(deltas, settledDeltas);
+    for (const k of Object.keys(deltas)) delete deltas[k];
+    Object.assign(deltas, merged);
+  }
+  for (const t of settled.texts) addLog(state, `⚙ ${t}`, 'mechanic');
 
   if (opt.flag) state.flags[opt.flag] = true;
   state.counters.choices += 1;
@@ -131,6 +162,8 @@ export function chooseOption(state, idx) {
     label: opt.label,
     result: opt.result || '',
     deltas,
+    meterDeltas: metricDeltas,
+    notes: settled.texts,
     delayed,
     endingId: null,
   };
@@ -176,18 +209,40 @@ export function useAbility(state) {
 
   const res = runner.run(state, subRng(state, 'ability'));
   const deltas = applyEffects(state, res.effects);
+  ensureMeters(state);
+  const meterDeltas = applyMeters(state, res.meters);
   for (const d of res.delayed || []) {
     const inMonths = Math.max(1, Math.round(d.in || 1));
-    state.pending.push({ due: state.month + inMonths, effects: d.effects || {}, text: d.text || '', src: 'ability' });
+    const p = { due: state.month + inMonths, effects: d.effects || {}, text: d.text || '', src: 'ability' };
+    if (d.meters) p.meters = d.meters;
+    state.pending.push(p);
   }
+  // Завершение шкал после способности (Сталин: «Пятилетка»; Планктон: «План захвата мира»)
+  const settled = settleMeters(state);
+  const settledDeltas = settled.effects && Object.keys(settled.effects).length ? applyEffects(state, settled.effects) : {};
+  if (Object.keys(settledDeltas).length) {
+    const merged = mergeDeltas(deltas, settledDeltas);
+    for (const k of Object.keys(deltas)) delete deltas[k];
+    Object.assign(deltas, merged);
+  }
+  for (const t of settled.texts) addLog(state, `⚙ ${t}`, 'mechanic');
+  const text = settled.texts.length ? `${res.text} ${settled.texts.join(' ')}` : res.text;
+
   state.ability.lastUsed = state.month;
   state.counters.abilitiesUsed += 1;
-  addLog(state, `✦ ${ch.ability.name}: ${res.text}`, 'ability');
+  addLog(state, `✦ ${ch.ability.name}: ${text}`, 'ability');
+
+  // Итог по шкале после завершения (например, plan 100 → 0): показываем фактическую дельту
+  const meterTotal = { ...meterDeltas };
+  for (const [k, v] of Object.entries(settled.meters || {})) {
+    const sum = Math.round(((meterTotal[k] || 0) + v) * 10) / 10;
+    if (sum === 0) delete meterTotal[k]; else meterTotal[k] = sum;
+  }
 
   updateGoal(state);
   const eres = resolveEnd(state);
   const ending = eres && (eres.ended || eres.helicopter) ? state.ending.id : null;
-  return { ok: true, name: ch.ability.name, text: res.text, deltas, endingId: ending };
+  return { ok: true, name: ch.ability.name, text, deltas, meterDeltas: meterTotal, endingId: ending };
 }
 
 // ---------- действия в меню: охрана и вертолёт (как в оригинальном Dictator) ----------

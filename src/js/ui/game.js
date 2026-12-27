@@ -2,6 +2,7 @@
 import { CHAR_BY_ID } from '../data/characters.js';
 import { EVENT_BY_ID } from '../data/events/index.js';
 import { ART } from '../data/art.js';
+import { METERS } from '../data/meters.js';
 import { t } from '../core/i18n.js';
 import { fmtInt, fmtStat, fmtDelta, statLabel, MAIN_STATS, EXTRA_STATS, deltaClass } from '../core/format.js';
 import { currentEvent, abilityCooldownLeft } from '../core/engine.js';
@@ -91,13 +92,34 @@ function monthReportHTML(st) {
   </div>`;
 }
 
-function deltaChipsHTML(deltas) {
+function deltaChipsHTML(deltas, meterDeltas) {
   const keys = DELTA_ORDER.filter((k) => deltas && deltas[k]);
-  if (!keys.length) return '';
-  return `<div class="deltas" data-testid="deltas">${keys.map((k) => `
+  const mkeys = Object.keys(meterDeltas || {}).filter((k) => meterDeltas[k]);
+  if (!keys.length && !mkeys.length) return '';
+  const statChips = keys.map((k) => `
     <span class="delta-chip ${deltaClass(deltas[k])}" data-delta="${k}">
       <span class="dc-label">${statLabel(k)}</span> ${fmtDelta(k, deltas[k])}
-    </span>`).join('')}</div>`;
+    </span>`).join('');
+  const meterChips = mkeys.map((k) => `
+    <span class="delta-chip is-meter ${deltaClass(meterDeltas[k])}" data-meter-delta="${k}">
+      <span class="dc-label">${statLabel(k)}</span> ${fmtDelta(k, meterDeltas[k])}
+    </span>`).join('');
+  return `<div class="deltas" data-testid="deltas">${statChips}${meterChips}</div>`;
+}
+
+/** Шкала секретного президента (Мировой пожар / Пятилетка / Сила семьи / Технологии / План захвата мира). */
+function meterHTML(st, ch) {
+  if (!ch.meter) return '';
+  const info = METERS[ch.meter.key];
+  const v = Math.max(0, Math.min(100, Number(st.meters?.[ch.meter.key]) || 0));
+  return `<section class="panel meter-panel" data-testid="meter" data-meter="${esc(ch.meter.key)}" title="${esc(info?.desc || '')}">
+    <div class="panel-title">${esc(ch.passive ? ch.passive.name : (info?.name || t('game.meter')))}</div>
+    <div class="meter-row">
+      <span class="meter-name">${esc(info?.name || ch.meter.name)}</span>
+      <span class="meter-val" data-testid="meter-value">${Math.round(v)}%</span>
+    </div>
+    <span class="meter-bar"><i style="width:${v}%;background:${info?.color || 'var(--gold)'}"></i></span>
+  </section>`;
 }
 
 function newspaperHTML(st, outcome, ev) {
@@ -154,7 +176,8 @@ function outcomeCardHTML(st, ch) {
       <div class="outcome-label">${t('game.yourChoice')}${title ? ` · ${esc(title)}` : ''}</div>
       <h2 class="card-title" data-testid="outcome-label">${esc(o.label)}</h2>
       <p class="card-text" data-testid="outcome-result">${esc(o.result)}</p>
-      ${deltaChipsHTML(o.deltas)}
+      ${deltaChipsHTML(o.deltas, o.meterDeltas)}
+      ${(o.notes || []).map((n) => `<div class="outcome-note" data-testid="outcome-note">⚙ ${esc(n)}</div>`).join('')}
       <div class="delayed-list">${(o.delayed || []).map((d) => `<div class="delayed-item"><b>${t('game.pendingIn', { n: d.in })}</b> — ${esc(d.text)}</div>`).join('')}</div>
       ${newspaperHTML(st, o, { title })}
       ${endingId ? `<div class="ending-banner" data-testid="ending-banner">${t('game.endingBanner')}</div>` : ''}
@@ -230,6 +253,7 @@ export function renderGame(S) {
         <div class="tb-ruler">
           <img src="${portrait || ''}" alt="">
           <div><b>${esc(ch.name)}</b><span>«${esc(ch.tagline)}»</span></div>
+          ${ch.secret ? `<span class="badge badge-special secret-badge" data-testid="secret-badge">★ ${t('game.secretBadge')}</span>` : ''}
           ${st.counters && st.counters.goalDone && !(st.phase === 'ended' && !st.outcome)
             ? `<span class="badge badge-gold goal-badge" data-testid="goal-note" title="${esc(ch.goal.desc)} — можно уйти на пике (меню ≡)">★ ${esc(t('game.goalDone'))}</span>`
             : ''}
@@ -254,6 +278,7 @@ export function renderGame(S) {
           ${mainCard}
         </main>
         <aside class="side-col">
+          ${meterHTML(st, ch)}
           ${factionsHTML(st)}
           ${abilityHTML(st, ch)}
           ${feedHTML(st)}

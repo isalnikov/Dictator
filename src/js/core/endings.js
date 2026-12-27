@@ -14,7 +14,10 @@ function revolutionReason(s) {
 
 export function goalMet(state) {
   const ch = CHAR_BY_ID[state.charId];
-  if (!ch || !ch.goal || !ch.goal.cond) return false;
+  if (!ch || !ch.goal) return false;
+  // Секретные президенты могут задать собственную проверку (шкалы meters, флаги, «≤»-условия)
+  if (typeof ch.goal.check === 'function') return !!ch.goal.check(state);
+  if (!ch.goal.cond) return false;
   return Object.entries(ch.goal.cond).every(([k, min]) => (state.stats[k] ?? 0) >= min);
 }
 

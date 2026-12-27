@@ -7,7 +7,8 @@ export const EFFECT_KEYS = ['treasury', 'popularity', 'stability', 'economy', 'a
 export const TYPES = ['political', 'economic', 'international', 'absurd', 'personal', 'demand'];
 export const ART_KEYS = ['palace', 'crowd', 'army', 'summit', 'press', 'treasury', 'food', 'lab', 'parliament', 'newyear', 'prison', 'market', 'globe', 'tv'];
 export const FACTION_IDS = ['people', 'army', 'oligarchs', 'services', 'bureaucracy', 'media', 'foreign'];
-export const CHAR_IDS = ['obama', 'trump', 'putin', 'boss_baby', 'boris', 'musk', 'kim', 'homer', 'mr_bean', 'shrek', 'vader', 'napoleon', 'general_divan', 'king_pelmeni', 'professor_chaos'];
+export const CHAR_IDS = ['obama', 'trump', 'putin', 'boss_baby', 'boris', 'musk', 'kim', 'homer', 'mr_bean', 'shrek', 'vader', 'napoleon', 'general_divan', 'king_pelmeni', 'professor_chaos', 'lenin', 'stalin', 'bender', 'borat', 'vito', 'megamind', 'plankton', 'cartman'];
+export const METER_KEYS = ['revolution', 'plan', 'family', 'tech', 'scheme'];
 const DELAY_MIN = 2;
 const DELAY_MAX = 12;
 
@@ -28,6 +29,25 @@ export function validateEffects(effects, where, errors) {
     if (v === 0) errors.push(`${where}: нулевой эффект ${k}`);
     if (k === 'treasury' && Math.abs(v) > 400) errors.push(`${where}: treasury ${v} слишком велик`);
     if (!['treasury', 'wealth'].includes(k) && Math.abs(v) > 40) errors.push(`${where}: ${k} ${v} слишком велик (показатели 0–100)`);
+  }
+  return ok;
+}
+
+/** Шкалы секретных персонажей (meters): необязательное поле варианта/отложенного эффекта. */
+export function validateMeters(meters, where, errors) {
+  if (meters === undefined) return true;
+  if (!meters || typeof meters !== 'object' || Array.isArray(meters)) {
+    errors.push(`${where}: meters должен быть объектом`);
+    return false;
+  }
+  const keys = Object.keys(meters);
+  if (keys.length === 0) errors.push(`${where}: пустые meters`);
+  let ok = true;
+  for (const [k, v] of Object.entries(meters)) {
+    if (!METER_KEYS.includes(k)) { errors.push(`${where}: неизвестный ключ meters "${k}"`); ok = false; continue; }
+    if (typeof v !== 'number' || !Number.isFinite(v)) { errors.push(`${where}: meters.${k} не число`); ok = false; continue; }
+    if (v === 0) errors.push(`${where}: нулевой meters.${k}`);
+    if (Math.abs(v) > 30) errors.push(`${where}: meters.${k} ${v} слишком велик (|v| ≤ 30)`);
   }
   return ok;
 }
@@ -57,12 +77,14 @@ export function validateEvent(ev, i, errors, prefix = '') {
     if (o.hint !== undefined && len(o.hint) > 100) errors.push(`${ow}: hint длиннее 100`);
     if (!isStr(o.result)) errors.push(`${ow}: нет result`); else if (len(o.result) > 300) errors.push(`${ow}: result длиннее 300 (${len(o.result)})`);
     validateEffects(o.effects, ow, errors);
+    validateMeters(o.meters, ow, errors);
     if (o.delayed !== undefined) {
       if (!Array.isArray(o.delayed)) errors.push(`${ow}: delayed должен быть массивом`);
       else o.delayed.forEach((d, di) => {
         const dw = `${ow}.delayed[${di}]`;
         if (!Number.isInteger(d.in) || d.in < DELAY_MIN || d.in > DELAY_MAX) errors.push(`${dw}: in должен быть целым ${DELAY_MIN}–${DELAY_MAX}`);
         validateEffects(d.effects, dw, errors);
+        validateMeters(d.meters, dw, errors);
         if (!isStr(d.text)) errors.push(`${dw}: нет text`);
       });
     }
@@ -78,7 +100,7 @@ async function main() {
   const args = process.argv.slice(2);
   const files = [];
   if (args.includes('--all')) {
-    for (const g of ['core', 'political', 'economic', 'international', 'absurd', 'personal-a', 'personal-b', 'demands-a', 'demands-b']) {
+    for (const g of ['core', 'political', 'economic', 'international', 'absurd', 'personal-a', 'personal-b', 'demands-a', 'demands-b', 'secret-a', 'secret-b']) {
       const f = `src/js/data/events/${g}.js`;
       if (existsSync(f)) files.push(f);
     }

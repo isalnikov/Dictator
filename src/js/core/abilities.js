@@ -89,4 +89,63 @@ export const ABILITY_RUNNERS = {
       ? { effects: { treasury: 150, economy: 10, reputation: 5 }, text: '«Эксперимент» — Изобретение работает! Кажется, это безопасно.' }
       : { effects: { treasury: -80, stability: -7, popularity: -5, economy: -3 }, text: '«Эксперимент» — Лаборатория накрыла половину города. В хорошем смысле… почти.' }),
   },
+
+  // ---------- Секретные президенты (T-072) ----------
+  lenin: {
+    run: (state) => {
+      const hot = (state.meters?.revolution ?? 0) >= 60;
+      return {
+        effects: { popularity: hot ? 8 : 6, china: 5, usa: -7, eu: -6, media: -3 },
+        meters: { revolution: 14 },
+        text: hot
+          ? '«Мировая революция» — Пожар охватил полмира! Броневик на площади, сочувствующие в телеграмме, послы в панике.'
+          : '«Мировая революция» — Листовки, броневик и экспорт революции. Соседи уже переписывают гимны.',
+      };
+    },
+  },
+  stalin: {
+    run: () => ({
+      effects: { army: 6, economy: 4, bureaucracy: 2, treasury: -35, popularity: -4 },
+      meters: { plan: 22 },
+      text: '«Пятилетний план» — План на пятилетку подписан за один вечер. Норма выработки повышена, энтузиазм — по разнарядке.',
+    }),
+  },
+  bender: {
+    run: (state, rng) => (rng.chance(0.55)
+      ? { effects: { treasury: 60, wealth: 10, corruption: 3, economy: 2 }, text: '«У меня есть план!» — Схема сработала: деньги пришли, комиссия нашла вас сама.' }
+      : { effects: { treasury: -50, wealth: 5, corruption: 5, popularity: -4, media: -4 }, text: '«У меня есть план!» — Схема не сработала: бюджет похудел, а личный счёт всё равно пополнился. Мелочь, а приятно.' }),
+  },
+  borat: {
+    run: (state, rng) => (rng.chance(0.5)
+      ? { effects: { usa: 9, china: 9, eu: 9, reputation: 8, treasury: 60, popularity: 5 }, text: '«Great Success!» — Иностранные лидеры в восторге, контракты подписаны, послы аплодируют стоя.' }
+      : { effects: { reputation: -7, stability: -4, usa: -6, eu: -6, china: 4, popularity: 6 }, text: '«Great Success!» — На пресс-конференции случился скандал. Дома смеются, за границей хватаются за голову.' }),
+  },
+  vito: {
+    run: (state) => {
+      const close = (state.meters?.family ?? 0) >= 70;
+      return {
+        effects: { oligarchs: 8, bureaucracy: 6, services: 5, treasury: -25, media: -3, popularity: -3, ...(close ? { stability: 5 } : {}) },
+        meters: { family: 10 },
+        text: close
+          ? '«Предложение, от которого нельзя отказаться» — Враждующие элиты сели за один стол. Семья довольна, стабильность окрепла.'
+          : '«Предложение, от которого нельзя отказаться» — Конверт передан, ручка подписана, нужные люди кивнули.',
+      };
+    },
+  },
+  megamind: {
+    run: (state, rng) => (rng.chance(0.6)
+      ? { effects: { economy: 6, reputation: 5, treasury: 40, media: 3 }, meters: { tech: 15 }, text: '«Гениальный план» — Изобретение работает! Презентация прошла блестяще.' }
+      : { effects: { treasury: -45, stability: -4, popularity: -3, economy: -3 }, meters: { tech: 5 }, text: '«Гениальный план» — Лаборатория взлетела на воздух. Это было запланировано! Технология всё равно получена.' }),
+  },
+  plankton: {
+    run: (state, rng) => (rng.chance(0.55)
+      ? { effects: { treasury: 35, services: 5, popularity: 3, economy: 2 }, meters: { scheme: 8 }, text: '«КРАБСБУРГЕР!» — Операция прошла блестяще: формула украдена, казна пополнена, никто ничего не заметил.' }
+      : { effects: { treasury: -25, popularity: -5, stability: -4, media: -4 }, meters: { scheme: -12 }, text: '«КРАБСБУРГЕР!» — Операция провалилась: охрана поймала вас за секунду до триумфа.' }),
+  },
+  cartman: {
+    run: () => ({
+      effects: { popularity: 9, media: 5, stability: -2, oligarchs: -3, bureaucracy: -2, treasury: -20 },
+      text: '«Я не виноват!» — Вина переложена на олигархов и бюрократов. Народ доволен, рейтинг шоу растёт.',
+    }),
+  },
 };

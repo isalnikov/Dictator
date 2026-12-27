@@ -62,5 +62,69 @@
     "source": "https://en.wikipedia.org/wiki/Rowan_Atkinson",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Rowan_Atkinson%2C_2011.jpg/330px-Rowan_Atkinson%2C_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "original": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Rowan_Atkinson%2C_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+  },
+  {
+    "id": "lenin",
+    "page": "Vladimir_Lenin",
+    "title": "Vladimir Lenin",
+    "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin",
+    "original": "https://commons.wikimedia.org/wiki/File:Lenin_in_1920_(cropped).jpg",
+    "license": "Public domain (Wikimedia Commons)"
+  },
+  {
+    "id": "stalin",
+    "page": "Joseph_Stalin",
+    "title": "Joseph Stalin",
+    "source": "https://en.wikipedia.org/wiki/Joseph_Stalin",
+    "original": "https://commons.wikimedia.org/wiki/File:StalinCropped1943.jpg",
+    "license": "Public domain (Wikimedia Commons, FDR Library)"
+  },
+  {
+    "id": "bender",
+    "page": "Bender_(Futurama)",
+    "title": "Bender (Futurama)",
+    "source": "https://en.wikipedia.org/wiki/Bender_(Futurama)",
+    "original": "https://upload.wikimedia.org/wikipedia/en/a/a6/Bender_Rodriguez.png",
+    "license": "Fair use (parody)"
+  },
+  {
+    "id": "borat",
+    "page": "Borat",
+    "title": "Borat",
+    "source": "https://commons.wikimedia.org/wiki/File:Borat_in_Cologne.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Borat_in_Cologne.jpg",
+    "license": "CC BY 2.5, Michael Bulcik / SKS Soft GmbH Düsseldorf"
+  },
+  {
+    "id": "vito",
+    "page": "Vito_Corleone",
+    "title": "Vito Corleone",
+    "source": "https://en.wikipedia.org/wiki/Vito_Corleone",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/32/Marlon_Brando_as_Vito_Corleone_%28high_quality%29.png",
+    "license": "Public domain (NBC Television promo, Wikimedia Commons)"
+  },
+  {
+    "id": "megamind",
+    "page": "Megamind_(Character)",
+    "title": "Megamind",
+    "source": "https://megamind.fandom.com/wiki/Megamind_(Character)",
+    "original": "https://static.wikia.nocookie.net/mega-mind/images/5/51/MegamindPromo04_555pxBLOG-2--1-.png",
+    "license": "Fair use (parody)"
+  },
+  {
+    "id": "plankton",
+    "page": "Sheldon_J._Plankton",
+    "title": "Sheldon J. Plankton",
+    "source": "https://spongebob.fandom.com/wiki/Sheldon_J._Plankton",
+    "original": "https://static.wikia.nocookie.net/spongebob/images/6/6b/EvilPlankton24.png",
+    "license": "Fair use (parody)"
+  },
+  {
+    "id": "cartman",
+    "page": "Eric_Cartman",
+    "title": "Eric Cartman",
+    "source": "https://southpark.fandom.com/wiki/Eric_Cartman",
+    "original": "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png",
+    "license": "Fair use (parody)"
   }
 ]

@@ -1,5 +1,5 @@
 // Экран выбора персонажа: сетка 4×4 (15 персонажей + RANDOM), имя под сеткой, без кнопки подтверждения.
-import { CHARACTERS, CHAR_BY_ID } from '../data/characters.js';
+import { CHARACTERS, CHAR_BY_ID, SECRET_CHARACTER_IDS } from '../data/characters.js';
 import { ART } from '../data/art.js';
 import { t } from '../core/i18n.js';
 import { esc } from './html.js';
@@ -15,7 +15,7 @@ function portraitHTML(c) {
 export function plateInfo(id) {
   const hovered = id && CHAR_BY_ID[id];
   if (hovered) {
-    return `<div class="plate-name">${esc(hovered.name)}</div>
+    return `<div class="plate-name">${hovered.secret ? '★ ' : ''}${esc(hovered.name)}</div>
        <div class="plate-title">${esc(hovered.title)} · ${esc(hovered.tagline)}</div>`;
   }
   if (id === 'random') {
@@ -43,6 +43,9 @@ export function renderSelect(S) {
     </button>`;
 
   const plate = plateInfo(S.plate);
+  const unlockedCount = (S.unlockedSecrets || []).length;
+  const secretsTotal = SECRET_CHARACTER_IDS.length;
+  const secretsLabel = t('select.secretsTitle');
 
   return `
   <div class="screen select">
@@ -52,6 +55,8 @@ export function renderSelect(S) {
         <span class="logo-sub">${t('app.subtitle')}</span>
       </div>
       <div class="sel-head-actions">
+        <button type="button" class="icon-btn secret-btn" data-action="open-secrets" data-testid="open-secrets"
+          title="${secretsLabel}" aria-label="${secretsLabel}: ${t('secrets.count', { n: unlockedCount, total: secretsTotal })}">★<span class="secret-count" data-testid="secrets-count">${unlockedCount}/${secretsTotal}</span></button>
         <button type="button" class="icon-btn ${S.settings.musicOn ? '' : 'is-off'}" data-action="toggle-music"
           title="${t('settings.music')}" aria-label="${t('settings.music')}">♪</button>
         <button type="button" class="icon-btn" data-action="open-settings" title="${t('settings.title')}" aria-label="${t('settings.title')}">⚙</button>

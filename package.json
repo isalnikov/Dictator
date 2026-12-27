@@ -13,7 +13,9 @@
     "test:sim": "node tools/simulate.mjs",
     "check:i18n": "node tools/check-i18n.mjs",
     "gate": "node tools/gate.mjs",
-    "serve": "node tools/serve.mjs"
+    "serve": "node tools/serve.mjs",
+    "simulate:secrets": "node tools/simulate-secrets.mjs",
+    "test:secrets": "node --test tests/unit/secrets.test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
