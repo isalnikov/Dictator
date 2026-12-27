@@ -8,6 +8,7 @@ function confirmHTML(S) {
     resign: t('confirm.resign'),
     escape: t('confirm.escape'),
     reset: t('confirm.reset'),
+    ambition: t('confirm.ambition'),
   };
   return `<div class="modal-card" role="dialog" aria-modal="true" aria-label="${t('confirm.yes')}">
     <div class="modal-text">${esc(texts[S.confirmKind] || '')}</div>
@@ -18,12 +19,29 @@ function confirmHTML(S) {
   </div>`;
 }
 
+function tutorialHTML() {
+  const steps = ['tut.step1', 'tut.step2', 'tut.step3', 'tut.step4', 'tut.step5', 'tut.step6'];
+  return `<div class="modal-card tutorial-card" role="dialog" aria-modal="true" aria-label="${t('tut.title')}" data-testid="tutorial">
+    <div class="modal-title">${t('tut.title')}</div>
+    <p class="tut-lead">${t('tut.lead')}</p>
+    <ol class="tut-steps">
+      ${steps.map((k) => `<li>${t(k)}</li>`).join('')}
+    </ol>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" data-action="tutorial-close" data-testid="tutorial-go">${t('tut.go')}</button>
+    </div>
+  </div>`;
+}
+
 function menuHTML(S) {
   const inGame = S.screen === 'game' && S.game && S.game.phase !== 'ended';
+  const goalDone = inGame && S.game.counters && S.game.counters.goalDone;
   return `<div class="modal-card" role="dialog" aria-modal="true" aria-label="${t('menu.title')}">
     <div class="modal-title">${t('menu.title')}</div>
     <div class="menu-list">
       <button type="button" class="btn btn-primary" data-action="menu-resume">${t('menu.resume')}</button>
+      ${goalDone ? `<button type="button" class="btn btn-primary" data-action="menu-ambition" data-testid="menu-ambition">★ ${t('menu.ambition')}</button>` : ''}
+      <button type="button" class="btn" data-action="menu-tutorial" data-testid="menu-tutorial">${t('menu.tutorial')}</button>
       <button type="button" class="btn" data-action="menu-settings">${t('menu.settings')}</button>
       <button type="button" class="btn" data-action="menu-newgame">${t('menu.newGame')}</button>
       ${inGame ? `<button type="button" class="btn" data-action="menu-resign">${t('menu.resign')}</button>
@@ -69,6 +87,7 @@ export function renderModal(S) {
   if (S.modal === 'confirm') card = confirmHTML(S);
   else if (S.modal === 'menu') card = menuHTML(S);
   else if (S.modal === 'settings') card = settingsHTML(S);
+  else if (S.modal === 'tutorial') card = tutorialHTML(S);
   if (!card) return '';
   return `<div class="modal" data-action="modal-backdrop">${card}</div>`;
 }

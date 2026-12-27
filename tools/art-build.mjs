@@ -18,11 +18,16 @@ export const PHOTO_PORTRAITS = {
   boris: { src: 'docs/art/raw/boris_src.jpg' },
   musk: { src: 'docs/art/raw/musk_src.jpg' },
   kim: { src: 'docs/art/raw/kim_src.jpg' },
-  napoleon: { src: 'docs/art/raw/napoleon_src.jpg' },
+  // Гомер, Шрек, Вейдер — заменены на узнаваемые эталонные изображения персонажей (см. docs/art/CREDITS.md)
+  homer: { src: 'docs/art/raw/homer_src.png', preCrop: { left: 0, top: 0, width: 1, height: 0.487 } },   // голова + пончик + плечи
   mr_bean: { src: 'docs/art/raw/mr_bean_src.jpg' },
+  shrek: { src: 'docs/art/raw/shrek_src.png', preCrop: { left: 0.06, top: 0, width: 0.7, height: 0.4565 } }, // крупный план улыбающегося Шрека
+  vader: { src: 'docs/art/raw/vader_src.jpg', preCrop: { left: 0, top: 0, width: 1, height: 0.386 } },    // шлем + панель на груди
+  napoleon: { src: 'docs/art/raw/napoleon_src.jpg' },
 };
 
-export const SVG_PORTRAITS = ['boss_baby', 'homer', 'shrek', 'vader', 'general_divan', 'king_pelmeni', 'professor_chaos'];
+// Оригинальные персонажи, нарисованные процедурно (SVG → пикселизация)
+export const SVG_PORTRAITS = ['boss_baby', 'general_divan', 'king_pelmeni', 'professor_chaos'];
 
 const PORTRAIT_ORDER = ['obama', 'trump', 'putin', 'boss_baby', 'boris', 'musk', 'kim', 'homer', 'mr_bean', 'shrek', 'vader', 'napoleon', 'general_divan', 'king_pelmeni', 'professor_chaos'];
 

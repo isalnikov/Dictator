@@ -17,28 +17,28 @@ export function memStorage() {
 
 test('gradeFor: пороги оценок', () => {
   assert.equal(gradeFor(0), 'D');
-  assert.equal(gradeFor(199), 'D');
-  assert.equal(gradeFor(200), 'C');
-  assert.equal(gradeFor(349), 'C');
-  assert.equal(gradeFor(350), 'B');
-  assert.equal(gradeFor(499), 'B');
-  assert.equal(gradeFor(500), 'A');
-  assert.equal(gradeFor(699), 'A');
-  assert.equal(gradeFor(700), 'S');
+  assert.equal(gradeFor(249), 'D');
+  assert.equal(gradeFor(250), 'C');
+  assert.equal(gradeFor(449), 'C');
+  assert.equal(gradeFor(450), 'B');
+  assert.equal(gradeFor(699), 'B');
+  assert.equal(gradeFor(700), 'A');
+  assert.equal(gradeFor(999), 'A');
+  assert.equal(gradeFor(1000), 'S');
 });
 
 test('scoreBreakdown: сумма частей = total, бонусы за переизбрание/амбицию', () => {
   const st = createInitialState('trump', 'sc');
   st.month = 12; st.stats.wealth = 30; st.stats.treasury = 250; st.counters.promisesKept = 3;
   const p = scoreBreakdown(st, 'coup');
-  assert.equal(p.months, 120);
+  assert.equal(p.months, 180); // 12 мес × 15 очков
   assert.equal(p.ending, 0);
   assert.equal(p.wealth, 30);
   assert.equal(p.treasury, 25);
   assert.equal(p.promises, 15);
-  assert.equal(p.total, 120 + 0 + 30 + 25 + 15);
-  assert.equal(scoreBreakdown(st, 'reelection').ending, 300);
-  assert.equal(scoreBreakdown(st, 'ambition').ending, 200);
+  assert.equal(p.total, 180 + 0 + 30 + 25 + 15);
+  assert.equal(scoreBreakdown(st, 'reelection').ending, 400);
+  assert.equal(scoreBreakdown(st, 'ambition').ending, 150);
   // отрицательные казна/богатство не уменьшают счёт
   st.stats.treasury = -400; st.stats.wealth = -5;
   const q = scoreBreakdown(st, 'coup');

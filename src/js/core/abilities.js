@@ -10,7 +10,7 @@ export const ABILITY_RUNNERS = {
   },
   trump: {
     run: () => ({
-      effects: { treasury: 110, oligarchs: 9, reputation: -4, inflation: 1 },
+      effects: { treasury: 55, oligarchs: 8, reputation: -4, inflation: 1.5 },
       text: '«The Greatest Deal» — Сделка века: деньги пришли, объяснять детали никому не обязательно.',
     }),
   },
@@ -22,7 +22,7 @@ export const ABILITY_RUNNERS = {
   },
   boss_baby: {
     run: () => ({
-      effects: { treasury: 70, bureaucracy: 8, oligarchs: 6, economy: 5 },
+      effects: { treasury: 35, bureaucracy: 6, oligarchs: 6, economy: 4 },
       text: '«Совет директоров» — Требование фракции отклонено по регламенту. Всем спасибо, все свободны.',
     }),
   },
@@ -33,9 +33,9 @@ export const ABILITY_RUNNERS = {
     }),
   },
   musk: {
-    run: (state, rng) => (rng.chance(0.55)
-      ? { effects: { treasury: 180, economy: 8, reputation: 8, media: 5 }, text: '«Колонизация Марса» — Марсианская колония привлекла инвестиции! Акции «Марс-Ойл» взлетели.' }
-      : { effects: { treasury: -120, popularity: -6, economy: -5, reputation: -4 }, text: '«Колонизация Марса» — Ракета взорвалась на старте. Вместе с бюджетом.' }),
+    run: (state, rng) => (rng.chance(0.5)
+      ? { effects: { treasury: 120, economy: 6, reputation: 6, media: 4 }, text: '«Колонизация Марса» — Марсианская колония привлекла инвестиции! Акции «Марс-Ойл» взлетели.' }
+      : { effects: { treasury: -100, popularity: -5, economy: -4, reputation: -4 }, text: '«Колонизация Марса» — Ракета взорвалась на старте. Вместе с бюджетом.' }),
   },
   kim: {
     run: () => ({
@@ -69,7 +69,7 @@ export const ABILITY_RUNNERS = {
   },
   napoleon: {
     run: () => ({
-      effects: { bureaucracy: 8, economy: 7, stability: 5, treasury: -25 },
+      effects: { bureaucracy: 5, economy: 4, stability: 5, treasury: -35 },
       text: '«Кодекс Наполеона» — Реформы подписаны. Аппарат впервые работает без напоминаний.',
     }),
   },

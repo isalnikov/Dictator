@@ -3,7 +3,7 @@ import { createInitialState, subRng, TERM_MONTHS, monthLabel } from './state.js'
 import { applyEffects, mergeDeltas, clampStat } from './effects.js';
 import { computeEconomy } from './economy.js';
 import { pickEvent } from './picker.js';
-import { checkEnding } from './endings.js';
+import { checkEnding, goalMet } from './endings.js';
 import { buildResult } from './scoring.js';
 import { ABILITY_RUNNERS } from './abilities.js';
 import { CHAR_BY_ID } from '../data/characters.js';
@@ -14,6 +14,28 @@ export { createInitialState };
 export function addLog(state, text, kind = 'info') {
   state.log.push({ month: state.month, text, kind });
   if (state.log.length > 60) state.log.splice(0, state.log.length - 60);
+}
+
+export const GOAL_MIN_MONTH = 12;
+
+/**
+ * Личная цель: фиксируется как достижение (counters.goalDone) не раньше 12-го месяца власти.
+ * Партия при этом продолжается; игрок может «уйти на пике» из меню (retireOnTop).
+ */
+export function updateGoal(state) {
+  if (state.counters.goalDone) return false;
+  if (state.month < GOAL_MIN_MONTH) return false;
+  if (!goalMet(state)) return false;
+  state.counters.goalDone = 1;
+  addLog(state, `★ Личная цель выполнена: ${CHAR_BY_ID[state.charId].goal.desc}. Можно уйти на пике (меню ≡).`, 'goal');
+  return true;
+}
+
+/** Уход на пике: доступен только после выполнения личной цели; даёт концовку «Амбиция». */
+export function retireOnTop(state) {
+  if (state.phase === 'ended' || !state.counters.goalDone) return state;
+  endGame(state, { id: 'ambition', reason: 'Личная цель выполнена — вы ушли на пике, пока история ещё аплодирует.' });
+  return state;
 }
 
 export function startGame(charId, seed = Date.now()) {
@@ -51,7 +73,8 @@ export function startMonth(state) {
   report.deltas = mergeDeltas(report.deltas, econDeltas);
   state.monthReport = report;
 
-  // 3. Концовка (например, банкротство после списаний)
+  // 3. Достижение личной цели и концовка (например, банкротство после списаний)
+  updateGoal(state);
   const end = checkEnding(state);
   if (end) {
     endGame(state, end);
@@ -117,6 +140,7 @@ export function chooseOption(state, idx) {
   state.current = null;
   state.phase = 'outcome';
 
+  updateGoal(state);
   const end = checkEnding(state);
   if (end) {
     state.outcome.endingId = end.id;
@@ -166,6 +190,7 @@ export function useAbility(state) {
   state.counters.abilitiesUsed += 1;
   addLog(state, `✦ ${ch.ability.name}: ${res.text}`, 'ability');
 
+  updateGoal(state);
   let ending = null;
   const end = checkEnding(state);
   if (end) {

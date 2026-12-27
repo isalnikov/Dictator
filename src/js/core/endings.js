@@ -19,24 +19,33 @@ export function checkEnding(state) {
   }
 
   if (s.popularity <= 5) {
-    return { id: 'revolution', reason: `Народ вышел на улицы: популярность ${Math.round(s.popularity)} из 100.` };
+    return { id: 'revolution', reason: `Народ вышел на улицы: популярность ${Math.round(s.popularity)}%.` };
+  }
+
+  // Государство развалилось: стабильность на нуле — улица берёт власть сама
+  if (s.stability <= 5) {
+    return { id: 'revolution', reason: `Государственная машина развалилась: стабильность ${Math.round(s.stability)}%. Улица берёт власть сама.` };
   }
 
   if (s.popularity <= 15 && s.stability <= 10) {
-    return { id: 'revolution', reason: `Стабильность рухнула (${Math.round(s.stability)}), а народ вас не поддерживает (популярность ${Math.round(s.popularity)}).` };
+    return { id: 'revolution', reason: `Стабильность рухнула (${Math.round(s.stability)}%), а народ вас не поддерживает (популярность ${Math.round(s.popularity)}%).` };
   }
 
-  if (s.media <= 8 && s.oligarchs <= 15) {
-    return { id: 'impeachment', reason: `Пресса и элиты отвернулись: медиа ${Math.round(s.media)}, олигархи ${Math.round(s.oligarchs)}. Парламент уже голосует.` };
+  // Импичмент: парламентская поддержка потеряна. Условия откалиброваны по симуляциям баланса
+  // (docs/reports/BALANCE.md): либо пресса и элиты против, либо аппарат встал, либо олигархи и медиа отвернулись.
+  if (s.media <= 20 && s.oligarchs <= 45) {
+    return { id: 'impeachment', reason: `Пресса и элиты отвернулись: медиа ${Math.round(s.media)}%, олигархи ${Math.round(s.oligarchs)}%. Парламент уже голосует.` };
   }
 
-  if ((s.media + s.oligarchs + s.bureaucracy) / 3 <= 12) {
+  if (s.media <= 50 && s.oligarchs <= 35) {
+    return { id: 'impeachment', reason: `Олигархи и пресса нашли общий язык против вас: олигархи ${Math.round(s.oligarchs)}%, медиа ${Math.round(s.media)}%.` };
+  }
+
+  if ((s.media + s.oligarchs + s.bureaucracy) / 3 <= 38) {
     return { id: 'impeachment', reason: `Государственная машина встала: медиа, олигархи и бюрократия против вас (среднее ${Math.round((s.media + s.oligarchs + s.bureaucracy) / 3)} из 100).` };
   }
 
-  if (goalMet(state)) {
-    return { id: 'ambition', reason: `Личная цель выполнена: ${CHAR_BY_ID[state.charId].goal.desc}.` };
-  }
-
+  // Личная амбиция НЕ завершает партию автоматически (иначе она обрывала бы большинство партий):
+  // достигнутая цель (с 12-го месяца) фиксируется как достижение и открывает «Уйти на пике» в меню (engine.retireOnTop).
   return null;
 }

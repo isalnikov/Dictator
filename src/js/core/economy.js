@@ -9,12 +9,17 @@ function r2(x) {
  */
 export function computeEconomy(state) {
   const s = state.stats;
-  const growth = 1 + Math.min(0.5, state.month * 0.006); // инфляция ожиданий: расходы растут со временем
+  // Баланс (после симуляций, docs/reports/BALANCE.md):
+  // — содержание силового блока умеренное, чтобы «силовик» не разорялся мгновенно;
+  // — инфляция ожиданий: расходы растут ~0.8% в месяц;
+  // — усталость избирателей: после 12-го месяца популярность и стабильность постепенно тают,
+  //   и удержаться до переизбрания (48 мес.) становится всё труднее.
+  const growth = 1 + Math.min(0.6, state.month * 0.008);
   const income = Math.round(
-    (70 + s.economy * 1.5) * (1 - s.corruption / 220) * (1 - Math.max(0, s.inflation - 15) / 150),
+    (75 + s.economy * 1.5) * (1 - s.corruption / 220) * (1 - Math.max(0, s.inflation - 15) / 150),
   );
   const expenses = Math.round(
-    (60 + s.army * 0.45 + s.services * 0.35 + s.bureaucracy * 0.4 + s.stability * 0.1) * growth,
+    (60 + s.army * 0.26 + s.services * 0.22 + s.bureaucracy * 0.27 + s.stability * 0.1) * growth,
   );
   const net = income - expenses;
 
@@ -45,6 +50,14 @@ export function computeEconomy(state) {
     + (s.media > 60 && s.popularity > 60 ? 0.15 : 0),
   );
   drifts.wealth = r2(s.corruption * 0.02);
+
+  // Усталость избирателей (после первого года): чем дольше правление, тем сильнее эрозия поддержки.
+  // Калибровка: к 24-му месяцу ≈ −1.2 популярности/мес, к 48-му ≈ −2.6/мес.
+  const fatigue = Math.max(0, state.month - 6);
+  if (fatigue > 0) {
+    drifts.popularity = r2((drifts.popularity || 0) - (1.5 + fatigue * 0.08));
+    drifts.stability = r2((drifts.stability || 0) - (0.6 + fatigue * 0.06));
+  }
 
   return { income, expenses, net, drifts };
 }

@@ -129,6 +129,10 @@
   input[type="range"]::-webkit-slider-thumb { width: 28px; height: 28px; }
   input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; }
   .menu-list .btn { min-height: 50px; }
+  .tutorial-card { padding: 15px 14px; }
+  .tut-lead { font-size: 14px; }
+  .tut-steps { font-size: 13.5px; gap: 7px; padding-left: 20px; }
+  .tutorial-card .modal-actions .btn { width: 100%; }
 
   .ending h1 { font-size: clamp(26px, 8vw, 36px); }
   .ending-reason { font-size: 13px; }

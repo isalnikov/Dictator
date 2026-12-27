@@ -1,0 +1,5065 @@
+{
+  "generatedAt": "2026-12-27T20:38:27.530Z",
+  "meta": {
+    "seed": 20261227,
+    "nPerStrategy": 1000,
+    "charactersPerStrategy": 15,
+    "gamesPerCharacterApprox": 66.7,
+    "ownStrategies": [
+      "showman",
+      "technocrat",
+      "careerist"
+    ],
+    "baseStrategies": [
+      "random",
+      "populist",
+      "hardliner",
+      "economist",
+      "oligarch",
+      "balanced",
+      "survivor",
+      "gambler"
+    ],
+    "totalGames": 18600,
+    "elapsedMs": 46848,
+    "termMonths": 48,
+    "reproduce": "node tests/balance/agent-deepseek.mjs --n 1000 --seed 20261227"
+  },
+  "byStrategy": {
+    "showman": {
+      "kind": "own",
+      "title": "Медийный шоумен",
+      "desc": "Ставка на медиа, популярность и репутацию: картинка важнее казны. Способность — всегда, когда готова.",
+      "n": 1000,
+      "meanMonths": 36.04,
+      "medianMonths": 37,
+      "p25": 31,
+      "p75": 43.3,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive6": 98.1,
+      "survive12": 95.9,
+      "survive24": 89.7,
+      "survive36": 57.7,
+      "reelected": 13.8,
+      "meanScore": 705,
+      "medianScore": 669,
+      "p90Score": 1190,
+      "grades": {
+        "S": 138,
+        "A": 293,
+        "B": 469,
+        "C": 60,
+        "D": 40
+      },
+      "gradesPct": {
+        "S": 13.8,
+        "A": 29.3,
+        "B": 46.9,
+        "C": 6,
+        "D": 4
+      },
+      "endings": {
+        "revolution": 470,
+        "impeachment": 174,
+        "bankruptcy": 99,
+        "coup": 119,
+        "reelection": 138
+      },
+      "endingsPct": {
+        "coup": 11.9,
+        "revolution": 47,
+        "impeachment": 17.4,
+        "bankruptcy": 9.9,
+        "reelection": 13.8
+      },
+      "meanAbilities": 9,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    },
+    "technocrat": {
+      "kind": "own",
+      "title": "Технократ-реформатор",
+      "desc": "Долгий горизонт: экономика, услуги, бюрократия, низкие коррупция и инфляция; отложенные эффекты считаются в полную силу (1.0); способности — по здравому смыслу (рисковые только при запасе казны).",
+      "n": 1000,
+      "meanMonths": 34.89,
+      "medianMonths": 36,
+      "p25": 28,
+      "p75": 43.3,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive6": 98.5,
+      "survive12": 96.5,
+      "survive24": 84.5,
+      "survive36": 53.1,
+      "reelected": 15.2,
+      "meanScore": 744,
+      "medianScore": 715,
+      "p90Score": 1272,
+      "grades": {
+        "S": 155,
+        "A": 386,
+        "B": 326,
+        "C": 103,
+        "D": 30
+      },
+      "gradesPct": {
+        "S": 15.5,
+        "A": 38.6,
+        "B": 32.6,
+        "C": 10.3,
+        "D": 3
+      },
+      "endings": {
+        "revolution": 688,
+        "reelection": 152,
+        "impeachment": 159,
+        "coup": 1
+      },
+      "endingsPct": {
+        "coup": 0.1,
+        "revolution": 68.8,
+        "impeachment": 15.9,
+        "reelection": 15.2
+      },
+      "meanAbilities": 8.1,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    },
+    "careerist": {
+      "kind": "own",
+      "title": "Карьерист-целевик",
+      "desc": "Максимизирует прогресс к личной цели персонажа (goal.cond), здоровье — лишь тай-брейк; способность — всегда.",
+      "n": 1000,
+      "meanMonths": 39.72,
+      "medianMonths": 41,
+      "p25": 36,
+      "p75": 48,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive6": 98.7,
+      "survive12": 97.6,
+      "survive24": 95.1,
+      "survive36": 75.6,
+      "reelected": 22.8,
+      "meanScore": 808,
+      "medianScore": 742,
+      "p90Score": 1217,
+      "grades": {
+        "S": 242,
+        "A": 337,
+        "B": 367,
+        "C": 30,
+        "D": 24
+      },
+      "gradesPct": {
+        "S": 24.2,
+        "A": 33.7,
+        "B": 36.7,
+        "C": 3,
+        "D": 2.4
+      },
+      "endings": {
+        "revolution": 523,
+        "reelection": 228,
+        "bankruptcy": 190,
+        "impeachment": 59
+      },
+      "endingsPct": {
+        "revolution": 52.3,
+        "impeachment": 5.9,
+        "bankruptcy": 19,
+        "reelection": 22.8
+      },
+      "meanAbilities": 9.8,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    },
+    "random": {
+      "kind": "base",
+      "title": "Случайный выбор",
+      "desc": "Любой вариант равновероятно, способность — иногда.",
+      "n": 1000,
+      "meanMonths": 28.92,
+      "medianMonths": 28,
+      "p25": 23,
+      "p75": 36,
+      "p90": 42,
+      "maxMonths": 49,
+      "survive6": 99,
+      "survive12": 97,
+      "survive24": 71.5,
+      "survive36": 25.9,
+      "reelected": 3.6,
+      "meanScore": 544,
+      "medianScore": 523,
+      "p90Score": 724,
+      "grades": {
+        "S": 36,
+        "A": 95,
+        "B": 571,
+        "C": 266,
+        "D": 32
+      },
+      "gradesPct": {
+        "S": 3.6,
+        "A": 9.5,
+        "B": 57.1,
+        "C": 26.6,
+        "D": 3.2
+      },
+      "endings": {
+        "revolution": 830,
+        "reelection": 36,
+        "impeachment": 47,
+        "bankruptcy": 86,
+        "coup": 1
+      },
+      "endingsPct": {
+        "coup": 0.1,
+        "revolution": 83,
+        "impeachment": 4.7,
+        "bankruptcy": 8.6,
+        "reelection": 3.6
+      },
+      "meanAbilities": 6.2,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    },
+    "populist": {
+      "kind": "base",
+      "title": "Популист",
+      "desc": "Максимизирует популярность и стабильность «здесь и сейчас».",
+      "n": 1000,
+      "meanMonths": 41.31,
+      "medianMonths": 46,
+      "p25": 39,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive6": 98.6,
+      "survive12": 95.8,
+      "survive24": 91.5,
+      "survive36": 81.4,
+      "reelected": 38.1,
+      "meanScore": 918,
+      "medianScore": 854,
+      "p90Score": 1327,
+      "grades": {
+        "S": 393,
+        "A": 381,
+        "B": 142,
+        "C": 43,
+        "D": 41
+      },
+      "gradesPct": {
+        "S": 39.3,
+        "A": 38.1,
+        "B": 14.2,
+        "C": 4.3,
+        "D": 4.1
+      },
+      "endings": {
+        "revolution": 375,
+        "impeachment": 160,
+        "reelection": 381,
+        "bankruptcy": 62,
+        "coup": 22
+      },
+      "endingsPct": {
+        "coup": 2.2,
+        "revolution": 37.5,
+        "impeachment": 16,
+        "bankruptcy": 6.2,
+        "reelection": 38.1
+      },
+      "meanAbilities": 10.1,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    },
+    "hardliner": {
+      "kind": "base",
+      "title": "Силовик",
+      "desc": "Ставка на армию, спецслужбы и порядок; народ и пресса потерпят.",
+      "n": 1000,
+      "meanMonths": 24.06,
+      "medianMonths": 23,
+      "p25": 18.8,
+      "p75": 29,
+      "p90": 35,
+      "maxMonths": 49,
+      "survive6": 99.2,
+      "survive12": 94.9,
+      "survive24": 49.2,
+      "survive36": 9.4,
+      "reelected": 1,
+      "meanScore": 424,
+      "medianScore": 411,
+      "p90Score": 582,
+      "grades": {
+        "S": 10,
+        "A": 30,
+        "B": 338,
+        "C": 554,
+        "D": 68
+      },
+      "gradesPct": {
+        "S": 1,
+        "A": 3,
+        "B": 33.8,
+        "C": 55.4,
+        "D": 6.8
+      },
+      "endings": {
+        "revolution": 737,
+        "bankruptcy": 200,
+        "reelection": 10,
+        "impeachment": 53
+      },
+      "endingsPct": {
+        "revolution": 73.7,
+        "impeachment": 5.3,
+        "bankruptcy": 20,
+        "reelection": 1
+      },
+      "meanAbilities": 6,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    },
+    "economist": {
+      "kind": "base",
+      "title": "Экономист",
+      "desc": "Казна, экономика, низкая инфляция и коррупция.",
+      "n": 1000,
+      "meanMonths": 21.98,
+      "medianMonths": 21,
+      "p25": 16,
+      "p75": 28,
+      "p90": 35,
+      "maxMonths": 49,
+      "survive6": 97.9,
+      "survive12": 89,
+      "survive24": 39.9,
+      "survive36": 9,
+      "reelected": 0.1,
+      "meanScore": 504,
+      "medianScore": 491,
+      "p90Score": 735,
+      "grades": {
+        "S": 4,
+        "A": 139,
+        "B": 455,
+        "C": 334,
+        "D": 68
+      },
+      "gradesPct": {
+        "S": 0.4,
+        "A": 13.9,
+        "B": 45.5,
+        "C": 33.4,
+        "D": 6.8
+      },
+      "endings": {
+        "revolution": 746,
+        "impeachment": 208,
+        "coup": 45,
+        "reelection": 1
+      },
+      "endingsPct": {
+        "coup": 4.5,
+        "revolution": 74.6,
+        "impeachment": 20.8,
+        "reelection": 0.1
+      },
+      "meanAbilities": 5.6,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    },
+    "oligarch": {
+      "kind": "base",
+      "title": "Олигарх",
+      "desc": "Покупает лояльность элит: олигархи, медиа, казна.",
+      "n": 1000,
+      "meanMonths": 23.57,
+      "medianMonths": 22,
+      "p25": 17,
+      "p75": 29,
+      "p90": 36,
+      "maxMonths": 49,
+      "survive6": 100,
+      "survive12": 95.1,
+      "survive24": 44.1,
+      "survive36": 11.7,
+      "reelected": 0.1,
+      "meanScore": 525,
+      "medianScore": 507,
+      "p90Score": 735,
+      "grades": {
+        "S": 8,
+        "A": 137,
+        "B": 500,
+        "C": 334,
+        "D": 21
+      },
+      "gradesPct": {
+        "S": 0.8,
+        "A": 13.7,
+        "B": 50,
+        "C": 33.4,
+        "D": 2.1
+      },
+      "endings": {
+        "revolution": 973,
+        "coup": 26,
+        "reelection": 1
+      },
+      "endingsPct": {
+        "coup": 2.6,
+        "revolution": 97.3,
+        "reelection": 0.1
+      },
+      "meanAbilities": 6,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    },
+    "balanced": {
+      "kind": "base",
+      "title": "Сбалансированный",
+      "desc": "Взвешенная сумма всех показателей с учётом отложенных эффектов.",
+      "n": 1000,
+      "meanMonths": 41.07,
+      "medianMonths": 44,
+      "p25": 36,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive6": 99.4,
+      "survive12": 99.2,
+      "survive24": 95.7,
+      "survive36": 76.4,
+      "reelected": 33.5,
+      "meanScore": 952,
+      "medianScore": 887,
+      "p90Score": 1385,
+      "grades": {
+        "S": 367,
+        "A": 422,
+        "B": 182,
+        "C": 22,
+        "D": 7
+      },
+      "gradesPct": {
+        "S": 36.7,
+        "A": 42.2,
+        "B": 18.2,
+        "C": 2.2,
+        "D": 0.7
+      },
+      "endings": {
+        "revolution": 640,
+        "reelection": 335,
+        "impeachment": 19,
+        "bankruptcy": 6
+      },
+      "endingsPct": {
+        "revolution": 64,
+        "impeachment": 1.9,
+        "bankruptcy": 0.6,
+        "reelection": 33.5
+      },
+      "meanAbilities": 10.1,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    },
+    "survivor": {
+      "kind": "base",
+      "title": "Выживала (эвристика)",
+      "desc": "Считает запас до порогов концовок и избегает рискованных вариантов.",
+      "n": 1000,
+      "meanMonths": 44.92,
+      "medianMonths": 48,
+      "p25": 42,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive6": 100,
+      "survive12": 100,
+      "survive24": 99.4,
+      "survive36": 92.7,
+      "reelected": 48.4,
+      "meanScore": 998,
+      "medianScore": 963,
+      "p90Score": 1324,
+      "grades": {
+        "S": 488,
+        "A": 352,
+        "B": 154,
+        "C": 6,
+        "D": 0
+      },
+      "gradesPct": {
+        "S": 48.8,
+        "A": 35.2,
+        "B": 15.4,
+        "C": 0.6,
+        "D": 0
+      },
+      "endings": {
+        "revolution": 435,
+        "reelection": 484,
+        "bankruptcy": 76,
+        "impeachment": 5
+      },
+      "endingsPct": {
+        "revolution": 43.5,
+        "impeachment": 0.5,
+        "bankruptcy": 7.6,
+        "reelection": 48.4
+      },
+      "meanAbilities": 10.9,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    },
+    "gambler": {
+      "kind": "base",
+      "title": "Азартный",
+      "desc": "Максимизирует сумму немедленных плюсов, игнорируя минусы.",
+      "n": 1000,
+      "meanMonths": 24.07,
+      "medianMonths": 23,
+      "p25": 17,
+      "p75": 30,
+      "p90": 37,
+      "maxMonths": 49,
+      "survive6": 98.6,
+      "survive12": 93.2,
+      "survive24": 48.7,
+      "survive36": 13.4,
+      "reelected": 0.6,
+      "meanScore": 520,
+      "medianScore": 509,
+      "p90Score": 734,
+      "grades": {
+        "S": 7,
+        "A": 132,
+        "B": 497,
+        "C": 310,
+        "D": 54
+      },
+      "gradesPct": {
+        "S": 0.7,
+        "A": 13.2,
+        "B": 49.7,
+        "C": 31,
+        "D": 5.4
+      },
+      "endings": {
+        "revolution": 905,
+        "impeachment": 84,
+        "reelection": 6,
+        "coup": 5
+      },
+      "endingsPct": {
+        "coup": 0.5,
+        "revolution": 90.5,
+        "impeachment": 8.4,
+        "reelection": 0.6
+      },
+      "meanAbilities": 5.2,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    }
+  },
+  "perChar": {
+    "obama": {
+      "name": "Барак Обама",
+      "own": {
+        "showman": {
+          "n": 67,
+          "meanMonths": 35.37,
+          "medianMonths": 35,
+          "p25": 32,
+          "p75": 39.5,
+          "p90": 42.4,
+          "maxMonths": 48,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 97,
+          "survive36": 46.3,
+          "reelected": 0,
+          "meanScore": 659,
+          "medianScore": 649,
+          "p90Score": 773,
+          "grades": {
+            "S": 0,
+            "A": 22,
+            "B": 44,
+            "C": 1,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 32.8,
+            "B": 65.7,
+            "C": 1.5,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 55,
+            "coup": 11,
+            "impeachment": 1
+          },
+          "endingsPct": {
+            "coup": 16.4,
+            "revolution": 82.1,
+            "impeachment": 1.5
+          },
+          "meanAbilities": 9.1,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 67,
+          "meanMonths": 41.13,
+          "medianMonths": 41,
+          "p25": 38,
+          "p75": 45,
+          "p90": 47.4,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 86.6,
+          "reelected": 4.5,
+          "meanScore": 841,
+          "medianScore": 832,
+          "p90Score": 949,
+          "grades": {
+            "S": 4,
+            "A": 57,
+            "B": 6,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 6,
+            "A": 85.1,
+            "B": 9,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 64,
+            "reelection": 3
+          },
+          "endingsPct": {
+            "revolution": 95.5,
+            "reelection": 4.5
+          },
+          "meanAbilities": 10.4,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 67,
+          "meanMonths": 45.31,
+          "medianMonths": 46,
+          "p25": 43,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 100,
+          "reelected": 32.8,
+          "meanScore": 975,
+          "medianScore": 860,
+          "p90Score": 1310,
+          "grades": {
+            "S": 22,
+            "A": 45,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 32.8,
+            "A": 67.2,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 45,
+            "reelection": 22
+          },
+          "endingsPct": {
+            "revolution": 67.2,
+            "reelection": 32.8
+          },
+          "meanAbilities": 11.3,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 67,
+          "meanMonths": 36.81,
+          "medianMonths": 38,
+          "p25": 33,
+          "p75": 40,
+          "p90": 43,
+          "maxMonths": 47,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 97,
+          "survive36": 67.2,
+          "reelected": 0,
+          "meanScore": 649,
+          "medianScore": 656,
+          "p90Score": 736,
+          "grades": {
+            "S": 0,
+            "A": 20,
+            "B": 46,
+            "C": 1,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 29.9,
+            "B": 68.7,
+            "C": 1.5,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 65,
+            "coup": 1,
+            "bankruptcy": 1
+          },
+          "endingsPct": {
+            "coup": 1.5,
+            "revolution": 97,
+            "bankruptcy": 1.5
+          },
+          "meanAbilities": 7.9,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 67,
+          "meanMonths": 46.48,
+          "medianMonths": 48,
+          "p25": 45,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 100,
+          "reelected": 46.3,
+          "meanScore": 1059,
+          "medianScore": 927,
+          "p90Score": 1349,
+          "grades": {
+            "S": 31,
+            "A": 35,
+            "B": 1,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 46.3,
+            "A": 52.2,
+            "B": 1.5,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 36,
+            "reelection": 31
+          },
+          "endingsPct": {
+            "revolution": 53.7,
+            "reelection": 46.3
+          },
+          "meanAbilities": 11.6,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "trump": {
+      "name": "Дональд Трамп",
+      "own": {
+        "showman": {
+          "n": 67,
+          "meanMonths": 35.91,
+          "medianMonths": 37,
+          "p25": 33,
+          "p75": 39,
+          "p90": 42.4,
+          "maxMonths": 47,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 97,
+          "survive36": 55.2,
+          "reelected": 0,
+          "meanScore": 659,
+          "medianScore": 672,
+          "p90Score": 733,
+          "grades": {
+            "S": 0,
+            "A": 22,
+            "B": 45,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 32.8,
+            "B": 67.2,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 58,
+            "coup": 9
+          },
+          "endingsPct": {
+            "coup": 13.4,
+            "revolution": 86.6
+          },
+          "meanAbilities": 7.5,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 67,
+          "meanMonths": 32.25,
+          "medianMonths": 33,
+          "p25": 29,
+          "p75": 36,
+          "p90": 38,
+          "maxMonths": 45,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 92.5,
+          "survive36": 34.3,
+          "reelected": 0,
+          "meanScore": 679,
+          "medianScore": 699,
+          "p90Score": 793,
+          "grades": {
+            "S": 0,
+            "A": 33,
+            "B": 32,
+            "C": 2,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 49.3,
+            "B": 47.8,
+            "C": 3,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 67
+          },
+          "endingsPct": {
+            "revolution": 100
+          },
+          "meanAbilities": 6.7,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 67,
+          "meanMonths": 39.97,
+          "medianMonths": 41,
+          "p25": 37,
+          "p75": 43,
+          "p90": 45,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 86.6,
+          "reelected": 1.5,
+          "meanScore": 740,
+          "medianScore": 736,
+          "p90Score": 823,
+          "grades": {
+            "S": 1,
+            "A": 44,
+            "B": 22,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 1.5,
+            "A": 65.7,
+            "B": 32.8,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 66,
+            "reelection": 1
+          },
+          "endingsPct": {
+            "revolution": 98.5,
+            "reelection": 1.5
+          },
+          "meanAbilities": 8.2,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 67,
+          "meanMonths": 27.99,
+          "medianMonths": 28,
+          "p25": 24,
+          "p75": 32,
+          "p90": 35.4,
+          "maxMonths": 41,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 77.6,
+          "survive36": 10.4,
+          "reelected": 0,
+          "meanScore": 543,
+          "medianScore": 538,
+          "p90Score": 672,
+          "grades": {
+            "S": 0,
+            "A": 4,
+            "B": 54,
+            "C": 9,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 6,
+            "B": 80.6,
+            "C": 13.4,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 67
+          },
+          "endingsPct": {
+            "revolution": 100
+          },
+          "meanAbilities": 5.1,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 67,
+          "meanMonths": 42.79,
+          "medianMonths": 43,
+          "p25": 40,
+          "p75": 45,
+          "p90": 48,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 100,
+          "reelected": 9,
+          "meanScore": 826,
+          "medianScore": 803,
+          "p90Score": 942,
+          "grades": {
+            "S": 6,
+            "A": 54,
+            "B": 7,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 9,
+            "A": 80.6,
+            "B": 10.4,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 61,
+            "reelection": 6
+          },
+          "endingsPct": {
+            "revolution": 91,
+            "reelection": 9
+          },
+          "meanAbilities": 8.7,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "putin": {
+      "name": "Владимир Путин",
+      "own": {
+        "showman": {
+          "n": 67,
+          "meanMonths": 43.3,
+          "medianMonths": 48,
+          "p25": 41,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 97,
+          "survive24": 94,
+          "survive36": 86.6,
+          "reelected": 49.3,
+          "meanScore": 907,
+          "medianScore": 867,
+          "p90Score": 1210,
+          "grades": {
+            "S": 33,
+            "A": 11,
+            "B": 19,
+            "C": 2,
+            "D": 2
+          },
+          "gradesPct": {
+            "S": 49.3,
+            "A": 16.4,
+            "B": 28.4,
+            "C": 3,
+            "D": 3
+          },
+          "endings": {
+            "impeachment": 19,
+            "bankruptcy": 11,
+            "reelection": 33,
+            "revolution": 4
+          },
+          "endingsPct": {
+            "revolution": 6,
+            "impeachment": 28.4,
+            "bankruptcy": 16.4,
+            "reelection": 49.3
+          },
+          "meanAbilities": 14.4,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 67,
+          "meanMonths": 36.84,
+          "medianMonths": 41,
+          "p25": 32,
+          "p75": 45,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 95.5,
+          "survive24": 85.1,
+          "survive36": 68.7,
+          "reelected": 16.4,
+          "meanScore": 732,
+          "medianScore": 718,
+          "p90Score": 1240,
+          "grades": {
+            "S": 11,
+            "A": 28,
+            "B": 19,
+            "C": 7,
+            "D": 2
+          },
+          "gradesPct": {
+            "S": 16.4,
+            "A": 41.8,
+            "B": 28.4,
+            "C": 10.4,
+            "D": 3
+          },
+          "endings": {
+            "revolution": 45,
+            "reelection": 11,
+            "impeachment": 11
+          },
+          "endingsPct": {
+            "revolution": 67.2,
+            "impeachment": 16.4,
+            "reelection": 16.4
+          },
+          "meanAbilities": 12.3,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 67,
+          "meanMonths": 39.67,
+          "medianMonths": 41,
+          "p25": 37,
+          "p75": 44.5,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 98.5,
+          "survive24": 97,
+          "survive36": 80.6,
+          "reelected": 13.4,
+          "meanScore": 707,
+          "medianScore": 656,
+          "p90Score": 1191,
+          "grades": {
+            "S": 9,
+            "A": 17,
+            "B": 39,
+            "C": 1,
+            "D": 1
+          },
+          "gradesPct": {
+            "S": 13.4,
+            "A": 25.4,
+            "B": 58.2,
+            "C": 1.5,
+            "D": 1.5
+          },
+          "endings": {
+            "revolution": 37,
+            "bankruptcy": 16,
+            "reelection": 9,
+            "impeachment": 5
+          },
+          "endingsPct": {
+            "revolution": 55.2,
+            "impeachment": 7.5,
+            "bankruptcy": 23.9,
+            "reelection": 13.4
+          },
+          "meanAbilities": 13.2,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 67,
+          "meanMonths": 25.82,
+          "medianMonths": 26,
+          "p25": 23.5,
+          "p75": 30,
+          "p90": 32,
+          "maxMonths": 41,
+          "survive6": 100,
+          "survive12": 97,
+          "survive24": 74.6,
+          "survive36": 1.5,
+          "reelected": 0,
+          "meanScore": 454,
+          "medianScore": 473,
+          "p90Score": 533,
+          "grades": {
+            "S": 0,
+            "A": 0,
+            "B": 42,
+            "C": 23,
+            "D": 2
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 0,
+            "B": 62.7,
+            "C": 34.3,
+            "D": 3
+          },
+          "endings": {
+            "revolution": 59,
+            "impeachment": 6,
+            "bankruptcy": 2
+          },
+          "endingsPct": {
+            "revolution": 88.1,
+            "impeachment": 9,
+            "bankruptcy": 3
+          },
+          "meanAbilities": 7.2,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 67,
+          "meanMonths": 48.57,
+          "medianMonths": 49,
+          "p25": 49,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 100,
+          "reelected": 91,
+          "meanScore": 1160,
+          "medianScore": 1195,
+          "p90Score": 1236,
+          "grades": {
+            "S": 61,
+            "A": 4,
+            "B": 2,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 91,
+            "A": 6,
+            "B": 3,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 61,
+            "bankruptcy": 6
+          },
+          "endingsPct": {
+            "bankruptcy": 9,
+            "reelection": 91
+          },
+          "meanAbilities": 15.9,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "boss_baby": {
+      "name": "Босс-молокосос",
+      "own": {
+        "showman": {
+          "n": 67,
+          "meanMonths": 36.69,
+          "medianMonths": 38,
+          "p25": 35,
+          "p75": 40.5,
+          "p90": 43,
+          "maxMonths": 47,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 95.5,
+          "survive36": 65.7,
+          "reelected": 0,
+          "meanScore": 733,
+          "medianScore": 735,
+          "p90Score": 838,
+          "grades": {
+            "S": 0,
+            "A": 51,
+            "B": 13,
+            "C": 3,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 76.1,
+            "B": 19.4,
+            "C": 4.5,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 59,
+            "coup": 8
+          },
+          "endingsPct": {
+            "coup": 11.9,
+            "revolution": 88.1
+          },
+          "meanAbilities": 7.6,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 67,
+          "meanMonths": 35.61,
+          "medianMonths": 37,
+          "p25": 33,
+          "p75": 39.5,
+          "p90": 42,
+          "maxMonths": 46,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 95.5,
+          "survive36": 61.2,
+          "reelected": 0,
+          "meanScore": 782,
+          "medianScore": 809,
+          "p90Score": 895,
+          "grades": {
+            "S": 1,
+            "A": 52,
+            "B": 13,
+            "C": 1,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 1.5,
+            "A": 77.6,
+            "B": 19.4,
+            "C": 1.5,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 67
+          },
+          "endingsPct": {
+            "revolution": 100
+          },
+          "meanAbilities": 7.3,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 67,
+          "meanMonths": 43.34,
+          "medianMonths": 43,
+          "p25": 42,
+          "p75": 45.5,
+          "p90": 48,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 97,
+          "reelected": 7.5,
+          "meanScore": 972,
+          "medianScore": 953,
+          "p90Score": 1047,
+          "grades": {
+            "S": 18,
+            "A": 49,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 26.9,
+            "A": 73.1,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 62,
+            "reelection": 5
+          },
+          "endingsPct": {
+            "revolution": 92.5,
+            "reelection": 7.5
+          },
+          "meanAbilities": 8.9,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 67,
+          "meanMonths": 26.96,
+          "medianMonths": 27,
+          "p25": 23,
+          "p75": 31,
+          "p90": 34,
+          "maxMonths": 39,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 70.1,
+          "survive36": 7.5,
+          "reelected": 0,
+          "meanScore": 549,
+          "medianScore": 550,
+          "p90Score": 679,
+          "grades": {
+            "S": 0,
+            "A": 6,
+            "B": 48,
+            "C": 13,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 9,
+            "B": 71.6,
+            "C": 19.4,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 67
+          },
+          "endingsPct": {
+            "revolution": 100
+          },
+          "meanAbilities": 5,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 67,
+          "meanMonths": 45.36,
+          "medianMonths": 46,
+          "p25": 44,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 98.5,
+          "reelected": 29.9,
+          "meanScore": 1036,
+          "medianScore": 929,
+          "p90Score": 1396,
+          "grades": {
+            "S": 21,
+            "A": 45,
+            "B": 1,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 31.3,
+            "A": 67.2,
+            "B": 1.5,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 20,
+            "revolution": 47
+          },
+          "endingsPct": {
+            "revolution": 70.1,
+            "reelection": 29.9
+          },
+          "meanAbilities": 9.3,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "boris": {
+      "name": "Борис Джонсон",
+      "own": {
+        "showman": {
+          "n": 67,
+          "meanMonths": 34.61,
+          "medianMonths": 35,
+          "p25": 32.5,
+          "p75": 37.5,
+          "p90": 41,
+          "maxMonths": 43,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 95.5,
+          "survive36": 47.8,
+          "reelected": 0,
+          "meanScore": 638,
+          "medianScore": 638,
+          "p90Score": 752,
+          "grades": {
+            "S": 0,
+            "A": 16,
+            "B": 48,
+            "C": 3,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 23.9,
+            "B": 71.6,
+            "C": 4.5,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 60,
+            "coup": 6,
+            "impeachment": 1
+          },
+          "endingsPct": {
+            "coup": 9,
+            "revolution": 89.6,
+            "impeachment": 1.5
+          },
+          "meanAbilities": 7.2,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 67,
+          "meanMonths": 37.81,
+          "medianMonths": 38,
+          "p25": 34,
+          "p75": 41.5,
+          "p90": 44.4,
+          "maxMonths": 48,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 64.2,
+          "reelected": 0,
+          "meanScore": 743,
+          "medianScore": 736,
+          "p90Score": 859,
+          "grades": {
+            "S": 0,
+            "A": 45,
+            "B": 22,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 67.2,
+            "B": 32.8,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 65,
+            "impeachment": 1,
+            "coup": 1
+          },
+          "endingsPct": {
+            "coup": 1.5,
+            "revolution": 97,
+            "impeachment": 1.5
+          },
+          "meanAbilities": 7.7,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 67,
+          "meanMonths": 39.75,
+          "medianMonths": 40,
+          "p25": 37,
+          "p75": 43,
+          "p90": 44.4,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 79.1,
+          "reelected": 3,
+          "meanScore": 703,
+          "medianScore": 690,
+          "p90Score": 784,
+          "grades": {
+            "S": 2,
+            "A": 26,
+            "B": 39,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 3,
+            "A": 38.8,
+            "B": 58.2,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 65,
+            "reelection": 2
+          },
+          "endingsPct": {
+            "revolution": 97,
+            "reelection": 3
+          },
+          "meanAbilities": 8.2,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 67,
+          "meanMonths": 33.45,
+          "medianMonths": 34,
+          "p25": 30,
+          "p75": 36,
+          "p90": 39.4,
+          "maxMonths": 44,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 29.9,
+          "reelected": 0,
+          "meanScore": 599,
+          "medianScore": 595,
+          "p90Score": 689,
+          "grades": {
+            "S": 0,
+            "A": 4,
+            "B": 61,
+            "C": 2,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 6,
+            "B": 91,
+            "C": 3,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 67
+          },
+          "endingsPct": {
+            "revolution": 100
+          },
+          "meanAbilities": 6,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 67,
+          "meanMonths": 46.36,
+          "medianMonths": 46,
+          "p25": 44,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 100,
+          "reelected": 40.3,
+          "meanScore": 1002,
+          "medianScore": 871,
+          "p90Score": 1322,
+          "grades": {
+            "S": 28,
+            "A": 37,
+            "B": 2,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 41.8,
+            "A": 55.2,
+            "B": 3,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 40,
+            "reelection": 27
+          },
+          "endingsPct": {
+            "revolution": 59.7,
+            "reelection": 40.3
+          },
+          "meanAbilities": 9.5,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "musk": {
+      "name": "Илон Маск",
+      "own": {
+        "showman": {
+          "n": 67,
+          "meanMonths": 35.97,
+          "medianMonths": 36,
+          "p25": 32,
+          "p75": 40,
+          "p90": 42.4,
+          "maxMonths": 48,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 98.5,
+          "survive36": 59.7,
+          "reelected": 0,
+          "meanScore": 702,
+          "medianScore": 715,
+          "p90Score": 840,
+          "grades": {
+            "S": 0,
+            "A": 39,
+            "B": 28,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 58.2,
+            "B": 41.8,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 48,
+            "impeachment": 11,
+            "coup": 8
+          },
+          "endingsPct": {
+            "coup": 11.9,
+            "revolution": 71.6,
+            "impeachment": 16.4
+          },
+          "meanAbilities": 7.5,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 67,
+          "meanMonths": 31.54,
+          "medianMonths": 32,
+          "p25": 26.5,
+          "p75": 36,
+          "p90": 38.4,
+          "maxMonths": 44,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 88.1,
+          "survive36": 34.3,
+          "reelected": 0,
+          "meanScore": 660,
+          "medianScore": 662,
+          "p90Score": 848,
+          "grades": {
+            "S": 0,
+            "A": 28,
+            "B": 35,
+            "C": 4,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 41.8,
+            "B": 52.2,
+            "C": 6,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 66,
+            "impeachment": 1
+          },
+          "endingsPct": {
+            "revolution": 98.5,
+            "impeachment": 1.5
+          },
+          "meanAbilities": 6.6,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 67,
+          "meanMonths": 36.63,
+          "medianMonths": 36,
+          "p25": 33,
+          "p75": 40,
+          "p90": 43,
+          "maxMonths": 48,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 98.5,
+          "survive36": 62.7,
+          "reelected": 0,
+          "meanScore": 762,
+          "medianScore": 786,
+          "p90Score": 890,
+          "grades": {
+            "S": 1,
+            "A": 45,
+            "B": 21,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 1.5,
+            "A": 67.2,
+            "B": 31.3,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 64,
+            "impeachment": 3
+          },
+          "endingsPct": {
+            "revolution": 95.5,
+            "impeachment": 4.5
+          },
+          "meanAbilities": 7.6,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 67,
+          "meanMonths": 25.4,
+          "medianMonths": 25,
+          "p25": 20.5,
+          "p75": 30.5,
+          "p90": 34,
+          "maxMonths": 40,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 59.7,
+          "survive36": 7.5,
+          "reelected": 0,
+          "meanScore": 509,
+          "medianScore": 517,
+          "p90Score": 656,
+          "grades": {
+            "S": 0,
+            "A": 6,
+            "B": 38,
+            "C": 23,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 9,
+            "B": 56.7,
+            "C": 34.3,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 67
+          },
+          "endingsPct": {
+            "revolution": 100
+          },
+          "meanAbilities": 4.7,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 67,
+          "meanMonths": 43.9,
+          "medianMonths": 44,
+          "p25": 41,
+          "p75": 47.5,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 98.5,
+          "reelected": 11.9,
+          "meanScore": 882,
+          "medianScore": 835,
+          "p90Score": 1212,
+          "grades": {
+            "S": 9,
+            "A": 49,
+            "B": 9,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 13.4,
+            "A": 73.1,
+            "B": 13.4,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 59,
+            "reelection": 8
+          },
+          "endingsPct": {
+            "revolution": 88.1,
+            "reelection": 11.9
+          },
+          "meanAbilities": 9.1,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "kim": {
+      "name": "Ким Чен Ын",
+      "own": {
+        "showman": {
+          "n": 67,
+          "meanMonths": 41.3,
+          "medianMonths": 45,
+          "p25": 38.5,
+          "p75": 48,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 97,
+          "survive24": 95.5,
+          "survive36": 80.6,
+          "reelected": 23.9,
+          "meanScore": 767,
+          "medianScore": 719,
+          "p90Score": 1191,
+          "grades": {
+            "S": 16,
+            "A": 22,
+            "B": 25,
+            "C": 2,
+            "D": 2
+          },
+          "gradesPct": {
+            "S": 23.9,
+            "A": 32.8,
+            "B": 37.3,
+            "C": 3,
+            "D": 3
+          },
+          "endings": {
+            "bankruptcy": 20,
+            "reelection": 16,
+            "impeachment": 16,
+            "revolution": 15
+          },
+          "endingsPct": {
+            "revolution": 22.4,
+            "impeachment": 23.9,
+            "bankruptcy": 29.9,
+            "reelection": 23.9
+          },
+          "meanAbilities": 10.5,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 67,
+          "meanMonths": 29.61,
+          "medianMonths": 29,
+          "p25": 23,
+          "p75": 34,
+          "p90": 41,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 71.6,
+          "survive36": 23.9,
+          "reelected": 1.5,
+          "meanScore": 546,
+          "medianScore": 544,
+          "p90Score": 705,
+          "grades": {
+            "S": 1,
+            "A": 7,
+            "B": 38,
+            "C": 21,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 1.5,
+            "A": 10.4,
+            "B": 56.7,
+            "C": 31.3,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 49,
+            "impeachment": 17,
+            "reelection": 1
+          },
+          "endingsPct": {
+            "revolution": 73.1,
+            "impeachment": 25.4,
+            "reelection": 1.5
+          },
+          "meanAbilities": 7.7,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 67,
+          "meanMonths": 40.96,
+          "medianMonths": 41,
+          "p25": 37,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 98.5,
+          "survive24": 97,
+          "survive36": 86.6,
+          "reelected": 26.9,
+          "meanScore": 770,
+          "medianScore": 664,
+          "p90Score": 1188,
+          "grades": {
+            "S": 18,
+            "A": 9,
+            "B": 38,
+            "C": 1,
+            "D": 1
+          },
+          "gradesPct": {
+            "S": 26.9,
+            "A": 13.4,
+            "B": 56.7,
+            "C": 1.5,
+            "D": 1.5
+          },
+          "endings": {
+            "reelection": 18,
+            "bankruptcy": 47,
+            "impeachment": 2
+          },
+          "endingsPct": {
+            "impeachment": 3,
+            "bankruptcy": 70.1,
+            "reelection": 26.9
+          },
+          "meanAbilities": 10.5,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 67,
+          "meanMonths": 22.42,
+          "medianMonths": 23,
+          "p25": 18,
+          "p75": 28,
+          "p90": 32,
+          "maxMonths": 35,
+          "survive6": 100,
+          "survive12": 95.5,
+          "survive24": 44.8,
+          "survive36": 0,
+          "reelected": 0,
+          "meanScore": 393,
+          "medianScore": 392,
+          "p90Score": 525,
+          "grades": {
+            "S": 0,
+            "A": 0,
+            "B": 20,
+            "C": 44,
+            "D": 3
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 0,
+            "B": 29.9,
+            "C": 65.7,
+            "D": 4.5
+          },
+          "endings": {
+            "revolution": 61,
+            "impeachment": 5,
+            "bankruptcy": 1
+          },
+          "endingsPct": {
+            "revolution": 91,
+            "impeachment": 7.5,
+            "bankruptcy": 1.5
+          },
+          "meanAbilities": 5.1,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 67,
+          "meanMonths": 47.79,
+          "medianMonths": 49,
+          "p25": 48,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 100,
+          "reelected": 68.7,
+          "meanScore": 1049,
+          "medianScore": 1184,
+          "p90Score": 1209,
+          "grades": {
+            "S": 46,
+            "A": 18,
+            "B": 3,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 68.7,
+            "A": 26.9,
+            "B": 4.5,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 46,
+            "revolution": 12,
+            "bankruptcy": 9
+          },
+          "endingsPct": {
+            "revolution": 17.9,
+            "bankruptcy": 13.4,
+            "reelection": 68.7
+          },
+          "meanAbilities": 11.8,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "homer": {
+      "name": "Гомер Симпсон",
+      "own": {
+        "showman": {
+          "n": 67,
+          "meanMonths": 38.79,
+          "medianMonths": 39,
+          "p25": 34,
+          "p75": 43.5,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 95.5,
+          "survive36": 68.7,
+          "reelected": 13.4,
+          "meanScore": 710,
+          "medianScore": 657,
+          "p90Score": 1198,
+          "grades": {
+            "S": 9,
+            "A": 14,
+            "B": 42,
+            "C": 2,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 13.4,
+            "A": 20.9,
+            "B": 62.7,
+            "C": 3,
+            "D": 0
+          },
+          "endings": {
+            "coup": 16,
+            "bankruptcy": 21,
+            "impeachment": 16,
+            "revolution": 5,
+            "reelection": 9
+          },
+          "endingsPct": {
+            "coup": 23.9,
+            "revolution": 7.5,
+            "impeachment": 23.9,
+            "bankruptcy": 31.3,
+            "reelection": 13.4
+          },
+          "meanAbilities": 10,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 67,
+          "meanMonths": 45.06,
+          "medianMonths": 49,
+          "p25": 44.5,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 97,
+          "survive36": 92.5,
+          "reelected": 50.7,
+          "meanScore": 1019,
+          "medianScore": 1192,
+          "p90Score": 1309,
+          "grades": {
+            "S": 34,
+            "A": 27,
+            "B": 4,
+            "C": 2,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 50.7,
+            "A": 40.3,
+            "B": 6,
+            "C": 3,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 34,
+            "revolution": 23,
+            "impeachment": 10
+          },
+          "endingsPct": {
+            "revolution": 34.3,
+            "impeachment": 14.9,
+            "reelection": 50.7
+          },
+          "meanAbilities": 9.1,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 67,
+          "meanMonths": 44.7,
+          "medianMonths": 47,
+          "p25": 41,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 91,
+          "reelected": 41.8,
+          "meanScore": 902,
+          "medianScore": 764,
+          "p90Score": 1212,
+          "grades": {
+            "S": 28,
+            "A": 20,
+            "B": 19,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 41.8,
+            "A": 29.9,
+            "B": 28.4,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "bankruptcy": 39,
+            "reelection": 28
+          },
+          "endingsPct": {
+            "bankruptcy": 58.2,
+            "reelection": 41.8
+          },
+          "meanAbilities": 11.3,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 67,
+          "meanMonths": 37.66,
+          "medianMonths": 39,
+          "p25": 35,
+          "p75": 41,
+          "p90": 45,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 95.5,
+          "survive36": 71.6,
+          "reelected": 1.5,
+          "meanScore": 637,
+          "medianScore": 648,
+          "p90Score": 748,
+          "grades": {
+            "S": 1,
+            "A": 14,
+            "B": 48,
+            "C": 3,
+            "D": 1
+          },
+          "gradesPct": {
+            "S": 1.5,
+            "A": 20.9,
+            "B": 71.6,
+            "C": 4.5,
+            "D": 1.5
+          },
+          "endings": {
+            "revolution": 30,
+            "bankruptcy": 32,
+            "impeachment": 4,
+            "reelection": 1
+          },
+          "endingsPct": {
+            "revolution": 44.8,
+            "impeachment": 6,
+            "bankruptcy": 47.8,
+            "reelection": 1.5
+          },
+          "meanAbilities": 8,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 67,
+          "meanMonths": 47.88,
+          "medianMonths": 49,
+          "p25": 48,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 100,
+          "reelected": 73.1,
+          "meanScore": 1087,
+          "medianScore": 1196,
+          "p90Score": 1242,
+          "grades": {
+            "S": 49,
+            "A": 15,
+            "B": 3,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 73.1,
+            "A": 22.4,
+            "B": 4.5,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 49,
+            "bankruptcy": 17,
+            "revolution": 1
+          },
+          "endingsPct": {
+            "revolution": 1.5,
+            "bankruptcy": 25.4,
+            "reelection": 73.1
+          },
+          "meanAbilities": 11.9,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "mr_bean": {
+      "name": "Мистер Бин",
+      "own": {
+        "showman": {
+          "n": 67,
+          "meanMonths": 40.55,
+          "medianMonths": 43,
+          "p25": 35,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 91,
+          "survive36": 73.1,
+          "reelected": 35.8,
+          "meanScore": 845,
+          "medianScore": 733,
+          "p90Score": 1263,
+          "grades": {
+            "S": 24,
+            "A": 14,
+            "B": 23,
+            "C": 6,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 35.8,
+            "A": 20.9,
+            "B": 34.3,
+            "C": 9,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 24,
+            "impeachment": 16,
+            "coup": 22,
+            "bankruptcy": 5
+          },
+          "endingsPct": {
+            "coup": 32.8,
+            "impeachment": 23.9,
+            "bankruptcy": 7.5,
+            "reelection": 35.8
+          },
+          "meanAbilities": 10.3,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 67,
+          "meanMonths": 44.75,
+          "medianMonths": 49,
+          "p25": 43.5,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 98.5,
+          "survive12": 98.5,
+          "survive24": 97,
+          "survive36": 86.6,
+          "reelected": 70.1,
+          "meanScore": 1124,
+          "medianScore": 1297,
+          "p90Score": 1357,
+          "grades": {
+            "S": 47,
+            "A": 11,
+            "B": 8,
+            "C": 0,
+            "D": 1
+          },
+          "gradesPct": {
+            "S": 70.1,
+            "A": 16.4,
+            "B": 11.9,
+            "C": 0,
+            "D": 1.5
+          },
+          "endings": {
+            "reelection": 47,
+            "impeachment": 12,
+            "revolution": 8
+          },
+          "endingsPct": {
+            "revolution": 11.9,
+            "impeachment": 17.9,
+            "reelection": 70.1
+          },
+          "meanAbilities": 11.1,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 67,
+          "meanMonths": 47.18,
+          "medianMonths": 49,
+          "p25": 48.5,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 98.5,
+          "survive24": 98.5,
+          "survive36": 97,
+          "reelected": 74.6,
+          "meanScore": 1067,
+          "medianScore": 1189,
+          "p90Score": 1209,
+          "grades": {
+            "S": 50,
+            "A": 10,
+            "B": 6,
+            "C": 0,
+            "D": 1
+          },
+          "gradesPct": {
+            "S": 74.6,
+            "A": 14.9,
+            "B": 9,
+            "C": 0,
+            "D": 1.5
+          },
+          "endings": {
+            "reelection": 50,
+            "bankruptcy": 16,
+            "impeachment": 1
+          },
+          "endingsPct": {
+            "impeachment": 1.5,
+            "bankruptcy": 23.9,
+            "reelection": 74.6
+          },
+          "meanAbilities": 11.7,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 67,
+          "meanMonths": 34.69,
+          "medianMonths": 36,
+          "p25": 26.5,
+          "p75": 40,
+          "p90": 48.4,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 88.1,
+          "survive36": 55.2,
+          "reelected": 10.4,
+          "meanScore": 645,
+          "medianScore": 628,
+          "p90Score": 983,
+          "grades": {
+            "S": 7,
+            "A": 7,
+            "B": 43,
+            "C": 10,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 10.4,
+            "A": 10.4,
+            "B": 64.2,
+            "C": 14.9,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 55,
+            "reelection": 7,
+            "impeachment": 3,
+            "bankruptcy": 2
+          },
+          "endingsPct": {
+            "revolution": 82.1,
+            "impeachment": 4.5,
+            "bankruptcy": 3,
+            "reelection": 10.4
+          },
+          "meanAbilities": 7.5,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 67,
+          "meanMonths": 48.93,
+          "medianMonths": 49,
+          "p25": 49,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 100,
+          "reelected": 98.5,
+          "meanScore": 1223,
+          "medianScore": 1215,
+          "p90Score": 1299,
+          "grades": {
+            "S": 66,
+            "A": 1,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 98.5,
+            "A": 1.5,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 66,
+            "bankruptcy": 1
+          },
+          "endingsPct": {
+            "bankruptcy": 1.5,
+            "reelection": 98.5
+          },
+          "meanAbilities": 12,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "shrek": {
+      "name": "Шрек",
+      "own": {
+        "showman": {
+          "n": 67,
+          "meanMonths": 29.12,
+          "medianMonths": 34,
+          "p25": 8.5,
+          "p75": 47.5,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 74.6,
+          "survive12": 74.6,
+          "survive24": 67.2,
+          "survive36": 46.3,
+          "reelected": 23.9,
+          "meanScore": 694,
+          "medianScore": 667,
+          "p90Score": 1366,
+          "grades": {
+            "S": 16,
+            "A": 17,
+            "B": 14,
+            "C": 3,
+            "D": 17
+          },
+          "gradesPct": {
+            "S": 23.9,
+            "A": 25.4,
+            "B": 20.9,
+            "C": 4.5,
+            "D": 25.4
+          },
+          "endings": {
+            "impeachment": 34,
+            "reelection": 16,
+            "coup": 17
+          },
+          "endingsPct": {
+            "coup": 25.4,
+            "impeachment": 50.7,
+            "reelection": 23.9
+          },
+          "meanAbilities": 7.5,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 67,
+          "meanMonths": 25.49,
+          "medianMonths": 20,
+          "p25": 8.5,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 79.1,
+          "survive12": 70.1,
+          "survive24": 44.8,
+          "survive36": 35.8,
+          "reelected": 26.9,
+          "meanScore": 665,
+          "medianScore": 461,
+          "p90Score": 1417,
+          "grades": {
+            "S": 19,
+            "A": 8,
+            "B": 7,
+            "C": 14,
+            "D": 19
+          },
+          "gradesPct": {
+            "S": 28.4,
+            "A": 11.9,
+            "B": 10.4,
+            "C": 20.9,
+            "D": 28.4
+          },
+          "endings": {
+            "impeachment": 49,
+            "reelection": 18
+          },
+          "endingsPct": {
+            "impeachment": 73.1,
+            "reelection": 26.9
+          },
+          "meanAbilities": 6.6,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 67,
+          "meanMonths": 38.22,
+          "medianMonths": 49,
+          "p25": 49,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 80.6,
+          "survive12": 77.6,
+          "survive24": 76.1,
+          "survive36": 76.1,
+          "reelected": 76.1,
+          "meanScore": 1085,
+          "medianScore": 1366,
+          "p90Score": 1426,
+          "grades": {
+            "S": 51,
+            "A": 0,
+            "B": 0,
+            "C": 1,
+            "D": 15
+          },
+          "gradesPct": {
+            "S": 76.1,
+            "A": 0,
+            "B": 0,
+            "C": 1.5,
+            "D": 22.4
+          },
+          "endings": {
+            "reelection": 51,
+            "impeachment": 16
+          },
+          "endingsPct": {
+            "impeachment": 23.9,
+            "reelection": 76.1
+          },
+          "meanAbilities": 9.5,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 67,
+          "meanMonths": 36.19,
+          "medianMonths": 44,
+          "p25": 29,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 85.1,
+          "survive12": 82.1,
+          "survive24": 77.6,
+          "survive36": 70.1,
+          "reelected": 38.8,
+          "meanScore": 835,
+          "medianScore": 839,
+          "p90Score": 1310,
+          "grades": {
+            "S": 26,
+            "A": 21,
+            "B": 4,
+            "C": 4,
+            "D": 12
+          },
+          "gradesPct": {
+            "S": 38.8,
+            "A": 31.3,
+            "B": 6,
+            "C": 6,
+            "D": 17.9
+          },
+          "endings": {
+            "reelection": 26,
+            "revolution": 24,
+            "impeachment": 17
+          },
+          "endingsPct": {
+            "revolution": 35.8,
+            "impeachment": 25.4,
+            "reelection": 38.8
+          },
+          "meanAbilities": 7.9,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 67,
+          "meanMonths": 49,
+          "medianMonths": 49,
+          "p25": 49,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 100,
+          "reelected": 100,
+          "meanScore": 1361,
+          "medianScore": 1356,
+          "p90Score": 1418,
+          "grades": {
+            "S": 67,
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 100,
+            "A": 0,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 67
+          },
+          "endingsPct": {
+            "reelection": 100
+          },
+          "meanAbilities": 12,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "vader": {
+      "name": "Дарт Вейдер",
+      "own": {
+        "showman": {
+          "n": 66,
+          "meanMonths": 24.14,
+          "medianMonths": 27,
+          "p25": 11,
+          "p75": 34,
+          "p90": 38,
+          "maxMonths": 43,
+          "survive6": 97,
+          "survive12": 71.2,
+          "survive24": 57.6,
+          "survive36": 18.2,
+          "reelected": 0,
+          "meanScore": 427,
+          "medianScore": 469,
+          "p90Score": 625,
+          "grades": {
+            "S": 0,
+            "A": 2,
+            "B": 36,
+            "C": 10,
+            "D": 18
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 3,
+            "B": 54.5,
+            "C": 15.2,
+            "D": 27.3
+          },
+          "endings": {
+            "impeachment": 38,
+            "revolution": 25,
+            "bankruptcy": 3
+          },
+          "endingsPct": {
+            "revolution": 37.9,
+            "impeachment": 57.6,
+            "bankruptcy": 4.5
+          },
+          "meanAbilities": 5.3,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 66,
+          "meanMonths": 26.03,
+          "medianMonths": 29,
+          "p25": 20,
+          "p75": 32,
+          "p90": 37,
+          "maxMonths": 42,
+          "survive6": 100,
+          "survive12": 90.9,
+          "survive24": 66.7,
+          "survive36": 16.7,
+          "reelected": 0,
+          "meanScore": 497,
+          "medianScore": 537,
+          "p90Score": 672,
+          "grades": {
+            "S": 0,
+            "A": 4,
+            "B": 39,
+            "C": 18,
+            "D": 5
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 6.1,
+            "B": 59.1,
+            "C": 27.3,
+            "D": 7.6
+          },
+          "endings": {
+            "revolution": 38,
+            "impeachment": 28
+          },
+          "endingsPct": {
+            "revolution": 57.6,
+            "impeachment": 42.4
+          },
+          "meanAbilities": 2.6,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 66,
+          "meanMonths": 30.18,
+          "medianMonths": 31.5,
+          "p25": 26.3,
+          "p75": 37,
+          "p90": 39,
+          "maxMonths": 45,
+          "survive6": 100,
+          "survive12": 90.9,
+          "survive24": 80.3,
+          "survive36": 36.4,
+          "reelected": 0,
+          "meanScore": 508,
+          "medianScore": 542,
+          "p90Score": 642,
+          "grades": {
+            "S": 0,
+            "A": 1,
+            "B": 48,
+            "C": 11,
+            "D": 6
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 1.5,
+            "B": 72.7,
+            "C": 16.7,
+            "D": 9.1
+          },
+          "endings": {
+            "revolution": 46,
+            "impeachment": 17,
+            "bankruptcy": 3
+          },
+          "endingsPct": {
+            "revolution": 69.7,
+            "impeachment": 25.8,
+            "bankruptcy": 4.5
+          },
+          "meanAbilities": 6.5,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 66,
+          "meanMonths": 16.36,
+          "medianMonths": 17,
+          "p25": 12,
+          "p75": 19,
+          "p90": 23,
+          "maxMonths": 26,
+          "survive6": 100,
+          "survive12": 83.3,
+          "survive24": 7.6,
+          "survive36": 0,
+          "reelected": 0,
+          "meanScore": 318,
+          "medianScore": 319,
+          "p90Score": 408,
+          "grades": {
+            "S": 0,
+            "A": 0,
+            "B": 3,
+            "C": 50,
+            "D": 13
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 0,
+            "B": 4.5,
+            "C": 75.8,
+            "D": 19.7
+          },
+          "endings": {
+            "revolution": 57,
+            "impeachment": 9
+          },
+          "endingsPct": {
+            "revolution": 86.4,
+            "impeachment": 13.6
+          },
+          "meanAbilities": 3.2,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 66,
+          "meanMonths": 38.06,
+          "medianMonths": 39,
+          "p25": 36,
+          "p75": 41,
+          "p90": 43,
+          "maxMonths": 46,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 98.5,
+          "survive36": 78.8,
+          "reelected": 0,
+          "meanScore": 639,
+          "medianScore": 652,
+          "p90Score": 712,
+          "grades": {
+            "S": 0,
+            "A": 9,
+            "B": 56,
+            "C": 1,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 13.6,
+            "B": 84.8,
+            "C": 1.5,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 60,
+            "impeachment": 5,
+            "bankruptcy": 1
+          },
+          "endingsPct": {
+            "revolution": 90.9,
+            "impeachment": 7.6,
+            "bankruptcy": 1.5
+          },
+          "meanAbilities": 7.8,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "napoleon": {
+      "name": "Наполеон",
+      "own": {
+        "showman": {
+          "n": 66,
+          "meanMonths": 45.92,
+          "medianMonths": 48.5,
+          "p25": 44,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 93.9,
+          "reelected": 50,
+          "meanScore": 1003,
+          "medianScore": 1053,
+          "p90Score": 1288,
+          "grades": {
+            "S": 33,
+            "A": 28,
+            "B": 5,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 50,
+            "A": 42.4,
+            "B": 7.6,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 33,
+            "bankruptcy": 1,
+            "revolution": 21,
+            "coup": 11
+          },
+          "endingsPct": {
+            "coup": 16.7,
+            "revolution": 31.8,
+            "bankruptcy": 1.5,
+            "reelection": 50
+          },
+          "meanAbilities": 9.4,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 66,
+          "meanMonths": 38.02,
+          "medianMonths": 38,
+          "p25": 34,
+          "p75": 44,
+          "p90": 48.5,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 97,
+          "survive36": 65.2,
+          "reelected": 10.6,
+          "meanScore": 765,
+          "medianScore": 732,
+          "p90Score": 1068,
+          "grades": {
+            "S": 7,
+            "A": 34,
+            "B": 23,
+            "C": 2,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 10.6,
+            "A": 51.5,
+            "B": 34.8,
+            "C": 3,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 7,
+            "revolution": 53,
+            "impeachment": 6
+          },
+          "endingsPct": {
+            "revolution": 80.3,
+            "impeachment": 9.1,
+            "reelection": 10.6
+          },
+          "meanAbilities": 7.8,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 66,
+          "meanMonths": 41.38,
+          "medianMonths": 46.5,
+          "p25": 37,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 87.9,
+          "survive36": 80.3,
+          "reelected": 40.9,
+          "meanScore": 864,
+          "medianScore": 786,
+          "p90Score": 1247,
+          "grades": {
+            "S": 27,
+            "A": 18,
+            "B": 11,
+            "C": 10,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 40.9,
+            "A": 27.3,
+            "B": 16.7,
+            "C": 15.2,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 27,
+            "impeachment": 14,
+            "revolution": 24,
+            "bankruptcy": 1
+          },
+          "endingsPct": {
+            "revolution": 36.4,
+            "impeachment": 21.2,
+            "bankruptcy": 1.5,
+            "reelection": 40.9
+          },
+          "meanAbilities": 8.6,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 66,
+          "meanMonths": 25.44,
+          "medianMonths": 25,
+          "p25": 21,
+          "p75": 28.8,
+          "p90": 33.5,
+          "maxMonths": 45,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 62.1,
+          "survive36": 6.1,
+          "reelected": 0,
+          "meanScore": 459,
+          "medianScore": 453,
+          "p90Score": 576,
+          "grades": {
+            "S": 0,
+            "A": 2,
+            "B": 32,
+            "C": 32,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 3,
+            "B": 48.5,
+            "C": 48.5,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 66
+          },
+          "endingsPct": {
+            "revolution": 100
+          },
+          "meanAbilities": 4.7,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 66,
+          "meanMonths": 48.95,
+          "medianMonths": 49,
+          "p25": 49,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 100,
+          "reelected": 98.5,
+          "meanScore": 1250,
+          "medianScore": 1255,
+          "p90Score": 1307,
+          "grades": {
+            "S": 65,
+            "A": 1,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 98.5,
+            "A": 1.5,
+            "B": 0,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 65,
+            "revolution": 1
+          },
+          "endingsPct": {
+            "revolution": 1.5,
+            "reelection": 98.5
+          },
+          "meanAbilities": 10,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "general_divan": {
+      "name": "Генерал Диван",
+      "own": {
+        "showman": {
+          "n": 66,
+          "meanMonths": 36.06,
+          "medianMonths": 36,
+          "p25": 31.3,
+          "p75": 39,
+          "p90": 45.5,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 95.5,
+          "survive36": 59.1,
+          "reelected": 1.5,
+          "meanScore": 629,
+          "medianScore": 626,
+          "p90Score": 738,
+          "grades": {
+            "S": 1,
+            "A": 13,
+            "B": 48,
+            "C": 4,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 1.5,
+            "A": 19.7,
+            "B": 72.7,
+            "C": 6.1,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 55,
+            "impeachment": 8,
+            "reelection": 1,
+            "bankruptcy": 2
+          },
+          "endingsPct": {
+            "revolution": 83.3,
+            "impeachment": 12.1,
+            "bankruptcy": 3,
+            "reelection": 1.5
+          },
+          "meanAbilities": 12.1,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 66,
+          "meanMonths": 30.11,
+          "medianMonths": 31.5,
+          "p25": 24.3,
+          "p75": 36,
+          "p90": 38.5,
+          "maxMonths": 43,
+          "survive6": 100,
+          "survive12": 97,
+          "survive24": 78.8,
+          "survive36": 28.8,
+          "reelected": 0,
+          "meanScore": 574,
+          "medianScore": 596,
+          "p90Score": 719,
+          "grades": {
+            "S": 0,
+            "A": 13,
+            "B": 40,
+            "C": 11,
+            "D": 2
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 19.7,
+            "B": 60.6,
+            "C": 16.7,
+            "D": 3
+          },
+          "endings": {
+            "revolution": 57,
+            "impeachment": 9
+          },
+          "endingsPct": {
+            "revolution": 86.4,
+            "impeachment": 13.6
+          },
+          "meanAbilities": 10.2,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 66,
+          "meanMonths": 40.45,
+          "medianMonths": 40,
+          "p25": 37,
+          "p75": 44.8,
+          "p90": 48.5,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 98.5,
+          "survive36": 81.8,
+          "reelected": 10.6,
+          "meanScore": 707,
+          "medianScore": 664,
+          "p90Score": 983,
+          "grades": {
+            "S": 7,
+            "A": 15,
+            "B": 43,
+            "C": 1,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 10.6,
+            "A": 22.7,
+            "B": 65.2,
+            "C": 1.5,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 48,
+            "bankruptcy": 11,
+            "reelection": 7
+          },
+          "endingsPct": {
+            "revolution": 72.7,
+            "bankruptcy": 16.7,
+            "reelection": 10.6
+          },
+          "meanAbilities": 13.6,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 66,
+          "meanMonths": 25.26,
+          "medianMonths": 25,
+          "p25": 22,
+          "p75": 29.8,
+          "p90": 31.5,
+          "maxMonths": 39,
+          "survive6": 100,
+          "survive12": 98.5,
+          "survive24": 66.7,
+          "survive36": 4.5,
+          "reelected": 0,
+          "meanScore": 459,
+          "medianScore": 458,
+          "p90Score": 563,
+          "grades": {
+            "S": 0,
+            "A": 0,
+            "B": 38,
+            "C": 27,
+            "D": 1
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 0,
+            "B": 57.6,
+            "C": 40.9,
+            "D": 1.5
+          },
+          "endings": {
+            "revolution": 64,
+            "impeachment": 1,
+            "bankruptcy": 1
+          },
+          "endingsPct": {
+            "revolution": 97,
+            "impeachment": 1.5,
+            "bankruptcy": 1.5
+          },
+          "meanAbilities": 7,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 66,
+          "meanMonths": 42.59,
+          "medianMonths": 43.5,
+          "p25": 38.3,
+          "p75": 48,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 89.4,
+          "reelected": 21.2,
+          "meanScore": 814,
+          "medianScore": 740,
+          "p90Score": 1212,
+          "grades": {
+            "S": 14,
+            "A": 29,
+            "B": 23,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 21.2,
+            "A": 43.9,
+            "B": 34.8,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 51,
+            "reelection": 14,
+            "bankruptcy": 1
+          },
+          "endingsPct": {
+            "revolution": 77.3,
+            "bankruptcy": 1.5,
+            "reelection": 21.2
+          },
+          "meanAbilities": 14.2,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "king_pelmeni": {
+      "name": "Король Пельменей",
+      "own": {
+        "showman": {
+          "n": 66,
+          "meanMonths": 37.02,
+          "medianMonths": 37.5,
+          "p25": 32.3,
+          "p75": 42,
+          "p90": 47,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 97,
+          "survive36": 60.6,
+          "reelected": 9.1,
+          "meanScore": 633,
+          "medianScore": 602,
+          "p90Score": 745,
+          "grades": {
+            "S": 6,
+            "A": 8,
+            "B": 43,
+            "C": 9,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 9.1,
+            "A": 12.1,
+            "B": 65.2,
+            "C": 13.6,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 4,
+            "bankruptcy": 36,
+            "coup": 10,
+            "impeachment": 10,
+            "reelection": 6
+          },
+          "endingsPct": {
+            "coup": 15.2,
+            "revolution": 6.1,
+            "impeachment": 15.2,
+            "bankruptcy": 54.5,
+            "reelection": 9.1
+          },
+          "meanAbilities": 9.5,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 66,
+          "meanMonths": 45.27,
+          "medianMonths": 48,
+          "p25": 44,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 97,
+          "survive36": 93.9,
+          "reelected": 47,
+          "meanScore": 984,
+          "medianScore": 852,
+          "p90Score": 1280,
+          "grades": {
+            "S": 31,
+            "A": 30,
+            "B": 3,
+            "C": 2,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 47,
+            "A": 45.5,
+            "B": 4.5,
+            "C": 3,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 31,
+            "revolution": 29,
+            "impeachment": 6
+          },
+          "endingsPct": {
+            "revolution": 43.9,
+            "impeachment": 9.1,
+            "reelection": 47
+          },
+          "meanAbilities": 8.6,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 66,
+          "meanMonths": 37.62,
+          "medianMonths": 37,
+          "p25": 33,
+          "p75": 41,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 60.6,
+          "reelected": 12.1,
+          "meanScore": 651,
+          "medianScore": 594,
+          "p90Score": 1170,
+          "grades": {
+            "S": 8,
+            "A": 6,
+            "B": 48,
+            "C": 4,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 12.1,
+            "A": 9.1,
+            "B": 72.7,
+            "C": 6.1,
+            "D": 0
+          },
+          "endings": {
+            "bankruptcy": 57,
+            "reelection": 8,
+            "revolution": 1
+          },
+          "endingsPct": {
+            "revolution": 1.5,
+            "bankruptcy": 86.4,
+            "reelection": 12.1
+          },
+          "meanAbilities": 9.7,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 66,
+          "meanMonths": 35.89,
+          "medianMonths": 37,
+          "p25": 31,
+          "p75": 42,
+          "p90": 44,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 95.5,
+          "survive36": 56.1,
+          "reelected": 3,
+          "meanScore": 596,
+          "medianScore": 603,
+          "p90Score": 711,
+          "grades": {
+            "S": 2,
+            "A": 9,
+            "B": 48,
+            "C": 7,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 3,
+            "A": 13.6,
+            "B": 72.7,
+            "C": 10.6,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 16,
+            "bankruptcy": 47,
+            "reelection": 2,
+            "impeachment": 1
+          },
+          "endingsPct": {
+            "revolution": 24.2,
+            "impeachment": 1.5,
+            "bankruptcy": 71.2,
+            "reelection": 3
+          },
+          "meanAbilities": 7.8,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 66,
+          "meanMonths": 44.45,
+          "medianMonths": 45,
+          "p25": 41,
+          "p75": 49,
+          "p90": 49,
+          "maxMonths": 49,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 100,
+          "survive36": 90.9,
+          "reelected": 36.4,
+          "meanScore": 862,
+          "medianScore": 728,
+          "p90Score": 1193,
+          "grades": {
+            "S": 24,
+            "A": 22,
+            "B": 20,
+            "C": 0,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 36.4,
+            "A": 33.3,
+            "B": 30.3,
+            "C": 0,
+            "D": 0
+          },
+          "endings": {
+            "reelection": 24,
+            "bankruptcy": 41,
+            "revolution": 1
+          },
+          "endingsPct": {
+            "revolution": 1.5,
+            "bankruptcy": 62.1,
+            "reelection": 36.4
+          },
+          "meanAbilities": 11.2,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    },
+    "professor_chaos": {
+      "name": "Профессор Хаос",
+      "own": {
+        "showman": {
+          "n": 66,
+          "meanMonths": 25.68,
+          "medianMonths": 26,
+          "p25": 21,
+          "p75": 29,
+          "p90": 34,
+          "maxMonths": 39,
+          "survive6": 100,
+          "survive12": 98.5,
+          "survive24": 68.2,
+          "survive36": 3,
+          "reelected": 0,
+          "meanScore": 563,
+          "medianScore": 559,
+          "p90Score": 746,
+          "grades": {
+            "S": 0,
+            "A": 14,
+            "B": 36,
+            "C": 15,
+            "D": 1
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 21.2,
+            "B": 54.5,
+            "C": 22.7,
+            "D": 1.5
+          },
+          "endings": {
+            "revolution": 61,
+            "coup": 1,
+            "impeachment": 4
+          },
+          "endingsPct": {
+            "coup": 1.5,
+            "revolution": 92.4,
+            "impeachment": 6.1
+          },
+          "meanAbilities": 6.8,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "technocrat": {
+          "n": 66,
+          "meanMonths": 23.64,
+          "medianMonths": 25,
+          "p25": 20.3,
+          "p75": 27,
+          "p90": 30.5,
+          "maxMonths": 38,
+          "survive6": 100,
+          "survive12": 95.5,
+          "survive24": 56.1,
+          "survive36": 3,
+          "reelected": 0,
+          "meanScore": 546,
+          "medianScore": 573,
+          "p90Score": 735,
+          "grades": {
+            "S": 0,
+            "A": 9,
+            "B": 37,
+            "C": 19,
+            "D": 1
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 13.6,
+            "B": 56.1,
+            "C": 28.8,
+            "D": 1.5
+          },
+          "endings": {
+            "revolution": 57,
+            "impeachment": 9
+          },
+          "endingsPct": {
+            "revolution": 86.4,
+            "impeachment": 13.6
+          },
+          "meanAbilities": 6.3,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "careerist": {
+          "n": 66,
+          "meanMonths": 30.18,
+          "medianMonths": 30,
+          "p25": 27,
+          "p75": 34,
+          "p90": 37,
+          "maxMonths": 41,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 92.4,
+          "survive36": 16.7,
+          "reelected": 0,
+          "meanScore": 697,
+          "medianScore": 692,
+          "p90Score": 867,
+          "grades": {
+            "S": 0,
+            "A": 32,
+            "B": 33,
+            "C": 1,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 48.5,
+            "B": 50,
+            "C": 1.5,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 65,
+            "impeachment": 1
+          },
+          "endingsPct": {
+            "revolution": 98.5,
+            "impeachment": 1.5
+          },
+          "meanAbilities": 7.9,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      },
+      "base": {
+        "random": {
+          "n": 66,
+          "meanMonths": 23.14,
+          "medianMonths": 24,
+          "p25": 20,
+          "p75": 27,
+          "p90": 28,
+          "maxMonths": 33,
+          "survive6": 100,
+          "survive12": 98.5,
+          "survive24": 54.5,
+          "survive36": 0,
+          "reelected": 0,
+          "meanScore": 512,
+          "medianScore": 531,
+          "p90Score": 624,
+          "grades": {
+            "S": 0,
+            "A": 2,
+            "B": 46,
+            "C": 18,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 0,
+            "A": 3,
+            "B": 69.7,
+            "C": 27.3,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 65,
+            "impeachment": 1
+          },
+          "endingsPct": {
+            "revolution": 98.5,
+            "impeachment": 1.5
+          },
+          "meanAbilities": 5.3,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        },
+        "survivor": {
+          "n": 66,
+          "meanMonths": 32.5,
+          "medianMonths": 33,
+          "p25": 29,
+          "p75": 37,
+          "p90": 39.5,
+          "maxMonths": 47,
+          "survive6": 100,
+          "survive12": 100,
+          "survive24": 92.4,
+          "survive36": 33.3,
+          "reelected": 0,
+          "meanScore": 703,
+          "medianScore": 707,
+          "p90Score": 885,
+          "grades": {
+            "S": 1,
+            "A": 33,
+            "B": 27,
+            "C": 5,
+            "D": 0
+          },
+          "gradesPct": {
+            "S": 1.5,
+            "A": 50,
+            "B": 40.9,
+            "C": 7.6,
+            "D": 0
+          },
+          "endings": {
+            "revolution": 66
+          },
+          "endingsPct": {
+            "revolution": 100
+          },
+          "meanAbilities": 8.6,
+          "ambitionShare": 0,
+          "ambitionMedianMonths": 0,
+          "ambitionEarly6": 0
+        }
+      }
+    }
+  },
+  "pairedVs": {
+    "showman": {
+      "random": {
+        "n": 1000,
+        "betterPct": 70.5,
+        "equalPct": 4.1,
+        "worsePct": 25.4,
+        "meanDeltaMonths": 7.12,
+        "meanDeltaScore": 161,
+        "extraReelections": 128
+      },
+      "survivor": {
+        "n": 1000,
+        "betterPct": 5.2,
+        "equalPct": 15.1,
+        "worsePct": 79.7,
+        "meanDeltaMonths": -8.88,
+        "meanDeltaScore": -293,
+        "extraReelections": 13
+      }
+    },
+    "technocrat": {
+      "random": {
+        "n": 1000,
+        "betterPct": 72.8,
+        "equalPct": 3.6,
+        "worsePct": 23.6,
+        "meanDeltaMonths": 5.97,
+        "meanDeltaScore": 200,
+        "extraReelections": 139
+      },
+      "survivor": {
+        "n": 1000,
+        "betterPct": 8.4,
+        "equalPct": 13.1,
+        "worsePct": 78.5,
+        "meanDeltaMonths": -10.04,
+        "meanDeltaScore": -253,
+        "extraReelections": 32
+      }
+    },
+    "careerist": {
+      "random": {
+        "n": 1000,
+        "betterPct": 83.7,
+        "equalPct": 4.6,
+        "worsePct": 11.7,
+        "meanDeltaMonths": 10.81,
+        "meanDeltaScore": 264,
+        "extraReelections": 201
+      },
+      "survivor": {
+        "n": 1000,
+        "betterPct": 12.8,
+        "equalPct": 24,
+        "worsePct": 63.2,
+        "meanDeltaMonths": -5.2,
+        "meanDeltaScore": -190,
+        "extraReelections": 30
+      }
+    }
+  },
+  "pairedBase": {
+    "populist": {
+      "random": {
+        "n": 1000,
+        "betterPct": 84.8,
+        "equalPct": 4.3,
+        "worsePct": 10.9,
+        "meanDeltaMonths": 12.4,
+        "meanDeltaScore": 374,
+        "extraReelections": 356
+      },
+      "survivor": {
+        "n": 1000,
+        "betterPct": 21,
+        "equalPct": 36,
+        "worsePct": 43,
+        "meanDeltaMonths": -3.61,
+        "meanDeltaScore": -80,
+        "extraReelections": 71
+      }
+    },
+    "hardliner": {
+      "random": {
+        "n": 1000,
+        "betterPct": 24,
+        "equalPct": 5.3,
+        "worsePct": 70.7,
+        "meanDeltaMonths": -4.86,
+        "meanDeltaScore": -120,
+        "extraReelections": 6
+      },
+      "survivor": {
+        "n": 1000,
+        "betterPct": 0.3,
+        "equalPct": 1.3,
+        "worsePct": 98.4,
+        "meanDeltaMonths": -20.87,
+        "meanDeltaScore": -573,
+        "extraReelections": 0
+      }
+    },
+    "economist": {
+      "random": {
+        "n": 1000,
+        "betterPct": 18.6,
+        "equalPct": 4.1,
+        "worsePct": 77.3,
+        "meanDeltaMonths": -6.93,
+        "meanDeltaScore": -41,
+        "extraReelections": 0
+      },
+      "survivor": {
+        "n": 1000,
+        "betterPct": 0.5,
+        "equalPct": 0.1,
+        "worsePct": 99.4,
+        "meanDeltaMonths": -22.94,
+        "meanDeltaScore": -494,
+        "extraReelections": 0
+      }
+    },
+    "oligarch": {
+      "random": {
+        "n": 1000,
+        "betterPct": 21.6,
+        "equalPct": 2.9,
+        "worsePct": 75.5,
+        "meanDeltaMonths": -5.34,
+        "meanDeltaScore": -19,
+        "extraReelections": 1
+      },
+      "survivor": {
+        "n": 1000,
+        "betterPct": 0.5,
+        "equalPct": 0.2,
+        "worsePct": 99.3,
+        "meanDeltaMonths": -21.35,
+        "meanDeltaScore": -472,
+        "extraReelections": 0
+      }
+    },
+    "balanced": {
+      "random": {
+        "n": 1000,
+        "betterPct": 88.9,
+        "equalPct": 4.6,
+        "worsePct": 6.5,
+        "meanDeltaMonths": 12.15,
+        "meanDeltaScore": 408,
+        "extraReelections": 301
+      },
+      "survivor": {
+        "n": 1000,
+        "betterPct": 16.8,
+        "equalPct": 29.6,
+        "worsePct": 53.6,
+        "meanDeltaMonths": -3.86,
+        "meanDeltaScore": -46,
+        "extraReelections": 82
+      }
+    },
+    "survivor": {
+      "random": {
+        "n": 1000,
+        "betterPct": 94.2,
+        "equalPct": 4.1,
+        "worsePct": 1.7,
+        "meanDeltaMonths": 16.01,
+        "meanDeltaScore": 453,
+        "extraReelections": 449
+      },
+      "survivor": {
+        "n": 1000,
+        "betterPct": 0,
+        "equalPct": 100,
+        "worsePct": 0,
+        "meanDeltaMonths": 0,
+        "meanDeltaScore": 0,
+        "extraReelections": 0
+      }
+    },
+    "gambler": {
+      "random": {
+        "n": 1000,
+        "betterPct": 25.4,
+        "equalPct": 6,
+        "worsePct": 68.6,
+        "meanDeltaMonths": -4.85,
+        "meanDeltaScore": -24,
+        "extraReelections": 4
+      },
+      "survivor": {
+        "n": 1000,
+        "betterPct": 1,
+        "equalPct": 0.7,
+        "worsePct": 98.3,
+        "meanDeltaMonths": -20.86,
+        "meanDeltaScore": -478,
+        "extraReelections": 0
+      }
+    }
+  },
+  "finalStats": {
+    "showman": {
+      "popularity": 52,
+      "stability": 20.9,
+      "economy": 54.7,
+      "army": 38.8,
+      "services": 41.7,
+      "oligarchs": 31.2,
+      "bureaucracy": 32.4,
+      "media": 81.4,
+      "reputation": 67.9,
+      "inflation": 17.2,
+      "corruption": 36,
+      "usa": 51.7,
+      "china": 45.7,
+      "eu": 46,
+      "treasury": 631,
+      "wealth": 35
+    },
+    "technocrat": {
+      "popularity": 18,
+      "stability": 24.5,
+      "economy": 77.1,
+      "army": 48.7,
+      "services": 68.2,
+      "oligarchs": 48.1,
+      "bureaucracy": 66.8,
+      "media": 52.4,
+      "reputation": 54.3,
+      "inflation": 5.6,
+      "corruption": 28.1,
+      "usa": 53.6,
+      "china": 53.1,
+      "eu": 49.6,
+      "treasury": 1270.5,
+      "wealth": 32.2
+    },
+    "careerist": {
+      "popularity": 38.4,
+      "stability": 24.9,
+      "economy": 61.5,
+      "army": 63.3,
+      "services": 50.1,
+      "oligarchs": 49.2,
+      "bureaucracy": 42.6,
+      "media": 69.3,
+      "reputation": 43.5,
+      "inflation": 16,
+      "corruption": 39.8,
+      "usa": 47.6,
+      "china": 50.4,
+      "eu": 41.4,
+      "treasury": 611.4,
+      "wealth": 39.8
+    },
+    "random": {
+      "popularity": 10.5,
+      "stability": 35.4,
+      "economy": 58.4,
+      "army": 60.4,
+      "services": 57.6,
+      "oligarchs": 58.3,
+      "bureaucracy": 54.1,
+      "media": 56.7,
+      "reputation": 50,
+      "inflation": 12.9,
+      "corruption": 51,
+      "usa": 52.9,
+      "china": 48.8,
+      "eu": 47.8,
+      "treasury": 536,
+      "wealth": 35.1
+    },
+    "populist": {
+      "popularity": 51.7,
+      "stability": 23.9,
+      "economy": 56.1,
+      "army": 49.5,
+      "services": 43.7,
+      "oligarchs": 36.4,
+      "bureaucracy": 37.5,
+      "media": 76.7,
+      "reputation": 25.2,
+      "inflation": 18.2,
+      "corruption": 35.2,
+      "usa": 42.9,
+      "china": 50.1,
+      "eu": 36.3,
+      "treasury": 964.4,
+      "wealth": 38.5
+    },
+    "hardliner": {
+      "popularity": 11.6,
+      "stability": 61.8,
+      "economy": 55.2,
+      "army": 70.5,
+      "services": 65.5,
+      "oligarchs": 65.1,
+      "bureaucracy": 69.9,
+      "media": 27,
+      "reputation": 46.5,
+      "inflation": 10.9,
+      "corruption": 52.8,
+      "usa": 53,
+      "china": 50.3,
+      "eu": 51.3,
+      "treasury": 108.5,
+      "wealth": 31.1
+    },
+    "economist": {
+      "popularity": 13.5,
+      "stability": 37.6,
+      "economy": 60.7,
+      "army": 44.4,
+      "services": 50.7,
+      "oligarchs": 50.9,
+      "bureaucracy": 49.3,
+      "media": 45.9,
+      "reputation": 39.5,
+      "inflation": 11.2,
+      "corruption": 46.6,
+      "usa": 55.2,
+      "china": 49.6,
+      "eu": 46.7,
+      "treasury": 1457.3,
+      "wealth": 28.2
+    },
+    "oligarch": {
+      "popularity": 8.6,
+      "stability": 27.4,
+      "economy": 61.2,
+      "army": 47.2,
+      "services": 46.3,
+      "oligarchs": 68.8,
+      "bureaucracy": 36.5,
+      "media": 70.9,
+      "reputation": 35.2,
+      "inflation": 14.8,
+      "corruption": 54.4,
+      "usa": 53.3,
+      "china": 49.4,
+      "eu": 43.1,
+      "treasury": 1406.3,
+      "wealth": 31.5
+    },
+    "balanced": {
+      "popularity": 18.5,
+      "stability": 28.3,
+      "economy": 68.4,
+      "army": 61.3,
+      "services": 50.4,
+      "oligarchs": 60,
+      "bureaucracy": 50.3,
+      "media": 66.8,
+      "reputation": 30.1,
+      "inflation": 14.3,
+      "corruption": 42.6,
+      "usa": 50,
+      "china": 52.9,
+      "eu": 38.8,
+      "treasury": 1548.7,
+      "wealth": 42.7
+    },
+    "survivor": {
+      "popularity": 42.3,
+      "stability": 18,
+      "economy": 59.3,
+      "army": 65.1,
+      "services": 48.4,
+      "oligarchs": 57.9,
+      "bureaucracy": 50.4,
+      "media": 75.9,
+      "reputation": 23.6,
+      "inflation": 17.8,
+      "corruption": 39.6,
+      "usa": 44.2,
+      "china": 52.4,
+      "eu": 33.7,
+      "treasury": 724.2,
+      "wealth": 44.7
+    },
+    "gambler": {
+      "popularity": 8.5,
+      "stability": 34.4,
+      "economy": 57.7,
+      "army": 55.2,
+      "services": 50.2,
+      "oligarchs": 55.5,
+      "bureaucracy": 44.3,
+      "media": 57.6,
+      "reputation": 50.1,
+      "inflation": 14.5,
+      "corruption": 50.1,
+      "usa": 56.5,
+      "china": 51,
+      "eu": 49,
+      "treasury": 1241.3,
+      "wealth": 30.9
+    }
+  },
+  "decomposition": {
+    "technocrat-full": {
+      "n": 1000,
+      "meanMonths": 34.84,
+      "medianMonths": 36,
+      "p25": 28,
+      "p75": 44,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive6": 98.5,
+      "survive12": 96.5,
+      "survive24": 84.4,
+      "survive36": 52.7,
+      "reelected": 15,
+      "meanScore": 742,
+      "medianScore": 715,
+      "p90Score": 1273,
+      "grades": {
+        "S": 153,
+        "A": 385,
+        "B": 329,
+        "C": 104,
+        "D": 29
+      },
+      "gradesPct": {
+        "S": 15.3,
+        "A": 38.5,
+        "B": 32.9,
+        "C": 10.4,
+        "D": 2.9
+      },
+      "endings": {
+        "revolution": 689,
+        "reelection": 150,
+        "impeachment": 160,
+        "coup": 1
+      },
+      "endingsPct": {
+        "coup": 0.1,
+        "revolution": 68.9,
+        "impeachment": 16,
+        "reelection": 15
+      },
+      "meanAbilities": 8.1,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    },
+    "technocrat-delay045": {
+      "n": 1000,
+      "meanMonths": 33.11,
+      "medianMonths": 33,
+      "p25": 26,
+      "p75": 42,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive6": 98.5,
+      "survive12": 96.4,
+      "survive24": 80.7,
+      "survive36": 43.1,
+      "reelected": 13.4,
+      "meanScore": 712,
+      "medianScore": 677,
+      "p90Score": 1261,
+      "grades": {
+        "S": 135,
+        "A": 318,
+        "B": 388,
+        "C": 133,
+        "D": 26
+      },
+      "gradesPct": {
+        "S": 13.5,
+        "A": 31.8,
+        "B": 38.8,
+        "C": 13.3,
+        "D": 2.6
+      },
+      "endings": {
+        "revolution": 730,
+        "impeachment": 135,
+        "reelection": 134,
+        "coup": 1
+      },
+      "endingsPct": {
+        "coup": 0.1,
+        "revolution": 73,
+        "impeachment": 13.5,
+        "reelection": 13.4
+      },
+      "meanAbilities": 7.7,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    },
+    "technocrat-alwaysAbility": {
+      "n": 1000,
+      "meanMonths": 34.41,
+      "medianMonths": 36,
+      "p25": 26,
+      "p75": 44,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive6": 98.5,
+      "survive12": 95.6,
+      "survive24": 81,
+      "survive36": 51.8,
+      "reelected": 16.8,
+      "meanScore": 739,
+      "medianScore": 712,
+      "p90Score": 1262,
+      "grades": {
+        "S": 171,
+        "A": 359,
+        "B": 304,
+        "C": 128,
+        "D": 38
+      },
+      "gradesPct": {
+        "S": 17.1,
+        "A": 35.9,
+        "B": 30.4,
+        "C": 12.8,
+        "D": 3.8
+      },
+      "endings": {
+        "revolution": 676,
+        "reelection": 168,
+        "impeachment": 155,
+        "coup": 1
+      },
+      "endingsPct": {
+        "coup": 0.1,
+        "revolution": 67.6,
+        "impeachment": 15.5,
+        "reelection": 16.8
+      },
+      "meanAbilities": 8.5,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    },
+    "technocrat-greedy": {
+      "n": 1000,
+      "meanMonths": 32.62,
+      "medianMonths": 33,
+      "p25": 25,
+      "p75": 42,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive6": 98.5,
+      "survive12": 95.2,
+      "survive24": 78.3,
+      "survive36": 42.1,
+      "reelected": 12.8,
+      "meanScore": 698,
+      "medianScore": 672,
+      "p90Score": 1242,
+      "grades": {
+        "S": 130,
+        "A": 311,
+        "B": 373,
+        "C": 149,
+        "D": 37
+      },
+      "gradesPct": {
+        "S": 13,
+        "A": 31.1,
+        "B": 37.3,
+        "C": 14.9,
+        "D": 3.7
+      },
+      "endings": {
+        "revolution": 733,
+        "impeachment": 136,
+        "reelection": 128,
+        "bankruptcy": 2,
+        "coup": 1
+      },
+      "endingsPct": {
+        "coup": 0.1,
+        "revolution": 73.3,
+        "impeachment": 13.6,
+        "bankruptcy": 0.2,
+        "reelection": 12.8
+      },
+      "meanAbilities": 8.1,
+      "ambitionShare": 0,
+      "ambitionMedianMonths": 0,
+      "ambitionEarly6": 0
+    }
+  },
+  "ablation": {
+    "survivor": {
+      "perChar": 60,
+      "on": {
+        "n": 900,
+        "meanMonths": 44.84,
+        "reelected": 46.6,
+        "meanScore": 987,
+        "endingsPct": {
+          "revolution": 45.9,
+          "impeachment": 0.6,
+          "bankruptcy": 7,
+          "reelection": 46.6
+        }
+      },
+      "off": {
+        "n": 900,
+        "meanMonths": 43.55,
+        "reelected": 11.3,
+        "meanScore": 827,
+        "endingsPct": {
+          "revolution": 88.4,
+          "bankruptcy": 0.2,
+          "reelection": 11.3
+        }
+      },
+      "byChar": {
+        "obama": {
+          "name": "Барак Обама",
+          "onMeanMonths": 46.3,
+          "offMeanMonths": 44.5,
+          "onReelected": 41.7,
+          "offReelected": 16.7
+        },
+        "trump": {
+          "name": "Дональд Трамп",
+          "onMeanMonths": 42.7,
+          "offMeanMonths": 43.6,
+          "onReelected": 6.7,
+          "offReelected": 11.7
+        },
+        "putin": {
+          "name": "Владимир Путин",
+          "onMeanMonths": 48.3,
+          "offMeanMonths": 43.1,
+          "onReelected": 83.3,
+          "offReelected": 3.3
+        },
+        "boss_baby": {
+          "name": "Босс-молокосос",
+          "onMeanMonths": 44.7,
+          "offMeanMonths": 43.4,
+          "onReelected": 16.7,
+          "offReelected": 8.3
+        },
+        "boris": {
+          "name": "Борис Джонсон",
+          "onMeanMonths": 45.2,
+          "offMeanMonths": 42.3,
+          "onReelected": 26.7,
+          "offReelected": 6.7
+        },
+        "musk": {
+          "name": "Илон Маск",
+          "onMeanMonths": 45,
+          "offMeanMonths": 45.2,
+          "onReelected": 13.3,
+          "offReelected": 23.3
+        },
+        "kim": {
+          "name": "Ким Чен Ын",
+          "onMeanMonths": 47,
+          "offMeanMonths": 41.1,
+          "onReelected": 66.7,
+          "offReelected": 1.7
+        },
+        "homer": {
+          "name": "Гомер Симпсон",
+          "onMeanMonths": 48,
+          "offMeanMonths": 44.2,
+          "onReelected": 83.3,
+          "offReelected": 10
+        },
+        "mr_bean": {
+          "name": "Мистер Бин",
+          "onMeanMonths": 48.9,
+          "offMeanMonths": 46.1,
+          "onReelected": 96.7,
+          "offReelected": 30
+        },
+        "shrek": {
+          "name": "Шрек",
+          "onMeanMonths": 49,
+          "offMeanMonths": 44.3,
+          "onReelected": 100,
+          "offReelected": 13.3
+        },
+        "vader": {
+          "name": "Дарт Вейдер",
+          "onMeanMonths": 37.6,
+          "offMeanMonths": 42.5,
+          "onReelected": 0,
+          "offReelected": 6.7
+        },
+        "napoleon": {
+          "name": "Наполеон",
+          "onMeanMonths": 48.8,
+          "offMeanMonths": 42.8,
+          "onReelected": 95,
+          "offReelected": 5
+        },
+        "general_divan": {
+          "name": "Генерал Диван",
+          "onMeanMonths": 42.4,
+          "offMeanMonths": 42.5,
+          "onReelected": 21.7,
+          "offReelected": 0
+        },
+        "king_pelmeni": {
+          "name": "Король Пельменей",
+          "onMeanMonths": 45.8,
+          "offMeanMonths": 44.1,
+          "onReelected": 46.7,
+          "offReelected": 16.7
+        },
+        "professor_chaos": {
+          "name": "Профессор Хаос",
+          "onMeanMonths": 32.9,
+          "offMeanMonths": 43.5,
+          "onReelected": 0,
+          "offReelected": 16.7
+        }
+      }
+    },
+    "technocrat": {
+      "perChar": 60,
+      "on": {
+        "n": 900,
+        "meanMonths": 34.46,
+        "reelected": 14.9,
+        "meanScore": 737,
+        "endingsPct": {
+          "revolution": 68.2,
+          "impeachment": 16.9,
+          "reelection": 14.9
+        }
+      },
+      "off": {
+        "n": 900,
+        "meanMonths": 31.56,
+        "reelected": 0.2,
+        "meanScore": 630,
+        "endingsPct": {
+          "revolution": 80.6,
+          "impeachment": 19.2,
+          "reelection": 0.2
+        }
+      },
+      "byChar": {
+        "obama": {
+          "name": "Барак Обама",
+          "onMeanMonths": 40.6,
+          "offMeanMonths": 32.8,
+          "onReelected": 1.7,
+          "offReelected": 1.7
+        },
+        "trump": {
+          "name": "Дональд Трамп",
+          "onMeanMonths": 31.9,
+          "offMeanMonths": 32.2,
+          "onReelected": 0,
+          "offReelected": 1.7
+        },
+        "putin": {
+          "name": "Владимир Путин",
+          "onMeanMonths": 33.8,
+          "offMeanMonths": 31.2,
+          "onReelected": 11.7,
+          "offReelected": 0
+        },
+        "boss_baby": {
+          "name": "Босс-молокосос",
+          "onMeanMonths": 35.5,
+          "offMeanMonths": 31,
+          "onReelected": 0,
+          "offReelected": 0
+        },
+        "boris": {
+          "name": "Борис Джонсон",
+          "onMeanMonths": 37.7,
+          "offMeanMonths": 31.3,
+          "onReelected": 0,
+          "offReelected": 0
+        },
+        "musk": {
+          "name": "Илон Маск",
+          "onMeanMonths": 31.1,
+          "offMeanMonths": 33.8,
+          "onReelected": 0,
+          "offReelected": 0
+        },
+        "kim": {
+          "name": "Ким Чен Ын",
+          "onMeanMonths": 28.7,
+          "offMeanMonths": 30.2,
+          "onReelected": 1.7,
+          "offReelected": 0
+        },
+        "homer": {
+          "name": "Гомер Симпсон",
+          "onMeanMonths": 45.7,
+          "offMeanMonths": 34.5,
+          "onReelected": 48.3,
+          "offReelected": 0
+        },
+        "mr_bean": {
+          "name": "Мистер Бин",
+          "onMeanMonths": 44.2,
+          "offMeanMonths": 34.4,
+          "onReelected": 63.3,
+          "offReelected": 0
+        },
+        "shrek": {
+          "name": "Шрек",
+          "onMeanMonths": 26.1,
+          "offMeanMonths": 22.3,
+          "onReelected": 33.3,
+          "offReelected": 0
+        },
+        "vader": {
+          "name": "Дарт Вейдер",
+          "onMeanMonths": 25,
+          "offMeanMonths": 29.6,
+          "onReelected": 0,
+          "offReelected": 0
+        },
+        "napoleon": {
+          "name": "Наполеон",
+          "onMeanMonths": 37.4,
+          "offMeanMonths": 32.9,
+          "onReelected": 15,
+          "offReelected": 0
+        },
+        "general_divan": {
+          "name": "Генерал Диван",
+          "onMeanMonths": 29.2,
+          "offMeanMonths": 31.7,
+          "onReelected": 0,
+          "offReelected": 0
+        },
+        "king_pelmeni": {
+          "name": "Король Пельменей",
+          "onMeanMonths": 45.1,
+          "offMeanMonths": 34,
+          "onReelected": 48.3,
+          "offReelected": 0
+        },
+        "professor_chaos": {
+          "name": "Профессор Хаос",
+          "onMeanMonths": 24.8,
+          "offMeanMonths": 31.6,
+          "onReelected": 0,
+          "offReelected": 0
+        }
+      }
+    }
+  },
+  "goalGap": {
+    "obama": {
+      "name": "Барак Обама",
+      "goal": "Стать миротворцем: репутация ≥ 92",
+      "cond": {
+        "reputation": 92
+      },
+      "gaps": {
+        "reputation": 22
+      },
+      "sumGap": 22
+    },
+    "trump": {
+      "name": "Дональд Трамп",
+      "goal": "Получить Нобелевскую премию мира: репутация ≥ 85",
+      "cond": {
+        "reputation": 85
+      },
+      "gaps": {
+        "reputation": 40
+      },
+      "sumGap": 40
+    },
+    "putin": {
+      "name": "Владимир Путин",
+      "goal": "Удержать систему: стабильность ≥ 88 и спецслужбы ≥ 85",
+      "cond": {
+        "stability": 88,
+        "services": 85
+      },
+      "gaps": {
+        "stability": 23,
+        "services": 20
+      },
+      "sumGap": 43
+    },
+    "boss_baby": {
+      "name": "Босс-молокосос",
+      "goal": "Превратить страну в корпорацию: экономика ≥ 88 и личные деньги ≥ 40",
+      "cond": {
+        "economy": 88,
+        "wealth": 40
+      },
+      "gaps": {
+        "economy": 27,
+        "wealth": 30
+      },
+      "sumGap": 57
+    },
+    "boris": {
+      "name": "Борис Джонсон",
+      "goal": "Очаровать всех: популярность ≥ 88 и медиа ≥ 85",
+      "cond": {
+        "popularity": 88,
+        "media": 85
+      },
+      "gaps": {
+        "popularity": 25,
+        "media": 27
+      },
+      "sumGap": 52
+    },
+    "musk": {
+      "name": "Илон Маск",
+      "goal": "Построить космодром: экономика ≥ 88 и репутация ≥ 75",
+      "cond": {
+        "economy": 88,
+        "reputation": 75
+      },
+      "gaps": {
+        "economy": 25,
+        "reputation": 20
+      },
+      "sumGap": 45
+    },
+    "kim": {
+      "name": "Ким Чен Ын",
+      "goal": "Культ личности: армия ≥ 95 и популярность ≥ 70",
+      "cond": {
+        "army": 95,
+        "popularity": 70
+      },
+      "gaps": {
+        "army": 25,
+        "popularity": 15
+      },
+      "sumGap": 40
+    },
+    "homer": {
+      "name": "Гомер Симпсон",
+      "goal": "Пожизненный запас пончиков: популярность ≥ 92 и личные деньги ≥ 40",
+      "cond": {
+        "popularity": 92,
+        "wealth": 40
+      },
+      "gaps": {
+        "popularity": 25,
+        "wealth": 30
+      },
+      "sumGap": 55
+    },
+    "mr_bean": {
+      "name": "Мистер Бин",
+      "goal": "Сделать вид, что так и задумано: стабильность ≥ 92 и популярность ≥ 80",
+      "cond": {
+        "stability": 92,
+        "popularity": 80
+      },
+      "gaps": {
+        "stability": 22,
+        "popularity": 20
+      },
+      "sumGap": 42
+    },
+    "shrek": {
+      "name": "Шрек",
+      "goal": "Болото — всему голова: популярность ≥ 88 и экономика ≥ 85",
+      "cond": {
+        "popularity": 88,
+        "economy": 85
+      },
+      "gaps": {
+        "popularity": 25,
+        "economy": 25
+      },
+      "sumGap": 50
+    },
+    "vader": {
+      "name": "Дарт Вейдер",
+      "goal": "Империя превыше всего: армия ≥ 92 и спецслужбы ≥ 92",
+      "cond": {
+        "army": 92,
+        "services": 92
+      },
+      "gaps": {
+        "army": 30,
+        "services": 25
+      },
+      "sumGap": 55
+    },
+    "napoleon": {
+      "name": "Наполеон",
+      "goal": "Европа будет нашей: армия ≥ 92 и репутация ≥ 75",
+      "cond": {
+        "army": 92,
+        "reputation": 75
+      },
+      "gaps": {
+        "army": 28,
+        "reputation": 20
+      },
+      "sumGap": 48
+    },
+    "general_divan": {
+      "name": "Генерал Диван",
+      "goal": "Победить не вставая: армия ≥ 92 и популярность ≥ 75",
+      "cond": {
+        "army": 92,
+        "popularity": 75
+      },
+      "gaps": {
+        "army": 30,
+        "popularity": 18
+      },
+      "sumGap": 48
+    },
+    "king_pelmeni": {
+      "name": "Король Пельменей",
+      "goal": "Народное признание: популярность ≥ 95",
+      "cond": {
+        "popularity": 95
+      },
+      "gaps": {
+        "popularity": 26
+      },
+      "sumGap": 26
+    },
+    "professor_chaos": {
+      "name": "Профессор Хаос",
+      "goal": "Технологический прорыв: экономика ≥ 93",
+      "cond": {
+        "economy": 93
+      },
+      "gaps": {
+        "economy": 30
+      },
+      "sumGap": 30
+    }
+  },
+  "invariants": {
+    "bad": 0,
+    "badScore": 0,
+    "guardHit": 0,
+    "notEnded": 0,
+    "checked": 18600
+  }
+}

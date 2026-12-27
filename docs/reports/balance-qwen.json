@@ -1,0 +1,623 @@
+{
+  "generatedAt": "2026-12-27T20:37:34.297Z",
+  "author": "qwen4",
+  "taskId": "T-062",
+  "seed": "qwen1",
+  "nPerStrategy": 1000,
+  "totalGames": 4000,
+  "elapsedMs": 8573,
+  "byStrategy": {
+    "qwen_technocrat": {
+      "title": "Технократ (qwen)",
+      "n": 1000,
+      "meanMonths": 22.2,
+      "medianMonths": 21,
+      "p25": 16,
+      "p75": 28,
+      "p90": 36,
+      "maxMonths": 49,
+      "survive12": 88,
+      "survive24": 38.2,
+      "reelected": 0.8,
+      "meanScore": 506,
+      "meanAbilities": 5.6,
+      "endings": {
+        "revolution": 772,
+        "impeachment": 168,
+        "coup": 52,
+        "reelection": 8
+      },
+      "grades": {
+        "B": 430,
+        "D": 71,
+        "A": 139,
+        "C": 347,
+        "S": 13
+      }
+    },
+    "qwen_showman": {
+      "title": "Шоумен (qwen)",
+      "n": 1000,
+      "meanMonths": 36.3,
+      "medianMonths": 37,
+      "p25": 32,
+      "p75": 42,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 97.8,
+      "survive24": 94.2,
+      "reelected": 10.5,
+      "meanScore": 666,
+      "meanAbilities": 9,
+      "endings": {
+        "revolution": 467,
+        "impeachment": 64,
+        "bankruptcy": 362,
+        "reelection": 105,
+        "coup": 2
+      },
+      "grades": {
+        "B": 625,
+        "D": 22,
+        "C": 64,
+        "S": 106,
+        "A": 183
+      }
+    },
+    "qwen_caretaker": {
+      "title": "Комендант (qwen)",
+      "n": 1000,
+      "meanMonths": 44.9,
+      "medianMonths": 49,
+      "p25": 44,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 98.9,
+      "survive24": 96.2,
+      "reelected": 58.6,
+      "meanScore": 1040,
+      "meanAbilities": 10.5,
+      "endings": {
+        "reelection": 586,
+        "revolution": 323,
+        "impeachment": 78,
+        "bankruptcy": 13
+      },
+      "grades": {
+        "S": 587,
+        "B": 99,
+        "A": 279,
+        "C": 25,
+        "D": 10
+      }
+    },
+    "random": {
+      "title": "Случайный выбор",
+      "n": 1000,
+      "meanMonths": 28.8,
+      "medianMonths": 29,
+      "p25": 22,
+      "p75": 36,
+      "p90": 42,
+      "maxMonths": 49,
+      "survive12": 96.5,
+      "survive24": 71.1,
+      "reelected": 3.4,
+      "meanScore": 543,
+      "meanAbilities": 6.1,
+      "endings": {
+        "revolution": 829,
+        "reelection": 34,
+        "impeachment": 52,
+        "bankruptcy": 84,
+        "coup": 1
+      },
+      "grades": {
+        "B": 537,
+        "C": 281,
+        "S": 34,
+        "A": 113,
+        "D": 35
+      }
+    }
+  },
+  "byChar": {
+    "obama": {
+      "name": "Барак Обама",
+      "n": 201,
+      "meanMonths": 39.2,
+      "medianMonths": 39,
+      "p25": 33,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 100,
+      "survive24": 96,
+      "reelected": 31.3,
+      "meanScore": 859,
+      "meanAbilities": 9.6,
+      "endings": {
+        "revolution": 125,
+        "coup": 7,
+        "bankruptcy": 6,
+        "reelection": 63
+      },
+      "grades": {
+        "B": 84,
+        "A": 51,
+        "C": 3,
+        "S": 63
+      }
+    },
+    "trump": {
+      "name": "Дональд Трамп",
+      "n": 201,
+      "meanMonths": 34.3,
+      "medianMonths": 37,
+      "p25": 23,
+      "p75": 43,
+      "p90": 47,
+      "maxMonths": 49,
+      "survive12": 100,
+      "survive24": 74.6,
+      "reelected": 6,
+      "meanScore": 678,
+      "meanAbilities": 6.7,
+      "endings": {
+        "revolution": 184,
+        "coup": 1,
+        "bankruptcy": 4,
+        "reelection": 12
+      },
+      "grades": {
+        "B": 97,
+        "C": 25,
+        "A": 67,
+        "S": 12
+      }
+    },
+    "putin": {
+      "name": "Владимир Путин",
+      "n": 201,
+      "meanMonths": 34.1,
+      "medianMonths": 34,
+      "p25": 22,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 97.5,
+      "survive24": 72.6,
+      "reelected": 31.3,
+      "meanScore": 722,
+      "meanAbilities": 11.3,
+      "endings": {
+        "revolution": 54,
+        "impeachment": 23,
+        "bankruptcy": 61,
+        "reelection": 63
+      },
+      "grades": {
+        "B": 69,
+        "C": 51,
+        "D": 5,
+        "S": 63,
+        "A": 13
+      }
+    },
+    "boss_baby": {
+      "name": "Босс-молокосос",
+      "n": 201,
+      "meanMonths": 35,
+      "medianMonths": 38,
+      "p25": 23,
+      "p75": 48,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 98,
+      "survive24": 72.1,
+      "reelected": 21.9,
+      "meanScore": 798,
+      "meanAbilities": 7,
+      "endings": {
+        "revolution": 157,
+        "reelection": 44
+      },
+      "grades": {
+        "B": 67,
+        "C": 28,
+        "A": 62,
+        "S": 44
+      }
+    },
+    "boris": {
+      "name": "Борис Джонсон",
+      "n": 198,
+      "meanMonths": 38.1,
+      "medianMonths": 38,
+      "p25": 31,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 99.5,
+      "survive24": 93.4,
+      "reelected": 29.8,
+      "meanScore": 826,
+      "meanAbilities": 7.6,
+      "endings": {
+        "revolution": 126,
+        "coup": 4,
+        "impeachment": 3,
+        "bankruptcy": 6,
+        "reelection": 59
+      },
+      "grades": {
+        "B": 105,
+        "A": 31,
+        "C": 3,
+        "S": 59
+      }
+    },
+    "musk": {
+      "name": "Илон Маск",
+      "n": 198,
+      "meanMonths": 34.1,
+      "medianMonths": 39,
+      "p25": 20,
+      "p75": 44,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 96.5,
+      "survive24": 70.7,
+      "reelected": 10.6,
+      "meanScore": 716,
+      "meanAbilities": 7,
+      "endings": {
+        "revolution": 172,
+        "impeachment": 4,
+        "reelection": 21,
+        "bankruptcy": 1
+      },
+      "grades": {
+        "B": 55,
+        "C": 41,
+        "A": 80,
+        "D": 1,
+        "S": 21
+      }
+    },
+    "kim": {
+      "name": "Ким Чен Ын",
+      "n": 201,
+      "meanMonths": 33.2,
+      "medianMonths": 35,
+      "p25": 20,
+      "p75": 48,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 95,
+      "survive24": 66.7,
+      "reelected": 20.9,
+      "meanScore": 660,
+      "meanAbilities": 8.4,
+      "endings": {
+        "revolution": 85,
+        "impeachment": 25,
+        "bankruptcy": 49,
+        "reelection": 42
+      },
+      "grades": {
+        "B": 68,
+        "C": 49,
+        "D": 9,
+        "S": 42,
+        "A": 33
+      }
+    },
+    "homer": {
+      "name": "Гомер Симпсон",
+      "n": 201,
+      "meanMonths": 38.5,
+      "medianMonths": 38,
+      "p25": 32,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 98.5,
+      "survive24": 93.5,
+      "reelected": 32.3,
+      "meanScore": 816,
+      "meanAbilities": 9.6,
+      "endings": {
+        "revolution": 36,
+        "coup": 14,
+        "impeachment": 23,
+        "reelection": 65,
+        "bankruptcy": 63
+      },
+      "grades": {
+        "A": 34,
+        "B": 90,
+        "C": 10,
+        "D": 2,
+        "S": 65
+      }
+    },
+    "mr_bean": {
+      "name": "Мистер Бин",
+      "n": 201,
+      "meanMonths": 39.7,
+      "medianMonths": 43,
+      "p25": 32,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 99.5,
+      "survive24": 91.5,
+      "reelected": 41.3,
+      "meanScore": 879,
+      "meanAbilities": 9.9,
+      "endings": {
+        "revolution": 44,
+        "impeachment": 14,
+        "coup": 10,
+        "reelection": 83,
+        "bankruptcy": 50
+      },
+      "grades": {
+        "B": 82,
+        "A": 27,
+        "D": 1,
+        "C": 8,
+        "S": 83
+      }
+    },
+    "shrek": {
+      "name": "Шрек",
+      "n": 201,
+      "meanMonths": 32.1,
+      "medianMonths": 46,
+      "p25": 9,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 73.1,
+      "survive24": 63.7,
+      "reelected": 48.3,
+      "meanScore": 847,
+      "meanAbilities": 8.1,
+      "endings": {
+        "impeachment": 88,
+        "coup": 5,
+        "revolution": 11,
+        "reelection": 97
+      },
+      "grades": {
+        "D": 50,
+        "B": 14,
+        "A": 19,
+        "S": 102,
+        "C": 16
+      }
+    },
+    "vader": {
+      "name": "Дарт Вейдер",
+      "n": 201,
+      "meanMonths": 24.7,
+      "medianMonths": 28,
+      "p25": 11,
+      "p75": 36,
+      "p90": 39,
+      "maxMonths": 46,
+      "survive12": 72.1,
+      "survive24": 54.2,
+      "reelected": 0,
+      "meanScore": 447,
+      "meanAbilities": 5.4,
+      "endings": {
+        "impeachment": 74,
+        "revolution": 116,
+        "bankruptcy": 11
+      },
+      "grades": {
+        "D": 29,
+        "C": 69,
+        "B": 92,
+        "A": 11
+      }
+    },
+    "napoleon": {
+      "name": "Наполеон",
+      "n": 198,
+      "meanMonths": 36.8,
+      "medianMonths": 42,
+      "p25": 23,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 99,
+      "survive24": 73.2,
+      "reelected": 43.4,
+      "meanScore": 835,
+      "meanAbilities": 7.5,
+      "endings": {
+        "revolution": 69,
+        "impeachment": 6,
+        "bankruptcy": 37,
+        "reelection": 86
+      },
+      "grades": {
+        "C": 34,
+        "A": 11,
+        "B": 66,
+        "D": 1,
+        "S": 86
+      }
+    },
+    "general_divan": {
+      "name": "Генерал Диван",
+      "n": 198,
+      "meanMonths": 32.8,
+      "medianMonths": 36.5,
+      "p25": 21,
+      "p75": 43,
+      "p90": 48,
+      "maxMonths": 49,
+      "survive12": 97.5,
+      "survive24": 67.7,
+      "reelected": 5.6,
+      "meanScore": 616,
+      "meanAbilities": 10.9,
+      "endings": {
+        "revolution": 161,
+        "impeachment": 16,
+        "bankruptcy": 10,
+        "reelection": 11
+      },
+      "grades": {
+        "C": 46,
+        "B": 82,
+        "A": 56,
+        "D": 3,
+        "S": 11
+      }
+    },
+    "king_pelmeni": {
+      "name": "Король Пельменей",
+      "n": 198,
+      "meanMonths": 37.7,
+      "medianMonths": 37.5,
+      "p25": 29.3,
+      "p75": 49,
+      "p90": 49,
+      "maxMonths": 49,
+      "survive12": 99.5,
+      "survive24": 91.9,
+      "reelected": 26.8,
+      "meanScore": 755,
+      "meanAbilities": 9.4,
+      "endings": {
+        "impeachment": 22,
+        "coup": 13,
+        "revolution": 33,
+        "reelection": 53,
+        "bankruptcy": 77
+      },
+      "grades": {
+        "B": 79,
+        "A": 43,
+        "C": 22,
+        "D": 1,
+        "S": 53
+      }
+    },
+    "professor_chaos": {
+      "name": "Профессор Хаос",
+      "n": 201,
+      "meanMonths": 27.6,
+      "medianMonths": 26,
+      "p25": 20,
+      "p75": 36,
+      "p90": 40,
+      "maxMonths": 46,
+      "survive12": 98,
+      "survive24": 61.2,
+      "reelected": 0,
+      "meanScore": 611,
+      "meanAbilities": 7.2,
+      "endings": {
+        "revolution": 189,
+        "impeachment": 12
+      },
+      "grades": {
+        "B": 104,
+        "C": 31,
+        "A": 63,
+        "D": 1,
+        "S": 2
+      }
+    }
+  },
+  "perCharStrategy": {
+    "obama": {
+      "qwen_technocrat": 30.9,
+      "qwen_showman": 37.8,
+      "qwen_caretaker": 48.9
+    },
+    "trump": {
+      "qwen_technocrat": 20.2,
+      "qwen_showman": 37.6,
+      "qwen_caretaker": 44.9
+    },
+    "putin": {
+      "qwen_technocrat": 19.3,
+      "qwen_showman": 34.9,
+      "qwen_caretaker": 48.2
+    },
+    "boss_baby": {
+      "qwen_technocrat": 18.6,
+      "qwen_showman": 38.5,
+      "qwen_caretaker": 47.7
+    },
+    "boris": {
+      "qwen_technocrat": 27.6,
+      "qwen_showman": 38.2,
+      "qwen_caretaker": 48.6
+    },
+    "musk": {
+      "qwen_technocrat": 17.4,
+      "qwen_showman": 39.8,
+      "qwen_caretaker": 44.9
+    },
+    "kim": {
+      "qwen_technocrat": 17.6,
+      "qwen_showman": 36.4,
+      "qwen_caretaker": 45.6
+    },
+    "homer": {
+      "qwen_technocrat": 32.9,
+      "qwen_showman": 34.2,
+      "qwen_caretaker": 48.4
+    },
+    "mr_bean": {
+      "qwen_technocrat": 28.4,
+      "qwen_showman": 41.9,
+      "qwen_caretaker": 48.8
+    },
+    "shrek": {
+      "qwen_technocrat": 19.7,
+      "qwen_showman": 37,
+      "qwen_caretaker": 39.6
+    },
+    "vader": {
+      "qwen_technocrat": 10.2,
+      "qwen_showman": 30.3,
+      "qwen_caretaker": 33.5
+    },
+    "napoleon": {
+      "qwen_technocrat": 20.9,
+      "qwen_showman": 41.8,
+      "qwen_caretaker": 47.5
+    },
+    "general_divan": {
+      "qwen_technocrat": 17.7,
+      "qwen_showman": 37.7,
+      "qwen_caretaker": 42.9
+    },
+    "king_pelmeni": {
+      "qwen_technocrat": 34.5,
+      "qwen_showman": 30.9,
+      "qwen_caretaker": 47.7
+    },
+    "professor_chaos": {
+      "qwen_technocrat": 18,
+      "qwen_showman": 27.9,
+      "qwen_caretaker": 36.9
+    }
+  },
+  "invariants": {
+    "bad": 0,
+    "guardHit": 0,
+    "notEnded": 0
+  }
+}

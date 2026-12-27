@@ -24,7 +24,7 @@ export function artKeyForEvent(ev) {
 }
 
 function chipValue(key, v) {
-  if (PCT_MAIN.includes(key)) return `${fmtInt(v)}%`;
+  // fmtStat сам добавляет единицы: «%» для показателей 0–100 и «млн ₽» для денег
   return fmtStat(key, v);
 }
 
@@ -208,6 +208,11 @@ export function renderGame(S) {
 
   const mainCard = isOutcome ? outcomeCardHTML(st, ch) : eventCardHTML(st, ch);
 
+  // Личная цель достигнута (с 12-го месяца): партия продолжается, можно «уйти на пике» из меню ≡
+  const goalNote = st.counters && st.counters.goalDone && !(st.phase === 'ended' && !st.outcome)
+    ? `<div class="month-report goal-note" data-testid="goal-note"><span class="mr-title">★ ${esc(t('game.goalDone'))}</span><span>${esc(ch.goal.desc)} — можно уйти на пике (меню ≡).</span></div>`
+    : '';
+
   const abilityNote = S.abilityNote && S.abilityNote.month === st.month
     ? `<div class="month-report" data-testid="ability-note"><span class="mr-title">✦ ${esc(S.abilityNote.name)}</span><span>${esc(S.abilityNote.text)}</span>${deltaChipsHTML(S.abilityNote.deltas)}</div>`
     : '';
@@ -240,6 +245,7 @@ export function renderGame(S) {
 
       <div class="layout">
         <main class="main-col">
+          ${goalNote}
           ${abilityNote}
           ${!isOutcome ? monthReportHTML(st) : ''}
           ${mainCard}

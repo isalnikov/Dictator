@@ -34,6 +34,7 @@ export function createApp(root, opts = {}) {
     scoreAddedFor: null,
     endingShown: false,
     abilityNote: null,
+    gameCounter: 0,
   };
   audio.configure(S.settings);
 
@@ -128,11 +129,15 @@ export function createApp(root, opts = {}) {
   function startNewGame(charId) {
     const ch = CHAR_BY_ID[charId];
     if (!ch) return;
-    const seed = opts.seed != null ? `${opts.seed}:${charId}:${Date.now()}` : `${Date.now()}:${Math.floor(Math.random() * 1e9)}`;
+    S.gameCounter += 1;
+    const seed = opts.seed != null
+      ? `${opts.seed}:${charId}:${S.gameCounter}`
+      : `${Date.now()}:${Math.floor(Math.random() * 1e9)}`;
     S.game = engine.startGame(charId, seed);
     S.screen = 'game';
     S.moreOpen = false;
-    S.modal = null;
+    // Короткая памятка «Как играть» после выбора президента — один раз (потом доступна из меню ≡)
+    S.modal = S.settings.tutorialSeen ? null : 'tutorial';
     S.confirmKind = null;
     S.endingShown = false;
     S.abilityNote = null;
@@ -269,6 +274,13 @@ export function createApp(root, opts = {}) {
       case 'open-menu': S.modal = 'menu'; render(); break;
       case 'open-settings': S.modal = 'settings'; render(); break;
       case 'modal-close': S.modal = null; S.confirmKind = null; render(); break;
+      case 'tutorial-close':
+        S.settings.tutorialSeen = true;
+        save.saveSettings(storage, S.settings);
+        S.modal = null;
+        render();
+        break;
+      case 'menu-tutorial': S.modal = 'tutorial'; render(); break;
       case 'modal-backdrop':
         if (e.target === el) { S.modal = null; S.confirmKind = null; render(); }
         break;
@@ -277,6 +289,7 @@ export function createApp(root, opts = {}) {
       case 'menu-newgame':
         S.modal = null; S.game = null; S.screen = 'select'; S.plate = null;
         refreshSaveInfo(); audio.stopMusic(); audio.unlock(); audio.playMusic('tribute_bonnie'); render(); break;
+      case 'menu-ambition': S.modal = 'confirm'; S.confirmKind = 'ambition'; render(); break;
       case 'menu-resign': S.modal = 'confirm'; S.confirmKind = 'resign'; render(); break;
       case 'menu-escape': S.modal = 'confirm'; S.confirmKind = 'escape'; render(); break;
       case 'settings-reset-save': S.modal = 'confirm'; S.confirmKind = 'reset'; render(); break;
@@ -295,14 +308,17 @@ export function createApp(root, opts = {}) {
       case 'confirm-yes': {
         const kind = S.confirmKind;
         S.confirmKind = null;
-        if (kind === 'resign' || kind === 'escape') {
-          if (kind === 'resign') engine.resign(S.game); else engine.escape(S.game);
+        if (kind === 'resign' || kind === 'escape' || kind === 'ambition') {
+          if (kind === 'resign') engine.resign(S.game);
+          else if (kind === 'escape') engine.escape(S.game);
+          else engine.retireOnTop(S.game);
           finalizeEnding();
         } else if (kind === 'reset') {
           save.resetAll(storage);
           S.scores = []; S.saveInfo = null; S.newScoreKey = null;
           S.modal = null;
-          persist();
+          // не вызываем persist(): он бы заново записал текущую партию в сохранение
+          save.saveSettings(storage, S.settings);
           toast(t('confirm.reset'));
         }
         break;
@@ -422,6 +438,7 @@ export function createApp(root, opts = {}) {
     useAbility,
     finalizeEnding,
     refreshSaveInfo,
+    currentEvent: () => (S.game ? engine.currentEvent(S.game) : null),
     destroy() {
       root.removeEventListener('click', onClick);
       root.removeEventListener('pointerdown', onPointerDown);

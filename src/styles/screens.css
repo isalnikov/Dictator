@@ -87,6 +87,10 @@
   color: var(--gold); margin-bottom: 12px;
 }
 .modal-text { font-size: 14.5px; line-height: 1.5; color: var(--text); margin-bottom: 14px; }
+.tutorial-card { width: min(540px, 100%); }
+.tut-lead { font-size: 15px; line-height: 1.45; color: var(--text); font-weight: 600; margin-bottom: 10px; }
+.tut-steps { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.45; color: #d3cec3; }
+.tut-steps li::marker { color: var(--gold); font-family: var(--font-mono); font-weight: 800; }
 .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .modal-actions .btn { flex: 1; min-width: 120px; }
 .menu-list { display: flex; flex-direction: column; gap: 8px; }

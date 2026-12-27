@@ -13,22 +13,23 @@ export function fmtInt(n) {
   return (v < 0 ? MINUS : '') + s;
 }
 
-/** «500 млн ₽», «12%», «55» — значение показателя для чипа/панели. */
+/** Денежные показатели (млн ₽); все остальные — проценты 0–100%. */
+const MONEY_STATS = ['treasury', 'wealth'];
+
+/** «500 млн ₽», «12%», «55%» — значение показателя для чипа/панели. Единицы всегда видны. */
 export function fmtStat(key, v) {
-  if (key === 'treasury' || key === 'wealth') return `${fmtInt(v)} ${t('unit.million')}`;
-  if (key === 'inflation' || key === 'corruption') return `${fmtInt(v)}%`;
-  return fmtInt(v);
+  if (MONEY_STATS.includes(key)) return `${fmtInt(v)} ${t('unit.million')}`;
+  return `${fmtInt(v)}%`;
 }
 
-/** Дельта со знаком: «+5», «−45 млн», «+1,5%». Дробные значения — с одним знаком после запятой. */
+/** Дельта со знаком и единицей: «+5%», «−45 млн», «+1,5%». Дробные значения — с одним знаком после запятой. */
 export function fmtDelta(key, d) {
   const n = Math.round((Number(d) || 0) * 10) / 10;
   const sign = n > 0 ? '+' : n < 0 ? MINUS : '';
   const a = Math.abs(n);
   const body = Number.isInteger(a) ? fmtInt(a) : a.toFixed(1).replace('.', ',');
-  if (key === 'treasury' || key === 'wealth') return `${sign}${body} млн`;
-  if (key === 'inflation' || key === 'corruption') return `${sign}${body}%`;
-  return `${sign}${body}`;
+  if (MONEY_STATS.includes(key)) return `${sign}${body} млн`;
+  return `${sign}${body}%`;
 }
 
 export function statLabel(key) {

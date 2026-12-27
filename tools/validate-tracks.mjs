@@ -47,7 +47,8 @@ export function validateTrack(t, errors) {
   // повторяющиеся подряд ноты
   let repeats = 0;
   for (let i = 1; i < lead.events.length; i++) if (lead.events[i].note === lead.events[i - 1].note) repeats++;
-  if (lead.events.length > 1 && repeats / (lead.events.length - 1) > 0.5) errors.push(`${at} слишком много повторов подряд в lead`);
+  // монотонные по замыслу треки (например, траурный марш Шопена) помечаются monotone:true
+  if (!t.monotone && lead.events.length > 1 && repeats / (lead.events.length - 1) > 0.5) errors.push(`${at} слишком много повторов подряд в lead`);
 
   try {
     const sch = buildSchedule(t);

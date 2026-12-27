@@ -63,7 +63,7 @@ export function createInitialState(charId, seed = Date.now()) {
     ending: null, // { id, reason, result } в фазе ended
     lastEventId: null,
     monthReport: null,
-    counters: { eventsSeen: 0, choices: 0, promisesKept: 0, abilitiesUsed: 0 },
+    counters: { eventsSeen: 0, choices: 0, promisesKept: 0, abilitiesUsed: 0, goalDone: 0 },
     ability: { lastUsed: -99 },
   };
 }

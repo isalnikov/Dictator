@@ -116,9 +116,12 @@ test('checkEnding: все 8 концовок достижимы и приори�
   s = base(); s.stats.army = 10; assert.equal(checkEnding(s).id, 'coup');
   s = base(); s.stats.popularity = 5; assert.equal(checkEnding(s).id, 'revolution');
   s = base(); s.stats.popularity = 15; s.stats.stability = 10; assert.equal(checkEnding(s).id, 'revolution');
-  s = base(); s.stats.media = 8; s.stats.oligarchs = 15; assert.equal(checkEnding(s).id, 'impeachment');
-  s = base(); s.stats.media = 10; s.stats.oligarchs = 10; s.stats.bureaucracy = 10; assert.equal(checkEnding(s).id, 'impeachment');
-  s = base(); s.stats.reputation = 85; assert.equal(checkEnding(s).id, 'ambition');
+  s = base(); s.stats.media = 18; s.stats.oligarchs = 40; assert.equal(checkEnding(s).id, 'impeachment');
+  s = base(); s.stats.media = 45; s.stats.oligarchs = 30; assert.equal(checkEnding(s).id, 'impeachment');
+  s = base(); s.stats.media = 40; s.stats.oligarchs = 45; s.stats.bureaucracy = 25; assert.equal(checkEnding(s).id, 'impeachment');
+  s = base(); s.stats.media = 40; s.stats.oligarchs = 45; s.stats.bureaucracy = 40; assert.equal(checkEnding(s), null, 'умеренные медиа/олигархи/бюрократия — ещё не импичмент');
+  // личная амбиция НЕ является автоматической концовкой (даже при выполненных порогах)
+  s = base(); s.month = 30; s.stats.reputation = 95; assert.equal(checkEnding(s), null, 'амбиция не обрывает партию сама');
   s = base(); assert.equal(checkEnding(s), null);
   // приоритет: банкротство раньше переворота
   s = base(); s.stats.treasury = -600; s.stats.army = 1; assert.equal(checkEnding(s).id, 'bankruptcy');
@@ -131,6 +134,38 @@ test('checkEnding: причина объясняется текстом', () => 
   assert.equal(e.id, 'coup');
   assert.match(e.reason, /Армия/);
   assert.match(e.reason, /3/);
+});
+
+test('личная цель: goalDone фиксируется с 12-го месяца, «уйти на пике» → концовка ambition', () => {
+  const st = engine.startGame('obama', 'goal-1');
+  // до 12-го месяца цель не фиксируется, уйти на пике нельзя
+  st.month = 11; st.stats.reputation = 99; st.current = { id: EVENTS[0].id }; st.phase = 'event';
+  engine.chooseOption(st, 0);
+  assert.equal(st.counters.goalDone, 0);
+  engine.retireOnTop(st);
+  assert.notEqual(st.phase, 'ended');
+  // 12-й месяц: цель достигнута — партия продолжается, появляется флаг
+  st.phase = 'event'; st.month = 12; st.stats.reputation = 99; st.current = { id: EVENTS[0].id };
+  const out = engine.chooseOption(st, 0);
+  assert.equal(st.counters.goalDone, 1);
+  assert.notEqual(st.phase, 'ended', 'партия продолжается после достижения цели');
+  assert.equal(out.endingId, null);
+  assert.ok(st.log.some((l) => l.kind === 'goal'));
+  // «уйти на пике» → концовка ambition
+  engine.retireOnTop(st);
+  assert.equal(st.phase, 'ended');
+  assert.equal(st.ending.id, 'ambition');
+  assert.ok(st.ending.result.score > 0);
+  const snap = JSON.stringify(st);
+  engine.retireOnTop(st);
+  assert.equal(JSON.stringify(st), snap, 'повторный уход на пике безопасен');
+});
+
+test('retireOnTop без достигнутой цели ничего не делает', () => {
+  const st = engine.startGame('obama', 'goal-2');
+  engine.retireOnTop(st);
+  assert.equal(st.phase, 'event');
+  assert.equal(st.ending, null);
 });
 
 test('chooseOption: эффект, уводящий показатель за порог, завершает партию', () => {

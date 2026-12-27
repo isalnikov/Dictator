@@ -24,7 +24,8 @@ export const ALL_STATS = Object.keys(STAT_LIMITS);
 export function clampStat(key, v) {
   const lim = STAT_LIMITS[key];
   if (!lim) return Number.isFinite(v) ? v : 0;
-  if (!Number.isFinite(v)) return lim[0];
+  if (Number.isNaN(v)) return lim[0];
+  // +Infinity прижимается к верхней границе, -Infinity — к нижней (Math.min/max работают с бесконечностями)
   return Math.min(lim[1], Math.max(lim[0], v));
 }
 
@@ -32,8 +33,22 @@ function round1(x) {
   return Math.round(x * 10) / 10;
 }
 
+// Софт-кап: чем выше показатель, тем труднее его поднять (борьба с «всё по 100»).
+// Отрицательные эффекты, деньги (treasury/wealth) и «плохие» показатели (инфляция/коррупция) не режутся.
+const SOFT_CAP_KEYS = new Set([
+  'popularity', 'stability', 'economy', 'army', 'services', 'oligarchs',
+  'bureaucracy', 'media', 'reputation', 'usa', 'china', 'eu',
+]);
+
+export function softCapFactor(before) {
+  if (before >= 80) return 0.2;
+  if (before >= 65) return 0.45;
+  if (before >= 50) return 0.75;
+  return 1;
+}
+
 /**
- * Применяет дельты к state.stats с клампингом.
+ * Применяет дельты к state.stats с клампингом и софт-капом на рост высоких показателей.
  * Возвращает фактические изменения (только ненулевые), округлённые до 0.1.
  */
 export function applyEffects(state, effects) {
@@ -44,7 +59,8 @@ export function applyEffects(state, effects) {
     const delta = Number(dv);
     if (!Number.isFinite(delta) || delta === 0) continue;
     const before = state.stats[k];
-    const after = clampStat(k, before + delta);
+    const eff = (delta > 0 && SOFT_CAP_KEYS.has(k)) ? delta * softCapFactor(before) : delta;
+    const after = clampStat(k, before + eff);
     const real = round1(after - before);
     state.stats[k] = after;
     if (real !== 0) applied[k] = round1((applied[k] || 0) + real);
