@@ -2,7 +2,7 @@
 import { t } from './i18n.js';
 
 export const MAIN_STATS = ['treasury', 'popularity', 'stability', 'economy'];
-export const EXTRA_STATS = ['army', 'services', 'oligarchs', 'bureaucracy', 'media', 'inflation', 'corruption', 'reputation', 'wealth', 'usa', 'china', 'eu'];
+export const EXTRA_STATS = ['army', 'guard', 'services', 'oligarchs', 'bureaucracy', 'media', 'inflation', 'corruption', 'reputation', 'wealth', 'usa', 'china', 'eu'];
 export const PERCENT_STATS = ['popularity', 'stability', 'economy', 'inflation', 'corruption'];
 
 export const MINUS = '\u2212';

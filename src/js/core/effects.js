@@ -5,6 +5,7 @@ export const STAT_LIMITS = {
   stability: [0, 100],
   economy: [0, 100],
   army: [0, 100],
+  guard: [0, 100],
   services: [0, 100],
   oligarchs: [0, 100],
   bureaucracy: [0, 100],
@@ -36,7 +37,7 @@ function round1(x) {
 // Софт-кап: чем выше показатель, тем труднее его поднять (борьба с «всё по 100»).
 // Отрицательные эффекты, деньги (treasury/wealth) и «плохие» показатели (инфляция/коррупция) не режутся.
 const SOFT_CAP_KEYS = new Set([
-  'popularity', 'stability', 'economy', 'army', 'services', 'oligarchs',
+  'popularity', 'stability', 'economy', 'army', 'guard', 'services', 'oligarchs',
   'bureaucracy', 'media', 'reputation', 'usa', 'china', 'eu',
 ]);
 

@@ -12,6 +12,7 @@ export const BASE_STATS = {
   stability: 60,
   economy: 55,
   army: 50,
+  guard: 30, // личная охрана: вместе с армией отбивает штурм дворца (см. endings.js)
   services: 45,
   oligarchs: 50,
   bureaucracy: 50,

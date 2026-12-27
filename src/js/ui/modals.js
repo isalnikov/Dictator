@@ -1,5 +1,6 @@
 // Модалки: меню, настройки, подтверждения.
 import { t } from '../core/i18n.js';
+import { GUARD_HIRE_COST, GUARD_HIRE_STEP, HELICOPTER_COST } from '../core/engine.js';
 import { LOCALES } from '../core/i18n.js';
 import { esc } from './html.js';
 
@@ -36,11 +37,14 @@ function tutorialHTML() {
 function menuHTML(S) {
   const inGame = S.screen === 'game' && S.game && S.game.phase !== 'ended';
   const goalDone = inGame && S.game.counters && S.game.counters.goalDone;
+  const heli = !!(inGame && S.game.flags && S.game.flags.helicopter);
   return `<div class="modal-card" role="dialog" aria-modal="true" aria-label="${t('menu.title')}">
     <div class="modal-title">${t('menu.title')}</div>
     <div class="menu-list">
       <button type="button" class="btn btn-primary" data-action="menu-resume">${t('menu.resume')}</button>
       ${goalDone ? `<button type="button" class="btn btn-primary" data-action="menu-ambition" data-testid="menu-ambition">★ ${t('menu.ambition')}</button>` : ''}
+      ${inGame ? `<button type="button" class="btn" data-action="menu-hire-guard" data-testid="menu-hire-guard">${t('menu.hireGuard', { step: GUARD_HIRE_STEP, cost: GUARD_HIRE_COST })}</button>
+      <button type="button" class="btn" data-action="menu-buy-helicopter" data-testid="menu-buy-helicopter" ${heli ? 'disabled' : ''}>${heli ? t('menu.helicopterOwned') : t('menu.helicopter', { cost: HELICOPTER_COST })}</button>` : ''}
       <button type="button" class="btn" data-action="menu-tutorial" data-testid="menu-tutorial">${t('menu.tutorial')}</button>
       <button type="button" class="btn" data-action="menu-settings">${t('menu.settings')}</button>
       <button type="button" class="btn" data-action="menu-newgame">${t('menu.newGame')}</button>

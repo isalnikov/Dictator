@@ -290,6 +290,26 @@ export function createApp(root, opts = {}) {
         S.modal = null; S.game = null; S.screen = 'select'; S.plate = null;
         refreshSaveInfo(); audio.stopMusic(); audio.unlock(); audio.playMusic('tribute_bonnie'); render(); break;
       case 'menu-ambition': S.modal = 'confirm'; S.confirmKind = 'ambition'; render(); break;
+      case 'menu-hire-guard': {
+        const r = engine.hireGuard(S.game);
+        if (!r.ok) { toast(r.reason, 'error'); break; }
+        audio.unlock();
+        audio.playSfx('money_gain');
+        S.modal = 'menu';
+        persist();
+        toast(t('toast.guardHired'));
+        break;
+      }
+      case 'menu-buy-helicopter': {
+        const r = engine.buyHelicopter(S.game);
+        if (!r.ok) { toast(r.reason, 'error'); break; }
+        audio.unlock();
+        audio.playSfx('crisis_escape');
+        S.modal = 'menu';
+        persist();
+        toast(t('toast.helicopterBought'));
+        break;
+      }
       case 'menu-resign': S.modal = 'confirm'; S.confirmKind = 'resign'; render(); break;
       case 'menu-escape': S.modal = 'confirm'; S.confirmKind = 'escape'; render(); break;
       case 'settings-reset-save': S.modal = 'confirm'; S.confirmKind = 'reset'; render(); break;

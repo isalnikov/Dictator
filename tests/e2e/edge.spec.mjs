@@ -135,7 +135,7 @@ test.describe('Краевые условия (UI)', () => {
     await startWithCharacter(page, 'homer', 'edge-units');
     await page.locator('[data-action="toggle-more"]').click();
     const values = await page.locator('.mini-stat .ms-value').allInnerTexts();
-    expect(values.length).toBe(12);
+    expect(values.length).toBe(13);
     for (const v of values) expect(v, 'единицы в «Ещё»: ' + v).toMatch(/(%|млн ₽)$/);
     const chips = await page.locator('.chips .chip:not(.chip-more) .chip-value').allInnerTexts();
     expect(chips.length).toBe(4);
@@ -159,6 +159,61 @@ test.describe('Краевые условия (UI)', () => {
     expect(bad).toBeNull();
     const sw = await page.evaluate(() => ({ sw: document.scrollingElement.scrollWidth, iw: window.innerWidth }));
     expect(sw.sw).toBeLessThanOrEqual(sw.iw);
+    await expectNoErrors(errors);
+  });
+
+  test('охрана и вертолёт: покупка в меню, штурм отбит охраной+армией, вертолёт спасает от переворота', async ({ page }) => {
+    const errors = collectErrors(page);
+    await startWithCharacter(page, 'obama', 'edge-army');
+    // меню: кнопки охраны и вертолёта
+    await page.locator('[data-action="open-menu"]').click();
+    await expect(page.locator('[data-testid="menu-hire-guard"]')).toContainText('Нанять охрану +10% — 35 млн ₽');
+    await expect(page.locator('[data-testid="menu-buy-helicopter"]')).toContainText('Купить вертолёт — 150 млн ₽');
+    // нанимаем охрану 3 раза: 30 → 60; казна 500 → 395
+    for (let i = 0; i < 3; i++) await page.locator('[data-testid="menu-hire-guard"]').click();
+    let st = await gameState(page);
+    expect(st.stats.guard).toBe(60);
+    expect(st.stats.treasury).toBe(395);
+    // покупаем вертолёт: 395 → 245; кнопка становится «куплен»
+    await page.locator('[data-testid="menu-buy-helicopter"]').click();
+    await expect(page.locator('[data-testid="menu-buy-helicopter"]')).toBeDisabled();
+    await expect(page.locator('[data-testid="menu-buy-helicopter"]')).toContainText('Вертолёт куплен');
+    st = await gameState(page);
+    expect(st.stats.treasury).toBe(245);
+    expect(await page.evaluate(() => window.__dictator.S.game.flags.helicopter)).toBe(true);
+    await page.locator('[data-action="menu-resume"]').click();
+    // штурм дворца: популярность 0, охрана 60 + армия 50 = 110 → отбит
+    await page.evaluate(() => { const s = window.__dictator.S.game.stats; s.popularity = 0; s.stability = 40; window.__dictator.render(); });
+    const idx = await page.evaluate(() => {
+      const ev = window.__dictator.currentEvent();
+      let b = 0, bv = Infinity;
+      ev.options.forEach((o, i) => { const v = o.effects.popularity || 0; if (v < bv) { bv = v; b = i; } });
+      return b;
+    });
+    await page.locator('.option').nth(idx).click();
+    await expect(page.locator('[data-testid="outcome-card"]')).toBeVisible();
+    await expect(page.locator('.ending-banner')).toHaveCount(0);
+    const afterRepel = await page.evaluate(() => ({ guard: window.__dictator.S.game.stats.guard, phase: window.__dictator.S.game.phase }));
+    expect(afterRepel.guard).toBe(40);
+    expect(afterRepel.phase).not.toBe('ended');
+    // успокаиваем улицу, идём в следующий месяц
+    await page.evaluate(() => { const s = window.__dictator.S.game.stats; s.popularity = 70; s.stability = 60; });
+    await page.locator('[data-action="next-month"]').click();
+    await expect(page.locator('.screen.game')).toBeVisible();
+    // теперь переворот: армия 0, вертолёт куплен → бегство на вертолёте вместо переворота
+    await page.evaluate(() => { window.__dictator.S.game.stats.army = 0; window.__dictator.render(); });
+    const idx2 = await page.evaluate(() => {
+      const ev = window.__dictator.currentEvent();
+      let b = 0, bv = Infinity;
+      ev.options.forEach((o, i) => { const v = o.effects.army || 0; if (v < bv) { bv = v; b = i; } });
+      return b;
+    });
+    await page.locator('.option').nth(idx2).click();
+    await expect(page.locator('.ending-banner')).toBeVisible();
+    await page.locator('[data-action="to-ending"]').click();
+    await expect(page.locator('.screen.ending[data-ending="escape"]')).toBeVisible();
+    await expect(page.locator('.ending-reason')).toContainText('вертолёт');
+    await expect(page.locator('[data-testid="ending-title"]')).toContainText('Бегство');
     await expectNoErrors(errors);
   });
 });

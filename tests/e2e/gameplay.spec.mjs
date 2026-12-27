@@ -47,7 +47,7 @@ test.describe('Игровой цикл', () => {
     await expect(page.locator('#more-panel')).toHaveCount(0);
     await page.locator('[data-action="toggle-more"]').click();
     await expect(page.locator('#more-panel')).toBeVisible();
-    await expect(page.locator('#more-panel .mini-stat')).toHaveCount(12);
+    await expect(page.locator('#more-panel .mini-stat')).toHaveCount(13);
     await expect(page.locator('#more-panel .more-risks')).toContainText('переворот');
     await expect(page.locator('#more-panel .more-risks')).toContainText('банкротство');
     await page.screenshot({ path: 'docs/screenshots/e2e/game-more-desktop.png' });

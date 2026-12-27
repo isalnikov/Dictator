@@ -6,7 +6,7 @@ import { checkEnding, goalMet } from '../../src/js/core/endings.js';
 import { CHARACTERS, CHAR_BY_ID } from '../../src/js/data/characters.js';
 import { EVENTS, EVENT_BY_ID } from '../../src/js/data/events/index.js';
 import { abilityCooldownLeft } from '../../src/js/core/engine.js';
-import { clampStat, ALL_STATS } from '../../src/js/core/effects.js';
+import { clampStat, ALL_STATS, STAT_LIMITS } from '../../src/js/core/effects.js';
 
 test('startGame: месяц 1, фаза event, событие выбрано и помечено used', () => {
   const st = engine.startGame('trump', 'seed-A');
@@ -41,7 +41,7 @@ test('chooseOption: применяет эффекты, пишет outcome, фа�
     assert.equal(Math.round((st.stats[k] - before[k]) * 10) / 10, d);
   }
   for (const k of ALL_STATS) {
-    const [lo, hi] = { popularity: [0, 100], stability: [0, 100], economy: [0, 100], army: [0, 100], services: [0, 100], oligarchs: [0, 100], bureaucracy: [0, 100], media: [0, 100], reputation: [0, 100], inflation: [0, 100], corruption: [0, 100], usa: [0, 100], china: [0, 100], eu: [0, 100], treasury: [-9999, 99999], wealth: [0, 99999] }[k];
+    const [lo, hi] = STAT_LIMITS[k];
     assert.ok(st.stats[k] >= lo && st.stats[k] <= hi, `${k}=${st.stats[k]} в [${lo},${hi}]`);
   }
   assert.equal(st.counters.choices, 1);

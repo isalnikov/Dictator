@@ -232,6 +232,8 @@
 .feed li.is-ending { color: var(--danger-2); }
 .feed li.is-delayed { color: var(--info); }
 .feed li.is-goal { color: var(--gold-2); font-weight: 600; }
+.feed li.is-repel { color: var(--danger-2); font-weight: 600; }
+.feed li.is-action { color: var(--info); }
 .month-report.goal-note { border-style: solid; border-color: var(--gold); background: rgba(214, 166, 77, .08); }
 .month-report.goal-note .mr-title { color: var(--gold-2); }
 .month-report.goal-note span:not(.mr-title) { color: var(--text); }

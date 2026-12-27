@@ -19,7 +19,7 @@ export function computeEconomy(state) {
     (75 + s.economy * 1.5) * (1 - s.corruption / 220) * (1 - Math.max(0, s.inflation - 15) / 150),
   );
   const expenses = Math.round(
-    (60 + s.army * 0.26 + s.services * 0.22 + s.bureaucracy * 0.27 + s.stability * 0.1) * growth,
+    (60 + s.army * 0.26 + (s.guard || 0) * 0.1 + s.services * 0.22 + s.bureaucracy * 0.27 + s.stability * 0.1) * growth,
   );
   const net = income - expenses;
 
@@ -55,8 +55,8 @@ export function computeEconomy(state) {
   // Калибровка: к 24-му месяцу ≈ −1.2 популярности/мес, к 48-му ≈ −2.6/мес.
   const fatigue = Math.max(0, state.month - 6);
   if (fatigue > 0) {
-    drifts.popularity = r2((drifts.popularity || 0) - (1.5 + fatigue * 0.08));
-    drifts.stability = r2((drifts.stability || 0) - (0.6 + fatigue * 0.06));
+    drifts.popularity = r2((drifts.popularity || 0) - (1.5 + fatigue * 0.092));
+    drifts.stability = r2((drifts.stability || 0) - (0.6 + fatigue * 0.066));
   }
 
   return { income, expenses, net, drifts };

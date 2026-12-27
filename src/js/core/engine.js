@@ -75,11 +75,8 @@ export function startMonth(state) {
 
   // 3. Достижение личной цели и концовка (например, банкротство после списаний)
   updateGoal(state);
-  const end = checkEnding(state);
-  if (end) {
-    endGame(state, end);
-    return state;
-  }
+  resolveEnd(state);
+  if (state.phase === 'ended') return state;
 
   // 4. Событие месяца
   const ev = pickEvent(EVENTS, state, subRng(state, 'pick'));
@@ -141,11 +138,8 @@ export function chooseOption(state, idx) {
   state.phase = 'outcome';
 
   updateGoal(state);
-  const end = checkEnding(state);
-  if (end) {
-    state.outcome.endingId = end.id;
-    endGame(state, end);
-  }
+  const res = resolveEnd(state);
+  if (res && (res.ended || res.helicopter)) state.outcome.endingId = state.ending.id;
   return state.outcome;
 }
 
@@ -191,13 +185,71 @@ export function useAbility(state) {
   addLog(state, `✦ ${ch.ability.name}: ${res.text}`, 'ability');
 
   updateGoal(state);
-  let ending = null;
-  const end = checkEnding(state);
-  if (end) {
-    ending = end.id;
-    endGame(state, end);
-  }
+  const eres = resolveEnd(state);
+  const ending = eres && (eres.ended || eres.helicopter) ? state.ending.id : null;
   return { ok: true, name: ch.ability.name, text: res.text, deltas, endingId: ending };
+}
+
+// ---------- действия в меню: охрана и вертолёт (как в оригинальном Dictator) ----------
+export const GUARD_HIRE_COST = 35;
+export const GUARD_HIRE_STEP = 10;
+export const HELICOPTER_COST = 150;
+const OVERTHROW_ENDINGS = ['coup', 'revolution', 'impeachment'];
+
+/**
+ * Проверяет концовку и применяет её (для startMonth / chooseOption / useAbility).
+ * Особые случаи: штурм дворца отбит охраной и армией (repel) и бегство на вертолёте (helicopter → escape).
+ */
+function resolveEnd(state) {
+  const end = checkEnding(state);
+  if (!end) return null;
+
+  // Штурм дворца отбит: охрана + армия удержали оборону → последствия вместо концовки
+  if (end.repel) {
+    state.flags.repelMonth = state.month;
+    const deltas = applyEffects(state, { guard: -20, army: -10, stability: -5, popularity: -3 });
+    addLog(state, `⚔ ${end.reason}`, 'repel');
+    return { upheld: true, deltas };
+  }
+
+  // Вертолёт: при перевороте/революции/импичменте вы успеваете улететь (забираете 30% казны)
+  if (state.flags.helicopter && OVERTHROW_ENDINGS.includes(end.id)) {
+    const stolen = Math.max(0, Math.round(state.stats.treasury * 0.3));
+    if (stolen > 0) {
+      state.stats.treasury = clampStat('treasury', state.stats.treasury - stolen);
+      state.stats.wealth = clampStat('wealth', state.stats.wealth + stolen);
+    }
+    endGame(state, {
+      id: 'escape',
+      reason: `Пока дворец брали, вы забрались в свой вертолёт и улетели в закат${stolen > 0 ? `, прихватив ${stolen} млн ₽ из казны` : ''}.`,
+    });
+    return { helicopter: true, ended: 'escape' };
+  }
+
+  endGame(state, end);
+  return { ended: end.id };
+}
+
+/** Нанять охрану: +10% за 35 млн ₽ (не больше 100%). Охрана вместе с армией отбивает штурм дворца. */
+export function hireGuard(state) {
+  if (state.phase === 'ended') return { ok: false, reason: 'Партия завершена.' };
+  if (state.stats.guard >= 100) return { ok: false, reason: 'Охрана уже несёт службу в полную силу (100%).' };
+  if (state.stats.treasury < GUARD_HIRE_COST) return { ok: false, reason: `В казне не хватает денег: наём охраны стоит ${GUARD_HIRE_COST} млн ₽.` };
+  state.stats.treasury = clampStat('treasury', state.stats.treasury - GUARD_HIRE_COST);
+  state.stats.guard = clampStat('guard', state.stats.guard + GUARD_HIRE_STEP);
+  addLog(state, `Охрана усилена: +${GUARD_HIRE_STEP}% (итого ${Math.round(state.stats.guard)}%) за ${GUARD_HIRE_COST} млн ₽.`, 'action');
+  return { ok: true, cost: GUARD_HIRE_COST, guard: state.stats.guard };
+}
+
+/** Купить вертолёт: 150 млн ₽. Спасает от переворота, революции и импичмента (концовка «Бегство»). */
+export function buyHelicopter(state) {
+  if (state.phase === 'ended') return { ok: false, reason: 'Партия завершена.' };
+  if (state.flags.helicopter) return { ok: false, reason: 'Вертолёт уже куплен и заправлен.' };
+  if (state.stats.treasury < HELICOPTER_COST) return { ok: false, reason: `В казне не хватает денег: вертолёт стоит ${HELICOPTER_COST} млн ₽.` };
+  state.stats.treasury = clampStat('treasury', state.stats.treasury - HELICOPTER_COST);
+  state.flags.helicopter = true;
+  addLog(state, `Куплен вертолёт за ${HELICOPTER_COST} млн ₽: если власть рухнет — вы успеете улететь.`, 'action');
+  return { ok: true, cost: HELICOPTER_COST };
 }
 
 /** Добровольная отставка. */

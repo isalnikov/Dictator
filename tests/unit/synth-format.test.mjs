@@ -90,7 +90,8 @@ test('format: fmtInt / fmtStat / fmtDelta', () => {
   assert.equal(fmtDelta('army', 0), '0%');
   assert.equal(statLabel('treasury'), 'Казна');
   assert.equal(MAIN_STATS.length, 4);
-  assert.equal(EXTRA_STATS.length, 12);
+  assert.equal(EXTRA_STATS.length, 13);
+  assert.ok(EXTRA_STATS.includes('guard'));
   assert.ok(EXTRA_STATS.includes('usa') && EXTRA_STATS.includes('wealth'));
   assert.ok(PERCENT_STATS.includes('inflation'));
 });
