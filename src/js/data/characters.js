@@ -3,6 +3,7 @@
 export const CHARACTERS = [
   {
     id: 'obama',
+    short: 'Обама',
     name: 'Барак Обама',
     title: 'Мистер Надежда',
     tagline: 'Yes, we can!',
@@ -18,6 +19,7 @@ export const CHARACTERS = [
   },
   {
     id: 'trump',
+    short: 'Трамп',
     name: 'Дональд Трамп',
     title: 'Сделаем страну великой снова!',
     tagline: 'Make the country great again!',
@@ -33,6 +35,7 @@ export const CHARACTERS = [
   },
   {
     id: 'putin',
+    short: 'Путин',
     name: 'Владимир Путин',
     title: 'Вертикаль власти',
     tagline: 'Совещание в закрытом кабинете',
@@ -48,6 +51,7 @@ export const CHARACTERS = [
   },
   {
     id: 'boss_baby',
+    short: 'Босс-молокосос',
     name: 'Босс-молокосос',
     title: 'Корпоративное государство',
     tagline: 'Совет директоров постановил',
@@ -63,6 +67,7 @@ export const CHARACTERS = [
   },
   {
     id: 'boris',
+    short: 'Джонсон',
     name: 'Борис Джонсон',
     title: 'Весёлый хаос',
     tagline: 'Get Brexit Done!',
@@ -78,6 +83,7 @@ export const CHARACTERS = [
   },
   {
     id: 'musk',
+    short: 'Маск',
     name: 'Илон Маск',
     title: 'Марсианский президент',
     tagline: 'Ещё одна планета — и можно спать',
@@ -93,6 +99,7 @@ export const CHARACTERS = [
   },
   {
     id: 'kim',
+    short: 'Ким Чен Ын',
     name: 'Ким Чен Ын',
     title: 'Великий руководитель',
     tagline: 'Парад — лучший аргумент',
@@ -108,6 +115,7 @@ export const CHARACTERS = [
   },
   {
     id: 'homer',
+    short: 'Гомер',
     name: 'Гомер Симпсон',
     title: "D'oh! Президент",
     tagline: 'Пончики для всех!',
@@ -123,6 +131,7 @@ export const CHARACTERS = [
   },
   {
     id: 'mr_bean',
+    short: 'Мистер Бин',
     name: 'Мистер Бин',
     title: 'Президент по ошибке',
     tagline: 'Я ничего не трогал!',
@@ -138,6 +147,7 @@ export const CHARACTERS = [
   },
   {
     id: 'shrek',
+    short: 'Шрек',
     name: 'Шрек',
     title: 'Болото прежде всего',
     tagline: 'Это моё болото!',
@@ -153,6 +163,7 @@ export const CHARACTERS = [
   },
   {
     id: 'vader',
+    short: 'Вейдер',
     name: 'Дарт Вейдер',
     title: 'Имперский порядок',
     tagline: 'I am your father',
@@ -168,6 +179,7 @@ export const CHARACTERS = [
   },
   {
     id: 'napoleon',
+    short: 'Наполеон',
     name: 'Наполеон',
     title: 'Европа будет нашей!',
     tagline: 'Кодекс подписан — несите корону',
@@ -183,6 +195,7 @@ export const CHARACTERS = [
   },
   {
     id: 'general_divan',
+    short: 'Ген. Диван',
     name: 'Генерал Диван',
     title: 'Диванный стратег',
     tagline: 'Приказ с дивана — закон!',
@@ -198,6 +211,7 @@ export const CHARACTERS = [
   },
   {
     id: 'king_pelmeni',
+    short: 'Король Пельменей',
     name: 'Король Пельменей',
     title: 'Сыт — значит доволен',
     tagline: 'Бесплатные пельмени каждому!',
@@ -213,6 +227,7 @@ export const CHARACTERS = [
   },
   {
     id: 'professor_chaos',
+    short: 'Проф. Хаос',
     name: 'Профессор Хаос',
     title: 'Гениальный изобретатель',
     tagline: 'Эксперимент почти безопасен',

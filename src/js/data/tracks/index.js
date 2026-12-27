@@ -5,8 +5,9 @@ import folk from './folk.js';
 import themesA from './themes-a.js';
 import themesB from './themes-b.js';
 import crises from './crises.js';
+import tribute from './tribute.js';
 
-export const ALL_TRACKS = [...ambient, ...actions, ...folk, ...themesA, ...themesB, ...crises];
+export const ALL_TRACKS = [...ambient, ...actions, ...folk, ...themesA, ...themesB, ...crises, ...tribute];
 export const TRACKS = Object.fromEntries(ALL_TRACKS.map((t) => [t.id, t]));
 
 // Полный перечень 39 треков (ТЗ: docs/spec/MUSIC.md).
@@ -25,4 +26,6 @@ export const REQUIRED_TRACK_IDS = [
   'reelection', 'glory', 'shameful_resignation', 'defeat',
   // VI. Фон (2)
   'ambient_calm', 'ambient_crisis',
+  // VII. Дань оригиналу (4): общественное достояние, собственные аранжировки
+  'tribute_bonnie', 'tribute_volga', 'tribute_anthem', 'tribute_funeral',
 ];

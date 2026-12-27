@@ -72,7 +72,7 @@ async function main() {
   const args = process.argv.slice(2);
   const all = args.includes('--all');
   const files = all
-    ? ['ambient', 'actions', 'folk', 'themes-a', 'themes-b', 'crises'].map((g) => `src/js/data/tracks/${g}.js`).filter((f) => existsSync(f))
+    ? ['ambient', 'actions', 'folk', 'themes-a', 'themes-b', 'crises', 'tribute'].map((g) => `src/js/data/tracks/${g}.js`).filter((f) => existsSync(f))
     : args;
   const errors = [];
   const tracks = [];

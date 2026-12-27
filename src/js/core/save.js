@@ -55,6 +55,16 @@ export function clearSave(storage) {
   }
 }
 
+/** Полный сброс: сохранение партии + таблица рекордов (настройки не трогаем). */
+export function resetAll(storage) {
+  clearSave(storage);
+  try {
+    storage?.removeItem(SCORES_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
 export function getScores(storage) {
   try {
     const raw = storage?.getItem(SCORES_KEY);
