@@ -127,6 +127,12 @@ ${RELEASE_HTML}?unlock=all (или ?unlock=batka, ?wins=4) — в шапке э�
 `;
   writeFileSync(join(absOut, RELEASE_README), readme, 'utf8');
 
+  // 3b. SEO/ИИ-файлы для GitHub Pages и архива: llms.txt, robots.txt, sitemap.xml (+ og-cover.png)
+  const seoFiles = ['llms.txt', 'robots.txt', 'sitemap.xml'];
+  for (const f of seoFiles) {
+    if (existsSync(r(f))) writeFileSync(join(absOut, f), readFileSync(r(f)));
+  }
+
   // 4b. Релиз-ноты и скриншоты (если подготовлены): копируем в final/ с локальными путями к картинкам
   const notesSrc = r('RELEASE_NOTES.md');
   let hasNotes = false;
@@ -149,6 +155,7 @@ ${RELEASE_HTML}?unlock=all (или ?unlock=batka, ?wins=4) — в шапке э�
     try {
       const zipItems = [RELEASE_HTML, RELEASE_README];
       if (hasNotes) zipItems.push('RELEASE_NOTES.md');
+      for (const f of [...seoFiles, 'og-cover.png']) if (existsSync(join(absOut, f))) zipItems.push(f);
       if (shots.length) zipItems.push('screenshots');
       execFileSync('zip', ['-r', '-q', '-X', zipPath, ...zipItems], { cwd: absOut, stdio: 'ignore' });
       zipBytes = statSync(zipPath).size;

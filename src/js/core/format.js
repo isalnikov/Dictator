@@ -17,12 +17,22 @@ export function fmtInt(n) {
   return (v < 0 ? MINUS : '') + s;
 }
 
-/** Денежные показатели (млн ₽); все остальные — проценты 0–100%. */
+/** Денежные показатели (млн в локальной валюте); все остальные — проценты 0–100%. */
 const MONEY_STATS = ['treasury', 'wealth'];
+
+/**
+ * Сумма в локальной валюте активного языка: RU «−500 млн ₽», EN «−$500M», ES «−$500 M».
+ * Шаблон и символ валюты живут в словаре ('money.amount'), поэтому ₽ остаётся только в русском.
+ */
+export function fmtMoney(n) {
+  const v = Math.round(Number(n) || 0);
+  const sign = v < 0 ? MINUS : '';
+  return t('money.amount', { sign, n: fmtInt(Math.abs(v)) });
+}
 
 /** «500 млн ₽», «12%», «55%» — значение показателя для чипа/панели. Единицы всегда видны. */
 export function fmtStat(key, v) {
-  if (MONEY_STATS.includes(key)) return `${fmtInt(v)} ${t('unit.million')}`;
+  if (MONEY_STATS.includes(key)) return fmtMoney(v);
   return `${fmtInt(v)}%`;
 }
 
@@ -32,7 +42,7 @@ export function fmtDelta(key, d) {
   const sign = n > 0 ? '+' : n < 0 ? MINUS : '';
   const a = Math.abs(n);
   const body = Number.isInteger(a) ? fmtInt(a) : a.toFixed(1).replace('.', ',');
-  if (MONEY_STATS.includes(key)) return `${sign}${body} ${t('unit.deltaMillion')}`;
+  if (MONEY_STATS.includes(key)) return t('money.delta', { sign, n: body });
   return `${sign}${body}%`;
 }
 

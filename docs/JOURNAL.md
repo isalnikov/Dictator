@@ -512,3 +512,7 @@ Append-only. Каждый участник (integrator, author, reviewer) доп
 
 ## 2026-12-29T07:35Z · T-087 дополнение (интегратор) · author:integrator · status:DONE
 - did: пришли запоздавшие 7 правок корректора es-C (presídium, se abarató, empeñada, medio país, se comió el pastel, ritimbano) — применены; пересобран релиз 1.1.0 (final HTML 1 300 340 Б, gzip 411 155 Б, zip 3 755 286 Б, sha256 0a962445…), обновлены RELEASE_NOTES/final/zip, тег v1.1.0 передвинут на финальный коммит, ассеты GitHub Release и ветка gh-pages обновлены.
+
+## 2026-12-28T08:05Z · T-088 (интегратор) · author:integrator · status:DONE
+- did: звук на iPhone (AudioContext только по жесту + audioSession=playback + очередь джинглов + кнопка проверки звука); локализованная валюта (`₽` только в ru, en `$500M`, es `$500 M`, `fmtMoney`, `money.amount/delta`, запрет ₽ в check-i18n); газета 108 заметок (+95 ru/en/es, 30/30/48, алгоритм без повторов за 24 месяца); SEO/ИИ — английские meta/OG/Twitter, canonical+hreflang, JSON-LD VideoGame+WebSite+FAQPage+HowTo, noscript, llms.txt, robots.txt, sitemap.xml, og-cover.png; релиз 1.2.0 (final HTML 1 357 858 Б, gzip 431 861 Б, zip 3 907 877 Б; unit/data 203 pass, e2e 55 pass).
+- artifacts: `docs/tasks/T-088.md`, `src/index.html`, `llms.txt`, `robots.txt`, `sitemap.xml`, `final/og-cover.png`, `tests/data/seo.test.mjs`.

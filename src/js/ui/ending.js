@@ -2,7 +2,7 @@
 import { ENDING_BY_ID } from '../data/endings.js';
 import { CHAR_BY_ID } from '../data/characters.js';
 import { t } from '../core/i18n.js';
-import { fmtInt } from '../core/format.js';
+import { fmtInt, fmtMoney } from '../core/format.js';
 import { esc } from './html.js';
 import { localizedChar, localizedEnding } from '../core/content.js';
 
@@ -25,8 +25,8 @@ export function renderEnding(S) {
     [t('ending.months'), `${res.months}`],
     [t('ending.score'), fmtInt(res.score)],
     [t('ending.grade'), res.grade],
-    [t('ending.treasury'), `${fmtInt(res.stats.treasury)} ${t('unit.million')}`],
-    [t('ending.wealth'), `${fmtInt(res.stats.wealth)} ${t('unit.million')}`],
+    [t('ending.treasury'), fmtMoney(res.stats.treasury)],
+    [t('ending.wealth'), fmtMoney(res.stats.wealth)],
     [t('ending.promises'), `${res.counters.promisesKept}`],
     [t('ending.events'), `${res.counters.eventsSeen}`],
     [t('ending.choices'), `${res.counters.choices}`],

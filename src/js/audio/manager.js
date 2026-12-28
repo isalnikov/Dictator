@@ -47,8 +47,10 @@ export class AudioManager {
     this.ctx = null;
     this.musicMaster = null;
     this.sfxMaster = null;
+    this.audioSession = opts.audioSession ?? null; // navigator.audioSession (iOS Safari) — можно подменить в тестах
     this.currentMusicId = null; // что звучит сейчас (музыка)
     this._pendingMusicId = null; // музыка ждёт разблокировки AudioContext (первого жеста)
+    this._pendingSfxId = null; // джингл, запрошенный до разблокировки (сыграем сразу после resume)
     this._resumeMusicId = null; // музыка-луп, которую вернуть после окончания джингла
     this.loopTimer = null;
     this.musicNodes = [];
@@ -60,12 +62,18 @@ export class AudioManager {
   }
 
   /**
-   * Разблокировка звука по жесту пользователя: при первом вызове создаёт AudioContext,
-   * мастер-гейны музыки/SFX и буфер шума для ударных; затем пробуждает «спящий» контекст
-   * и запускает отложенную музыку. Безопасно вызывать на каждое действие (идемпотентна).
+   * Разблокировка звука по жесту пользователя (iOS Safari требует создавать/возобновлять
+   * AudioContext строго внутри обработчика touchstart/touchend/click/keydown).
+   * @param {boolean} [userGesture=true] true — вызов из обработчика жеста: можно создавать контекст;
+   *   false — программный вызов (например, playMusic при загрузке): только ставим в очередь.
+   * При первом создании: мастер-гейны, буфер шума, «тихий» буфер для прогрева аудиовыхода iOS,
+   * режим audioSession='playback' (чтобы звук не глушился переключателем «Без звука» на iPhone).
+   * Безопасно вызывать на каждое действие (идемпотентна).
    */
-  unlock() {
+  unlock(userGesture = true) {
     if (!this.ctx) {
+      if (!userGesture) return; // до первого жеста контекст не создаём (iOS)
+      this._enablePlaybackSession();
       try {
         this.ctx = this.getCtx();
       } catch {
@@ -85,15 +93,51 @@ export class AudioManager {
           s = (s * 1103515245 + 12345) & 0x7fffffff;
           data[i] = (s / 0x3fffffff) - 1;
         }
+        this._primeSilentBuffer();
       }
     }
     if (!this.ctx) return;
-    if (this.ctx.state === 'suspended') {
-      // до первого жеста контекст «спит»: поставленная в очередь музыка заиграет после resume()
-      try { this.ctx.resume().then(() => this._startPendingMusic()).catch(() => {}); } catch { /* ignore */ }
-    } else {
-      this._startPendingMusic();
+    if (this.ctx.state === 'running') {
+      this._flushPending();
+      return;
     }
+    // 'suspended' или 'interrupted' (iOS: после звонка/сворачивания): пробуем resume; на iOS — только из жеста
+    try {
+      const p = this.ctx.resume();
+      if (p && typeof p.then === 'function') p.then(() => this._flushPending()).catch(() => {});
+    } catch { /* ignore */ }
+    if (this.ctx.state === 'running') this._flushPending();
+  }
+
+  /** iOS Safari 16.4+: переводит WebAudio в медиа-режим 'playback' — звук играет даже при включённом «Без звука». */
+  _enablePlaybackSession() {
+    try {
+      const sess = this.audioSession || (typeof navigator !== 'undefined' ? navigator.audioSession : null);
+      if (sess && sess.type !== 'playback') sess.type = 'playback';
+    } catch { /* ignore */ }
+  }
+
+  /** Короткий «тихий» BufferSource при создании контекста: прогревает аудиовыход и помогает unlock на iOS. */
+  _primeSilentBuffer() {
+    try {
+      const b = this.ctx.createBuffer(1, 1, 22050);
+      const src = this.ctx.createBufferSource();
+      src.buffer = b;
+      src.connect(this.ctx.destination);
+      src.start(0);
+    } catch { /* ignore */ }
+  }
+
+  /** После разблокировки: сначала отложенный джингл (если был запрошен), иначе — отложенная музыка. */
+  _flushPending() {
+    if (!this.ctx || this.ctx.state !== 'running') return;
+    if (this._pendingSfxId) {
+      const id = this._pendingSfxId;
+      this._pendingSfxId = null;
+      this.playSfx(id);
+      return;
+    }
+    this._startPendingMusic();
   }
 
   /**
@@ -313,11 +357,10 @@ export class AudioManager {
     }
     if (this.currentMusicId === id) return;
     this.stopMusic();
-    this.unlock();
-    if (!this.ctx) return;
+    this.unlock(false); // программный вызов: контекст создадим только по жесту
     this.currentMusicId = id;
-    if (this.ctx.state !== 'running') {
-      // AudioContext ещё не разблокирован жестом — запомним трек и запустим после первого клика/клавиши
+    if (!this.ctx || this.ctx.state !== 'running') {
+      // AudioContext ещё не разблокирован жестом — запомним трек и запустим после первого клика/касания/клавиши
       this._pendingMusicId = id;
       return;
     }
@@ -338,8 +381,12 @@ export class AudioManager {
     if (!this.settings.sfxOn) return;
     const track = this.tracks[id];
     if (!track) return;
-    this.unlock();
-    if (!this.ctx) return;
+    this.unlock(false);
+    if (!this.ctx || this.ctx.state !== 'running') {
+      // iOS/мобильные: контекст ещё не разблокирован или уснул — сыграем джингл сразу после resume()
+      this._pendingSfxId = id;
+      return;
+    }
     // одновременно звучит только один джингл — предыдущий обрывается
     this._stopSfxNodes();
     // фоновая музыка уходит на паузу (вернётся после джингла)

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://isalnikov.github.io/Dictator/sitemap.xml
+# LLM/AI-friendly game guide: https://isalnikov.github.io/Dictator/llms.txt

@@ -1,6 +1,6 @@
 # Glossary ES (Español) — términos canónicos para la localización
 
-País: **República de Ritimbania** (Ritimbania). Moneda: **M ₽** (en prosa: millones de ₽, p. ej. «45 millones de ₽»).
+País: **República de Ritimbania** (Ritimbania). Moneda: **$** — en la interfaz y cifras **$45 M** (p. ej. «$500 M», «−$30 M»); en prosa «45 millones de $» o «$45 M». El original ruso usa **₽** («45 млн ₽»); las localizaciones en inglés y español nunca usan ₽.
 Periódico: **THE RITIMBA TIMES**. Logo: DICTATOR / NEW YEAR EDITION.
 
 ## Personajes (nombre / short / título)

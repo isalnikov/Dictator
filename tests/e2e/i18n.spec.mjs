@@ -24,6 +24,8 @@ test.describe('Локализация (en/es)', () => {
     await page.locator('[data-action="open-settings"]').click();
     await expect(page.locator('[data-testid="lang-en"]')).toBeVisible();
     await expect(page.locator('[data-testid="lang-es"]')).toBeVisible();
+    await expect(page.locator('[data-testid="test-sound"]')).toBeVisible();
+    await page.locator('[data-testid="test-sound"]').click(); // проверка звука доступна в настройках (iOS)
     await page.locator('[data-testid="lang-en"]').click();
     expect(await page.evaluate(() => document.documentElement.lang)).toBe('en');
     await expect(page.locator('.modal-title')).not.toHaveText(/Настройки/);
@@ -47,6 +49,11 @@ test.describe('Локализация (en/es)', () => {
     expect(noCyr(await page.locator('[data-testid="event-text"]').innerText())).toBe(true);
     expect(noCyr(await page.locator('[data-testid="options"]').innerText())).toBe(true);
     expect(noCyr(await page.locator('.side-col').innerText())).toBe(true);
+    // валюта локализована: в английском — $, без знака рубля
+    const enTreasury = await page.locator('[data-stat="treasury"]').innerText();
+    expect(enTreasury).toContain('$');
+    expect(enTreasury).not.toContain('₽');
+    expect(enTreasury).not.toMatch(/M ₽|млн/);
     const enEventTitle = await page.locator('[data-testid="event-title"]').innerText();
 
     // выбор варианта → исход и газета на английском
@@ -71,6 +78,9 @@ test.describe('Локализация (en/es)', () => {
     expect(noCyr(await page.locator('.tb-country').innerText())).toBe(true);
     expect(noCyr(await page.locator('[data-testid="options"]').innerText())).toBe(true);
     expect(noCyr(await page.locator('.side-col').innerText())).toBe(true);
+    const esTreasury = await page.locator('[data-stat="treasury"]').innerText();
+    expect(esTreasury).toContain('$');
+    expect(esTreasury).not.toContain('₽');
     const savedLocale = await page.evaluate(() => JSON.parse(localStorage.getItem('dictator_ny_settings_v1') || '{}').locale);
     expect(savedLocale).toBe('es');
 

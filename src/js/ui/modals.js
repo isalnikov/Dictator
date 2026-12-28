@@ -1,5 +1,6 @@
 // Модалки: меню, настройки, подтверждения.
 import { t } from '../core/i18n.js';
+import { fmtMoney } from '../core/format.js';
 import { GUARD_HIRE_COST, GUARD_HIRE_STEP, HELICOPTER_COST } from '../core/engine.js';
 import { LOCALES, getLocale } from '../core/i18n.js';
 import { localizedChar } from '../core/content.js';
@@ -61,8 +62,8 @@ function menuHTML(S) {
     <div class="menu-list">
       <button type="button" class="btn btn-primary" data-action="menu-resume">${t('menu.resume')}</button>
       ${goalDone ? `<button type="button" class="btn btn-primary" data-action="menu-ambition" data-testid="menu-ambition">★ ${t('menu.ambition')}</button>` : ''}
-      ${inGame ? `<button type="button" class="btn" data-action="menu-hire-guard" data-testid="menu-hire-guard">${t('menu.hireGuard', { step: GUARD_HIRE_STEP, cost: GUARD_HIRE_COST })}</button>
-      <button type="button" class="btn" data-action="menu-buy-helicopter" data-testid="menu-buy-helicopter" ${heli ? 'disabled' : ''}>${heli ? t('menu.helicopterOwned') : t('menu.helicopter', { cost: HELICOPTER_COST })}</button>` : ''}
+      ${inGame ? `<button type="button" class="btn" data-action="menu-hire-guard" data-testid="menu-hire-guard">${t('menu.hireGuard', { step: GUARD_HIRE_STEP, cost: fmtMoney(GUARD_HIRE_COST) })}</button>
+      <button type="button" class="btn" data-action="menu-buy-helicopter" data-testid="menu-buy-helicopter" ${heli ? 'disabled' : ''}>${heli ? t('menu.helicopterOwned') : t('menu.helicopter', { cost: fmtMoney(HELICOPTER_COST) })}</button>` : ''}
       <button type="button" class="btn" data-action="menu-tutorial" data-testid="menu-tutorial">${t('menu.tutorial')}</button>
       <button type="button" class="btn" data-action="menu-settings">${t('menu.settings')}</button>
       <button type="button" class="btn" data-action="menu-newgame">${t('menu.newGame')}</button>
@@ -100,6 +101,13 @@ function settingsHTML(S) {
       <label>${t('settings.language')}</label>
       <div class="setting-controls settings-lang">${langBtns}</div>
     </div>
+    <div class="setting-row">
+      <label>${t('settings.soundTest')}</label>
+      <div class="setting-controls">
+        <button type="button" class="btn btn-sm" data-action="test-sound" data-testid="test-sound">♪ ${t('settings.soundTestButton')}</button>
+      </div>
+    </div>
+    <p class="settings-hint">${t('settings.soundHint')}</p>
     <div class="modal-actions">
       <button type="button" class="btn btn-danger" data-action="settings-reset-save" data-testid="reset-save">${t('settings.reset')}</button>
       <button type="button" class="btn btn-primary" data-action="modal-close">${t('settings.back')}</button>

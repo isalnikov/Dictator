@@ -413,6 +413,7 @@ export function createApp(root, opts = {}) {
       case 'toggle-more': S.moreOpen = !S.moreOpen; render(); break;
       case 'toggle-music': toggleMusic(); break;
       case 'toggle-sfx': toggleSfx(); break;
+      case 'test-sound': audio.unlock(); audio.playSfx('select_char'); toast(t('toast.soundTest')); break;
       case 'open-menu': S.modal = 'menu'; render(); break;
       case 'open-settings': S.modal = 'settings'; render(); break;
       case 'modal-close': S.modal = null; S.confirmKind = null; render(); break;
@@ -628,16 +629,23 @@ export function createApp(root, opts = {}) {
     }
   }
 
-  // Первый жест на экране выбора разблокирует звук и запускает вступление — My Bonnie (дань оригиналу)
+  // Жест пользователя (pointerdown/touchstart/touchend) разблокирует звук на iOS Safari:
+  // AudioContext создаётся/возобновляется строго внутри обработчика касания.
+  // На экране выбора первый жест ещё и запускает вступление — My Bonnie (дань оригиналу).
   function onPointerDown() {
+    audio.unlock();
     if (S.screen === 'select' && !S.picking) {
-      audio.unlock();
       if (!audio.currentMusicId) audio.playMusic('tribute_bonnie');
     }
+  }
+  function onTouchGesture() {
+    audio.unlock(); // touchstart/touchend — основной жест для WebAudio в iOS Safari
   }
 
   root.addEventListener('click', onClick);
   root.addEventListener('pointerdown', onPointerDown);
+  root.addEventListener('touchstart', onTouchGesture, { passive: true });
+  root.addEventListener('touchend', onTouchGesture, { passive: true });
   root.addEventListener('mouseover', onMouseOver);
   root.addEventListener('focusin', onFocusIn);
   root.addEventListener('input', onInput);
@@ -678,6 +686,8 @@ export function createApp(root, opts = {}) {
     destroy() {
       root.removeEventListener('click', onClick);
       root.removeEventListener('pointerdown', onPointerDown);
+      root.removeEventListener('touchstart', onTouchGesture);
+      root.removeEventListener('touchend', onTouchGesture);
       root.removeEventListener('mouseover', onMouseOver);
       root.removeEventListener('focusin', onFocusIn);
       root.removeEventListener('input', onInput);

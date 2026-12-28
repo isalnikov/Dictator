@@ -14,6 +14,7 @@ import { createInitialState, monthLabel } from '../../src/js/core/state.js';
 import * as engine from '../../src/js/core/engine.js';
 import { buildNewspaper } from '../../src/js/core/newspaper.js';
 import { checkEnding } from '../../src/js/core/endings.js';
+import { fmtStat, fmtDelta, fmtMoney } from '../../src/js/core/format.js';
 
 const CYR = /[А-Яа-яЁё]/;
 
@@ -218,5 +219,91 @@ test('переключение языка на лету: один и тот же
   assert.notEqual(enTitle, esTitle);
   const enCh = localizedChar(CHAR_BY_ID.lenin);
   assert.ok(!CYR.test(enCh.goal.desc));
+  setLocale('ru');
+});
+
+test('валюта локализуется: ₽ только в ru, в en/es — $ (локальный символ)', () => {
+  setLocale('ru');
+  assert.equal(fmtStat('treasury', 500), '500 млн ₽');
+  assert.equal(fmtStat('treasury', -500), '−500 млн ₽');
+  assert.equal(fmtDelta('treasury', -45), '−45 млн');
+  assert.equal(fmtMoney(35), '35 млн ₽');
+  assert.match(t('reason.guard_no_money', { cost: fmtMoney(35) }), /35 млн ₽/);
+
+  setLocale('en');
+  assert.equal(fmtStat('treasury', 500), '$500M');
+  assert.equal(fmtStat('treasury', -500), '−$500M');
+  assert.equal(fmtStat('wealth', 270), '$270M');
+  assert.equal(fmtDelta('treasury', -45), '−$45M');
+  assert.equal(fmtDelta('treasury', 60), '+$60M');
+  assert.equal(fmtMoney(35), '$35M');
+  assert.equal(t('reason.guard_no_money', { cost: fmtMoney(35) }), 'Not enough money in the treasury: hiring guard costs $35M.');
+  assert.equal(t('menu.hireGuard', { step: 10, cost: fmtMoney(35) }), 'Hire guard +10% — $35M');
+  assert.equal(t('menu.helicopter', { cost: fmtMoney(150) }), 'Buy helicopter — $150M');
+  assert.ok(!/₽/.test(t('tut.step5')), 'tut.step5 без рубля');
+  assert.ok(/\$500M/.test(t('tut.step5')));
+
+  setLocale('es');
+  assert.equal(fmtStat('treasury', 500), '$500 M');
+  assert.equal(fmtDelta('treasury', -45), '−$45 M');
+  assert.equal(fmtMoney(35), '$35 M');
+  assert.equal(t('menu.helicopter', { cost: fmtMoney(150) }), 'Comprar helicóptero — $150 M');
+  assert.ok(!/₽/.test(t('tut.step5')), 'tut.step5 без рубля');
+  assert.ok(/\$500 M/.test(t('tut.step5')));
+
+  // ни в одном UI-ключе и тексте персонажей en/es нет ₽
+  for (const loc of TARGET_LOCALES) {
+    setLocale(loc);
+    for (const k of allKeys(loc)) assert.ok(!/₽/.test(t(k)), `${loc}.${k}: знак рубля`);
+    for (const ch of ALL_CHARACTERS) {
+      const lc = localizedChar(ch);
+      for (const s of [lc.tagline, lc.weakness, ...lc.traits, ...lc.phrases, lc.ability.desc, lc.goal.desc, lc.passive?.desc || '']) {
+        assert.ok(!/₽/.test(s), `${loc}:${ch.id}: знак рубля: ${String(s).slice(0, 80)}`);
+      }
+    }
+  }
+  setLocale('ru');
+  clearContentCache();
+});
+
+test('газета: пул из 108 заметок (30 good / 30 bad / 48 neutral), за 24 месяца без повторов', () => {
+  const COUNTS = { good: 30, bad: 30, neutral: 48 };
+  for (const loc of ['ru', 'en', 'es']) {
+    setLocale(loc);
+    for (const [cat, count] of Object.entries(COUNTS)) {
+      for (let i = 0; i < count; i++) {
+        const v = t(`news.${cat}.${i}`);
+        assert.ok(v && v !== `news.${cat}.${i}`, `${loc}: нет news.${cat}.${i}`);
+        assert.ok(v.length > 15, `${loc}: короткая news.${cat}.${i}`);
+        assert.ok(!CYR.test(v) || loc === 'ru', `${loc}: кириллица в news.${cat}.${i}`);
+      }
+      assert.equal(t(`news.${cat}.${count}`), `news.${cat}.${count}`, `${loc}: лишний ключ news.${cat}.${count}`);
+    }
+    // в каждой партии (24 месяца) при любом настроении ходов заметки не повторяются
+    for (const mood of ['good', 'bad', 'neutral']) {
+      const deltas = mood === 'good' ? { popularity: 6, stability: 3 } : mood === 'bad' ? { popularity: -8, stability: -4 } : {};
+      const seen = new Set();
+      for (let issue = 1; issue <= 24; issue++) {
+        const np = buildNewspaper({ issue, headline: 'H', deltas });
+        assert.equal(np.lines.length, 2);
+        assert.notEqual(np.lines[0], np.lines[1]);
+        for (const line of np.lines) {
+          assert.ok(!seen.has(line), `${loc}/${mood}: повтор заметки в выпуске ${issue}: ${line.slice(0, 50)}`);
+          seen.add(line);
+        }
+      }
+      assert.equal(seen.size, 48, `${loc}/${mood}: 48 уникальных заметок за 24 месяца`);
+    }
+    // смешанные настроения: нейтральные слоты первых и вторых заметок не пересекаются
+    const seen = new Set();
+    for (let issue = 1; issue <= 24; issue++) {
+      const d = issue % 3 === 0 ? { popularity: 6 } : issue % 3 === 1 ? { popularity: -8 } : {};
+      for (const line of buildNewspaper({ issue, headline: 'H', deltas: d }).lines) {
+        assert.ok(!seen.has(line), `${loc}: повтор при смешанном настроении в выпуске ${issue}: ${line.slice(0, 50)}`);
+        seen.add(line);
+      }
+    }
+    assert.equal(seen.size, 48);
+  }
   setLocale('ru');
 });

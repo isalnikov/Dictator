@@ -173,3 +173,66 @@ test('музыка не запускается при выключенном mus
   assert.equal(mgr.sfxNodes.length, 0);
   cleanup(mgr);
 });
+
+test('iOS: до жеста AudioContext не создаётся, playMusic/playSfx ставятся в очередь', async (t) => {
+  let created = 0;
+  const ctx = new FakeCtx();
+  ctx.state = 'suspended';
+  const session = { type: 'auto' };
+  const mgr = new AudioManager({ getCtx: () => { created++; return ctx; }, audioSession: session });
+  t.after(() => cleanup(mgr));
+
+  // загрузка страницы / программные вызовы до касания — контекст не создаём (иначе iOS Safari его «заморозит»)
+  mgr.playMusic('tribute_bonnie');
+  mgr.playSfx('select_char');
+  assert.equal(created, 0, 'getCtx не вызывается вне жеста');
+  assert.equal(mgr.ctx, null);
+  assert.equal(mgr._pendingMusicId, 'tribute_bonnie');
+
+  // первый жест (touchstart/touchend/pointerdown/click): создаём контекст, включаем медиа-режим iOS и возобновляем
+  mgr.unlock();
+  assert.equal(created, 1);
+  assert.equal(session.type, 'playback', 'audioSession=playback — звук не глушится переключателем «Без звука»');
+  await tick();
+  assert.equal(mgr._pendingSfxId, null);
+  assert.equal(mgr._sfxPlaying, true, 'отложенный джингл сыграл после resume()');
+  assert.ok(mgr.sfxNodes.length > 0);
+  cleanup(mgr);
+});
+
+test('iOS: джингл до жеста играет после unlock(), затем поднимается отложенная музыка', async (t) => {
+  let created = 0;
+  const ctx = new FakeCtx();
+  const session = { type: 'auto' };
+  const mgr = new AudioManager({ getCtx: () => { created++; return ctx; }, audioSession: session });
+  t.after(() => cleanup(mgr));
+  mgr.playMusic('ambient_calm');
+  mgr.playSfx('decree_sign');
+  assert.equal(mgr._pendingSfxId, 'decree_sign');
+  assert.equal(created, 0);
+  mgr.unlock();
+  assert.equal(created, 1);
+  assert.equal(mgr._sfxPlaying, true);
+  assert.equal(mgr._resumeMusicId, 'ambient_calm');
+  mgr._stopSfxAndResume();
+  assert.equal(mgr.currentMusicId, 'ambient_calm');
+  assert.ok(mgr.musicNodes.length > 0);
+  cleanup(mgr);
+});
+
+test('iOS: контекст в состоянии interrupted/suspended возобновляется по жесту и проигрывает отложенное', async (t) => {
+  const ctx = new FakeCtx();
+  ctx.state = 'interrupted';
+  const mgr = new AudioManager({ getCtx: () => ctx, audioSession: { type: 'auto' } });
+  t.after(() => cleanup(mgr));
+  mgr.unlock(); // первый жест создаёт контекст
+  mgr.playMusic('ambient_calm'); // контекст уснул (звонок/сворачивание)
+  assert.equal(mgr._pendingMusicId, 'ambient_calm');
+  assert.equal(mgr.musicNodes.length, 0);
+  mgr.unlock(); // следующее касание возобновляет
+  await tick();
+  assert.equal(ctx.state, 'running');
+  assert.equal(mgr.currentMusicId, 'ambient_calm');
+  assert.ok(mgr.musicNodes.length > 0);
+  cleanup(mgr);
+});

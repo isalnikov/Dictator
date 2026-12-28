@@ -1,6 +1,7 @@
 // Проверка концовок. Возвращает { id, reason } или null. Приоритет — порядок проверок.
 import { CHAR_BY_ID } from '../data/characters.js';
 import { t } from './i18n.js';
+import { fmtMoney } from './format.js';
 
 /** Сила повстанцев при штурме дворца; охрана + армия ≥ этой величины — штурм отбит. */
 export const REBEL_POWER = 110;
@@ -40,7 +41,7 @@ export function checkEnding(state) {
 
   // Банкротство: казна глубже −500 млн ₽ — кредиторы закрывают кран.
   if (s.treasury < -500) {
-    return { id: 'bankruptcy', reason: t('reason.bankruptcy', { t: Math.round(s.treasury) }) };
+    return { id: 'bankruptcy', reason: t('reason.bankruptcy', { t: fmtMoney(s.treasury) }) };
   }
 
   // Переворот: лояльность армии ≤ 10 — генералы уже не берут трубку.

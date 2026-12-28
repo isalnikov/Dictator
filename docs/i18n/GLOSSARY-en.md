@@ -1,6 +1,6 @@
 # Glossary EN (English) — canonical terms for localization
 
-Country: **Republic of Ritimbania** (Ritimbania). Currency: **M ₽** (in prose: million ₽, e.g. "45 million ₽").
+Country: **Republic of Ritimbania** (Ritimbania). Currency: **$** — in UI and numbers **$45M** (e.g. "$500M", "−$30M"); in prose "45 million dollars" or "$45M". The Russian original uses **₽** ("45 млн ₽"); English and Spanish localizations never use ₽.
 Newspaper: **THE RITIMBA TIMES**. Logo: DICTATOR / NEW YEAR EDITION.
 
 ## Characters (name / short / title)

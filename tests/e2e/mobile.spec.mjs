@@ -122,7 +122,7 @@ test.describe('iPhone 16 Pro Max (440×763, DPR 3, touch)', () => {
     expect(card2.height).toBe(card1.height);
     expect(card2.y).toBe(card1.y);
     const np = await page.locator('[data-testid="newspaper"]').boundingBox();
-    expect(Math.round(np.height)).toBe(168);
+    expect(Math.round(np.height)).toBe(192);
     const over2 = await page.evaluate(() => Array.from(document.querySelectorAll('.outcome-card, .newspaper')).map((e) => e.scrollHeight - e.clientHeight));
     expect(Math.max(...over2)).toBeLessThanOrEqual(1);
     await page.locator('[data-action="next-month"]').tap();

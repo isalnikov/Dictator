@@ -31,10 +31,21 @@ test('final HTML: автономный (без внешних ссылок), м�
   assert.equal(sha256(readFileSync(HTML)), manifest.sha256.html, 'sha256 HTML = манифест');
   assert.ok(/^<!doctype html>/i.test(html), 'есть doctype');
   assert.ok(html.includes('<style>') && html.includes('<script>'), 'инлайн CSS и JS');
-  // автономность: никаких внешних скриптов, стилей и сетевых URL
+  // автономность: никаких внешних ресурсов (скриптов, стилей, картинок, шрифтов, fetch)
+  // внешние http(s)-URL допустимы только в SEO-метаданных (canonical/hreflang, og/twitter, JSON-LD, noscript-ссылки)
   assert.ok(!/<script[^>]+\bsrc=/.test(html), 'нет внешних script src');
   assert.ok(!/<link[^>]+rel=["']?stylesheet/.test(html), 'нет внешних stylesheet');
-  assert.ok(!/https?:\/\//.test(html), 'нет http(s)-ссылок в релизе');
+  assert.ok(!/<link[^>]+rel=["']?(?:preload|preconnect|dns-prefetch|icon|manifest)/.test(html) || !/<link[^>]+href=["']https?:/.test(html.replace(/<link[^>]+rel=["']?(?:canonical|alternate)[^>]*>/g, '')), 'нет внешних link-ресурсов, кроме SEO');
+  assert.ok(!/<(?:img|iframe|audio|video|source|embed|object)[^>]+(?:src|data)=["']https?:/i.test(html), 'нет внешних медиа');
+  assert.ok(!/url\(\s*["']?https?:/i.test(html), 'нет внешних URL в CSS');
+  assert.ok(!/@import\s+(?:url\()?["']?https?:/i.test(html), 'нет @import');
+  // все http(s)-ссылки в документе — только в метаданных/JSON-LD/noscript (не в исполняемом коде)
+  const withoutMeta = html
+    .replace(/<meta\b[^>]*>/gi, '')
+    .replace(/<link\b[^>]*>/gi, '')
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi, '')
+    .replace(/<noscript>[\s\S]*?<\/noscript>/gi, '');
+  assert.ok(!/https?:\/\//.test(withoutMeta), 'в исполняемом коде нет внешних URL');
   // минификация: нет комментариев исходников и длинных отступов
   assert.ok(!html.includes('/* ===== '), 'CSS-комментарии удалены');
   assert.ok(!html.includes('<!--STYLES-->') && !html.includes('@@STYLES@@'), 'плейсхолдеры заменены');

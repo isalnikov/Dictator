@@ -10,6 +10,7 @@ import { ensureMeters, applyMeters, settleMeters, monthlyMechanics } from './mec
 import { CHAR_BY_ID } from '../data/characters.js';
 import { EVENTS, EVENT_BY_ID } from '../data/events/index.js';
 import { t } from './i18n.js';
+import { fmtMoney } from './format.js';
 import { localizedEvent, localizedChar, tx } from './content.js';
 
 export { createInitialState };
@@ -322,7 +323,7 @@ function resolveEnd(state) {
     }
     endGame(state, {
       id: 'escape',
-      reason: t('reason.escape_heli', { stolen: stolen > 0 ? t('reason.stolen', { n: stolen }) : '' }),
+      reason: t('reason.escape_heli', { stolen: stolen > 0 ? t('reason.stolen', { n: fmtMoney(stolen) }) : '' }),
     });
     return { helicopter: true, ended: 'escape' };
   }
@@ -335,10 +336,10 @@ function resolveEnd(state) {
 export function hireGuard(state) {
   if (state.phase === 'ended') return { ok: false, reason: t('reason.ended') };
   if (state.stats.guard >= 100) return { ok: false, reason: t('reason.guard_max') };
-  if (state.stats.treasury < GUARD_HIRE_COST) return { ok: false, reason: t('reason.guard_no_money', { cost: GUARD_HIRE_COST }) };
+  if (state.stats.treasury < GUARD_HIRE_COST) return { ok: false, reason: t('reason.guard_no_money', { cost: fmtMoney(GUARD_HIRE_COST) }) };
   state.stats.treasury = clampStat('treasury', state.stats.treasury - GUARD_HIRE_COST);
   state.stats.guard = clampStat('guard', state.stats.guard + GUARD_HIRE_STEP);
-  addLog(state, t('log.guard_hired', { step: GUARD_HIRE_STEP, guard: Math.round(state.stats.guard), cost: GUARD_HIRE_COST }), 'action');
+  addLog(state, t('log.guard_hired', { step: GUARD_HIRE_STEP, guard: Math.round(state.stats.guard), cost: fmtMoney(GUARD_HIRE_COST) }), 'action');
   return { ok: true, cost: GUARD_HIRE_COST, guard: state.stats.guard };
 }
 
@@ -346,10 +347,10 @@ export function hireGuard(state) {
 export function buyHelicopter(state) {
   if (state.phase === 'ended') return { ok: false, reason: t('reason.ended') };
   if (state.flags.helicopter) return { ok: false, reason: t('reason.heli_owned') };
-  if (state.stats.treasury < HELICOPTER_COST) return { ok: false, reason: t('reason.heli_no_money', { cost: HELICOPTER_COST }) };
+  if (state.stats.treasury < HELICOPTER_COST) return { ok: false, reason: t('reason.heli_no_money', { cost: fmtMoney(HELICOPTER_COST) }) };
   state.stats.treasury = clampStat('treasury', state.stats.treasury - HELICOPTER_COST);
   state.flags.helicopter = true;
-  addLog(state, t('log.helicopter_bought', { cost: HELICOPTER_COST }), 'action');
+  addLog(state, t('log.helicopter_bought', { cost: fmtMoney(HELICOPTER_COST) }), 'action');
   return { ok: true, cost: HELICOPTER_COST };
 }
 
@@ -370,7 +371,7 @@ export function escape(state) {
   }
   endGame(state, {
     id: 'escape',
-    reason: t('reason.escape', { stolen: stolen > 0 ? t('reason.stolen', { n: stolen }) : t('reason.empty_pockets') }),
+    reason: t('reason.escape', { stolen: stolen > 0 ? t('reason.stolen', { n: fmtMoney(stolen) }) : t('reason.empty_pockets') }),
   });
   return state;
 }

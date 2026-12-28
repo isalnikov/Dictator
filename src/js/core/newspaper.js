@@ -38,13 +38,18 @@ function mainLine(deltas) {
  */
 export function buildNewspaper({ issue = 1, headline = '', deltas = {}, endingId = null } = {}) {
   const mood = mainLine(deltas);
-  const seed = (issue * 7 + Math.round(Math.abs(mood) * 3) + headline.length) >>> 0;
-  const GOOD = pickList('good', 4);
-  const BAD = pickList('bad', 4);
-  const NEUTRAL = pickList('neutral', 5);
-  const first = mood > 0.5 ? rngPick(GOOD, seed) : mood < -0.5 ? rngPick(BAD, seed) : rngPick(NEUTRAL, seed);
-  let second = rngPick(NEUTRAL, seed + 2);
-  if (second === first) second = rngPick(NEUTRAL, seed + 3);
+  // Пул: 30 хороших + 30 плохих + 48 нейтральных заметок. Номер выпуска ведёт выбор
+  // по кругу с шагом 7 (взаимно прост с 30 и 48): за 24 месяца игры ни одна заметка не
+  // повторяется. Вторая заметка всегда нейтральная со сдвигом 24 (половина пула 48):
+  // множества первых нейтральных (7·i mod 48) и вторых (7·i + 24 mod 48) не пересекаются.
+  const seed = issue * 7;
+  const GOOD = pickList('good', 30);
+  const BAD = pickList('bad', 30);
+  const NEUTRAL = pickList('neutral', 48);
+  const firstList = mood > 0.5 ? GOOD : mood < -0.5 ? BAD : NEUTRAL;
+  const first = rngPick(firstList, seed);
+  let second = rngPick(NEUTRAL, seed + 24);
+  if (second === first) second = rngPick(NEUTRAL, seed + 25);
   const out = { issue: String(issue).padStart(2, '0'), headline, lines: [first, second], endingLine: null };
   if (endingId) {
     const line = t(`news.ending.${endingId}`);

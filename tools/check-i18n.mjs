@@ -20,6 +20,7 @@ export const CONTENT = { ru: null, en: CONTENT_EN, es: CONTENT_ES };
 export const TARGET_LOCALES = ['en', 'es'];
 
 const CYRILLIC = /[А-Яа-яЁё]/;
+const RUBLE = /₽/; // рубли допустимы только в ru: в en/es валюта обозначается локальным символом ($)
 const isStr = (s) => typeof s === 'string' && s.trim().length > 0;
 
 /** Множество плейсхолдеров {name} в шаблоне. */
@@ -76,6 +77,7 @@ export function validateI18n() {
         const v = dict[k];
         if (!isStr(v)) { errs.push(`UI ${k}: пустое значение`); continue; }
         if (CYRILLIC.test(v)) errs.push(`UI ${k}: кириллица в переводе: ${v.slice(0, 60)}`);
+        if (RUBLE.test(v)) errs.push(`UI ${k}: знак рубля в переводе (нужен локальный символ валюты): ${v.slice(0, 60)}`);
         const pr = placeholders(UI_RU[k]).join(',');
         const pv = placeholders(v).join(',');
         if (pr !== pv) errs.push(`UI ${k}: плейсхолдеры {${pr}} ≠ {${pv}}`);
@@ -88,6 +90,7 @@ export function validateI18n() {
     const checkStr = (where, s) => {
       if (!isStr(s)) { errs.push(`${where}: пусто/не строка`); return false; }
       if (CYRILLIC.test(s)) { errs.push(`${where}: кириллица в переводе: ${String(s).slice(0, 70)}`); return false; }
+      if (RUBLE.test(s)) { errs.push(`${where}: знак рубля в переводе (нужен локальный символ валюты): ${String(s).slice(0, 70)}`); return false; }
       return true;
     };
 

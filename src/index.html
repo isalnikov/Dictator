@@ -1,21 +1,194 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#171D27">
-<meta name="description" content="DICTATOR: New Year Edition — сатирическая ретро-стратегия: выбери президента и продержись у власти как можно дольше.">
+<title>DICTATOR: New Year Edition — Free Satirical Political Strategy Game</title>
+<meta name="description" content="Play DICTATOR: New Year Edition, a free satirical browser strategy game. Pick one of 24 leaders, survive absurd decrees and stay in power for 24 months. No download. English, Spanish, Russian.">
+<meta name="keywords" content="DICTATOR, New Year Edition, free browser game, political strategy game, satirical strategy, turn-based strategy, HTML5 game, no download, offline game, single-player game, comedy game, play in browser, Ritimbania, choose your leader">
+<meta name="author" content="isalnikov">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="application-name" content="DICTATOR: New Year Edition">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DICTATOR">
 <meta name="format-detection" content="telephone=no">
-<title>DICTATOR: New Year Edition</title>
+<link rel="canonical" href="https://isalnikov.github.io/Dictator/">
+<link rel="alternate" hreflang="en" href="https://isalnikov.github.io/Dictator/?lang=en">
+<link rel="alternate" hreflang="ru" href="https://isalnikov.github.io/Dictator/?lang=ru">
+<link rel="alternate" hreflang="es" href="https://isalnikov.github.io/Dictator/?lang=es">
+<link rel="alternate" hreflang="x-default" href="https://isalnikov.github.io/Dictator/">
+<link rel="alternate" type="text/markdown" title="LLM-friendly game guide (llms.txt)" href="https://isalnikov.github.io/Dictator/llms.txt">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171D27'/%3E%3Ctext x='32' y='47' font-size='42' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='%23E2B13C'%3ED%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DICTATOR: New Year Edition">
+<meta property="og:title" content="DICTATOR: New Year Edition — Free Satirical Political Strategy Game">
+<meta property="og:description" content="Pick a leader, survive 24 months of absurd decrees and keep Ritimbania in check. A free browser strategy game — no download, works offline.">
+<meta property="og:url" content="https://isalnikov.github.io/Dictator/">
+<meta property="og:image" content="https://isalnikov.github.io/Dictator/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DICTATOR: New Year Edition — character selection screen with 15 satirical leaders">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DICTATOR: New Year Edition — Free Satirical Political Strategy Game">
+<meta name="twitter:description" content="Pick a leader, survive 24 months of absurd decrees and keep Ritimbania in check. Free in-browser strategy game — no download, works offline.">
+<meta name="twitter:image" content="https://isalnikov.github.io/Dictator/og-cover.png">
+<meta name="twitter:image:alt" content="DICTATOR: New Year Edition — character selection screen with 15 satirical leaders">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VideoGame",
+      "@id": "https://isalnikov.github.io/Dictator/#game",
+      "name": "DICTATOR: New Year Edition",
+      "url": "https://isalnikov.github.io/Dictator/",
+      "description": "DICTATOR: New Year Edition is a free single-player satirical political strategy game that runs in the browser. Choose one of 24 satirical leaders (15 main and 9 unlockable secret characters), make decisions in 207 absurd events, manage six meters and seven factions, use special abilities, survive 24 months in power and collect 9 different endings. The game is fully localized in English, Russian and Spanish, works offline with no download, and can be completed in one sitting.",
+      "genre": ["Strategy", "Political satire", "Turn-based strategy", "Casual game"],
+      "gamePlatform": ["Web browser", "HTML5", "iOS Safari", "Android Chrome", "macOS", "Windows", "Linux"],
+      "playMode": "SinglePlayer",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Browser strategy game",
+      "operatingSystem": "Any modern web browser",
+      "browserRequirements": "Requires JavaScript and the Web Audio API",
+      "inLanguage": ["en", "ru", "es"],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {"@type": "Person", "name": "isalnikov", "url": "https://github.com/isalnikov"},
+      "publisher": {"@type": "Person", "name": "isalnikov", "url": "https://github.com/isalnikov"},
+      "image": "https://isalnikov.github.io/Dictator/og-cover.png",
+      "screenshot": [
+        "https://raw.githubusercontent.com/isalnikov/Dictator/main/final/screenshots/01-select.png",
+        "https://raw.githubusercontent.com/isalnikov/Dictator/main/final/screenshots/04-event-batka.png",
+        "https://raw.githubusercontent.com/isalnikov/Dictator/main/final/screenshots/06-outcome-newspaper.png"
+      ],
+      "featureList": [
+        "24 playable leaders: 15 main satirical characters and 9 unlockable secret presidents",
+        "207 decision events with 620 choices and delayed consequences",
+        "6 meters, 7 factions, special abilities, goals and passive perks",
+        "9 endings, dynamic newspaper and personal score records",
+        "3 languages: English, Russian and Spanish with adapted humor",
+        "Runs offline in a single HTML file; no install and no account",
+        "Touch and keyboard controls, mobile portrait layout, chiptune Web Audio soundtrack",
+        "24-month single-player run; available with ?lang=en, ?lang=es, ?seed= and ?unlock=all parameters"
+      ],
+      "keywords": "DICTATOR, New Year Edition, browser game, free strategy game, political strategy, satirical game, turn-based strategy, HTML5 game, offline game, single-player, Ritimbania",
+      "sameAs": [
+        "https://github.com/isalnikov/Dictator",
+        "https://github.com/isalnikov/Dictator/releases/latest"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://isalnikov.github.io/Dictator/#website",
+      "name": "DICTATOR: New Year Edition",
+      "url": "https://isalnikov.github.io/Dictator/",
+      "description": "Free satirical political strategy game playable in the browser in English, Russian and Spanish.",
+      "inLanguage": ["en", "ru", "es"],
+      "about": {"@id": "https://isalnikov.github.io/Dictator/#game"}
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://isalnikov.github.io/Dictator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is DICTATOR: New Year Edition?",
+          "acceptedAnswer": {"@type": "Answer", "text": "DICTATOR: New Year Edition is a free satirical turn-based political strategy game for the browser. You pick a president of the fictional Republic of Ritimbania, respond to absurd events, manage the treasury, popularity, stability, economy, army and other meters, and try to stay in power for 24 months."}
+        },
+        {
+          "@type": "Question",
+          "name": "Is DICTATOR: New Year Edition free to play?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. The game is completely free, has no ads, no account and no in-app purchases. You can play it online at https://isalnikov.github.io/Dictator/ or download the single HTML file and run it offline."}
+        },
+        {
+          "@type": "Question",
+          "name": "Can I play DICTATOR: New Year Edition on iPhone, Android, Mac or Windows?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Yes. It runs in any modern browser (Chrome, Safari, Firefox, Edge) on desktop and mobile. The layout adapts to phones such as iPhone 16 Pro Max, supports touch and keyboard controls, and the single HTML file works offline with no internet connection."}
+        },
+        {
+          "@type": "Question",
+          "name": "What languages does the game support?",
+          "acceptedAnswer": {"@type": "Answer", "text": "The game is fully localized in English, Russian and Spanish, including all 207 events, 24 characters, 9 endings, the newspaper and the interface. Switch languages live in Settings, or open the page with ?lang=en, ?lang=ru or ?lang=es."}
+        },
+        {
+          "@type": "Question",
+          "name": "How many characters and endings are there?",
+          "acceptedAnswer": {"@type": "Answer", "text": "There are 24 playable characters: 15 main satirical leaders and 9 secret presidents unlocked by winning re-elections, plus the super-secret Batka character unlocked after five re-election victories. The game has 9 endings, 7 factions, 6 meters and 207 events."}
+        },
+        {
+          "@type": "Question",
+          "name": "How long is one game of DICTATOR: New Year Edition?",
+          "acceptedAnswer": {"@type": "Answer", "text": "A standard run lasts 24 months, roughly 10 to 20 minutes. After winning re-election you can continue for a second 24-month term, and secret characters require multiple victories, which gives the game long-term replay value."}
+        },
+        {
+          "@type": "Question",
+          "name": "How do I play DICTATOR: New Year Edition?",
+          "acceptedAnswer": {"@type": "Answer", "text": "1. Open https://isalnikov.github.io/Dictator/ in a browser. 2. Choose one of the characters. 3. Read the event and pick one of the response options; the outcome panel shows stat changes and the newspaper. 4. Press Next month to continue. 5. Use the menu to hire guards, buy a helicopter or activate your character's ability. 6. Avoid dangerous thresholds such as army below 10 percent, treasury below minus 500 million, or low popularity and stability."}
+        },
+        {
+          "@type": "Question",
+          "name": "Does the game collect data or require registration?",
+          "acceptedAnswer": {"@type": "Answer", "text": "No. The game has no registration, no tracking and no network requests during play. Progress and settings are stored locally in the browser's localStorage."}
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://isalnikov.github.io/Dictator/#howto",
+      "name": "How to play DICTATOR: New Year Edition",
+      "description": "A quick guide to starting and surviving a 24-month term in the browser strategy game DICTATOR: New Year Edition.",
+      "totalTime": "PT15M",
+      "tool": [{"@type": "HowToTool", "name": "Modern web browser with JavaScript and audio"}],
+      "step": [
+        {"@type": "HowToStep", "name": "Open the game", "text": "Go to https://isalnikov.github.io/Dictator/ or open the downloaded HTML file. Choose a language in Settings or add ?lang=en, ?lang=ru or ?lang=es to the URL."},
+        {"@type": "HowToStep", "name": "Pick a leader", "text": "Select one of the 15 main satirical characters on the selection screen, press Random, or unlock secret presidents by re-electing a president."},
+        {"@type": "HowToStep", "name": "Make decisions", "text": "Read the monthly event and choose one of the options. Each choice changes stats, can trigger delayed consequences and produces a newspaper front page."},
+        {"@type": "HowToStep", "name": "Manage the country", "text": "Watch the treasury, popularity, stability, economy, army, guard and faction moods. Open the menu to hire guards, buy a helicopter or activate your character's special ability."},
+        {"@type": "HowToStep", "name": "Survive 24 months", "text": "Avoid bankruptcy, coup, revolution, impeachment and resignation. Win re-election every 24 months to unlock secret characters and reach the special endings."}
+      ]
+    }
+  ]
+}
+</script>
 <!--STYLES-->
 </head>
 <body>
 <div id="app"></div>
+<noscript>
+<main>
+<h1>DICTATOR: New Year Edition — free satirical political strategy game</h1>
+<p>Play DICTATOR: New Year Edition in your browser: choose one of 24 satirical leaders, make decisions in 207 absurd events, manage six meters and seven factions, survive 24 months in power and discover 9 endings. Free, single-player, no download and no registration; the single HTML file also works offline.</p>
+<h2>How to play</h2>
+<ol>
+<li>Open <a href="https://isalnikov.github.io/Dictator/">isalnikov.github.io/Dictator</a> in a browser (JavaScript required).</li>
+<li>Choose a leader, read each monthly event and select one of the response options.</li>
+<li>Watch the treasury, popularity, stability, economy, army and factions; use the menu to hire guards, buy a helicopter or activate your character's special ability.</li>
+<li>Avoid dangerous thresholds and win re-election every 24 months to unlock secret characters.</li>
+</ol>
+<h2>Languages and features</h2>
+<ul>
+<li>Full localization in English, Russian and Spanish: open <a href="https://isalnikov.github.io/Dictator/?lang=en">?lang=en</a>, <a href="https://isalnikov.github.io/Dictator/?lang=ru">?lang=ru</a> or <a href="https://isalnikov.github.io/Dictator/?lang=es">?lang=es</a>.</li>
+<li>24 leaders, 207 events, 9 endings, 7 factions, 6 meters, a satirical newspaper and original chiptune soundtrack.</li>
+<li>Works on desktop and mobile browsers, supports touch and keyboard controls, and runs offline as a single HTML file.</li>
+</ul>
+<p>Machine-readable guide for AI agents and LLMs: <a href="https://isalnikov.github.io/Dictator/llms.txt">llms.txt</a>. Source code and releases: <a href="https://github.com/isalnikov/Dictator">github.com/isalnikov/Dictator</a>.</p>
+</main>
+</noscript>
 <!--SCRIPT-->
 </body>
 </html>
