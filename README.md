@@ -1,10 +1,12 @@
 # DICTATOR: New Year Edition
 
-**Играть онлайн:** https://isalnikov.github.io/Dictator/ · **Скачать релиз 1.2.0:** https://github.com/isalnikov/Dictator/releases/tag/v1.2.0 · **Релиз-ноты:** [RELEASE_NOTES.md](RELEASE_NOTES.md)
+**Играть онлайн:** https://isalnikov.github.io/Dictator/ · **Скачать релиз 1.3.0:** https://github.com/isalnikov/Dictator/releases/tag/v1.3.0 · **Релиз-ноты:** [RELEASE_NOTES.md](RELEASE_NOTES.md)
 
 Сатирическая ретро-стратегия в духе ZX Spectrum «Dictator» (1982–1983): вы — наёмный президент
 **Республики Ритимбания** (флаг — с бананом), ваша цель — продержаться у власти как можно дольше.
 
+- **Иностранная помощь (как в оригинале):** в меню ≡ можно попросить деньги у США / КНР / ЕС — +90 млн раз в 8 месяцев, шанс 20–85% зависит от отношений с лучшим партнёром (при 50 — 50%); отказ стоит −2 к отношениям
+- **Партизаны и соседи:** в начале месяца возможны рейды партизан (база 5%/мес, до 25% при нестабильности) и вторжения соседей (база 3%/мес, до 20% при слабой армии/плохих отношениях); исход боя решает сумма сил (охрана, армия, спецслужбы/репутация) и немного везения (±10). Отбито — +1 репутации, провал — −15/−25 млн и −2/−3 репутации; за партию в среднем ~3.5 угрозы. Баланс проверен 1000 симуляциями: шансы переизбраться у 8 стратегий изменились ≤0.7 п.п., медианы совпали ([отчёт](docs/reports/BALANCE-v1.3.md))
 - **Газета без повторов:** 108 сатирических заметок THE RITIMBA TIMES (30 хороших, 30 плохих, 48 нейтральных) + 9 финальных строк — за 24 месяца заметки не повторяются; все переведены и адаптированы на en/es
 - **Локализованная валюта:** в русском — млн ₽, в English — `$500M`, в Español — `$500 M` (символ локальной валюты во всех экранах, способностях, целях и причинах финалов)
 - **SEO и ИИ-агенты:** английские метатеги (title, description, keywords, Open Graph, Twitter Card), canonical + hreflang en/ru/es, JSON-LD (`VideoGame`, `WebSite`, `FAQPage`, `HowTo`), `noscript`-описание, [`llms.txt`](llms.txt), `robots.txt`, `sitemap.xml`, обложка `og-cover.png` 1200×630
@@ -30,13 +32,13 @@
 ![Игровой экран: карточка события и способность](final/screenshots/04-event-batka.png)
 ![Исход решения и газета THE RITIMBA TIMES](final/screenshots/06-outcome-newspaper.png)
 
-Больше скриншотов (десктоп и iPhone), English/Español и описание релиза 1.2.0 — в [RELEASE_NOTES.md](RELEASE_NOTES.md).
+Больше скриншотов (десктоп и iPhone), English/Español и описание релиза 1.3.0 — в [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
 ## Запуск
 
 **Играть онлайн:** https://isalnikov.github.io/Dictator/ (GitHub Pages).
 
-**Скачать и открыть офлайн:** [`final/dictator_new_year_edition.html`](final/dictator_new_year_edition.html) (или `dist/dictator_new_year_edition.html`) двойным кликом в браузере. Ассеты релиза (HTML, `.gz`, `.zip` с нотами и скриншотами) — на [странице релиза](https://github.com/isalnikov/Dictator/releases/tag/v1.2.0).
+**Скачать и открыть офлайн:** [`final/dictator_new_year_edition.html`](final/dictator_new_year_edition.html) (или `dist/dictator_new_year_edition.html`) двойным кликом в браузере. Ассеты релиза (HTML, `.gz`, `.zip` с нотами и скриншотами) — на [странице релиза](https://github.com/isalnikov/Dictator/releases/tag/v1.3.0).
 
 **Играть по Wi-Fi с телефона:**
 
@@ -53,8 +55,8 @@ npm run shots            # переснять 15 скриншотов релиз
 ```bash
 npm install                # dev-зависимости (esbuild, playwright, sharp)
 npm run build              # собрать dist/dictator_new_year_edition.html
-npm test                   # unit + data тесты (node:test), 203 теста
-npm run test:e2e           # Playwright (Chrome): 55 сценариев
+npm test                   # unit + data тесты (node:test), 212 тестов
+npm run test:e2e           # Playwright (Chrome): 56 сценариев
 npm run test:sim           # симуляции баланса основных 15 (8 стратегий × 1000)
 npm run simulate:secrets   # баланс секретных и Батьки: 4 стратегии × 1000 партий × 9 персонажей
 npm run release            # релизный пакет в final/ (HTML, .gz, .zip, README, RELEASE_NOTES, screenshots)

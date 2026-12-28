@@ -1,24 +1,24 @@
 {
   "name": "DICTATOR: New Year Edition",
-  "version": "1.2.0",
-  "generatedAt": "2026-12-28T04:56:58.422Z",
+  "version": "1.3.0",
+  "generatedAt": "2026-12-28T05:26:10.399Z",
   "singleFile": "dictator_new_year_edition.html",
   "sizes": {
-    "distHtml": 1643340,
-    "releaseHtml": 1357858,
-    "gzip": 431864,
-    "js": 1282853,
+    "distHtml": 1655019,
+    "releaseHtml": 1365907,
+    "gzip": 433804,
+    "js": 1290678,
     "css": 60571,
-    "htmlSkeleton": 14434,
-    "savingsBytes": 285482,
-    "savingsPercent": 17.4,
+    "htmlSkeleton": 14658,
+    "savingsBytes": 289112,
+    "savingsPercent": 17.5,
     "gzipPercent": 31.8,
-    "zip": 3907901
+    "zip": 3911531
   },
   "sha256": {
-    "html": "eb83f1cebce631507fa6dfe589e5a925ada8608ca20be8bb2e40815000509467",
-    "gzip": "f5cc04c72b3ba4458fc12b2cbdbea2db2a923e9d9299d537c95136bff58c35c4",
-    "zip": "4d8f0fa78ddb31e1bfd0c5bc65ed0be5a8b87633a14665585459e5be4508f900"
+    "html": "cbd256d339a74b9b8be65d9e75698616dda2449bb1fd6ffb50f32c82abf3af20",
+    "gzip": "dfeae1165f851e0f554a580671198f9b7ad901fa0717370d8a7a8e8973a9636c",
+    "zip": "178d1cb5d65c17ed445ce2b8e017623bf603c1c095c7b879c10a1a44f36f2dcd"
   },
   "optimizations": [
     "JS: esbuild minify (идентификаторы, синтаксис, пробелы), комментарии удалены, charset=utf8",

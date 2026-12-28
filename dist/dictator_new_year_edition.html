@@ -84,7 +84,9 @@
         "3 languages: English, Russian and Spanish with adapted humor",
         "Runs offline in a single HTML file; no install and no account",
         "Touch and keyboard controls, mobile portrait layout, chiptune Web Audio soundtrack",
-        "24-month single-player run; available with ?lang=en, ?lang=es, ?seed= and ?unlock=all parameters"
+        "24-month single-player run; available with ?lang=en, ?lang=es, ?seed= and ?unlock=all parameters",
+        "Foreign aid requests in the menu: ask the USA, China or the EU for money every 8 months",
+        "Partisan raids and neighbour invasions: defence is decided by guard, army, services, reputation and a bit of luck"
       ],
       "keywords": "DICTATOR, New Year Edition, browser game, free strategy game, political strategy, satirical game, turn-based strategy, HTML5 game, offline game, single-player, Ritimbania",
       "sameAs": [
@@ -1909,6 +1911,11 @@ input[type="range"]::-moz-range-thumb {
     "reason.ability_phase": "Способность доступна только перед выбором решения.",
     "reason.ability_none": "У этого персонажа нет способности.",
     "reason.ability_cooldown": "Способность будет доступна через {n} мес.",
+    "reason.aid_cooldown": "Помощь уже просили недавно: следующий запрос будет доступен через {n} мес.",
+    "reason.aid_no_trust": "Партнёры вам не доверяют: нужны отношения ≥ {min} (лучший партнёр сейчас {relation}).",
+    "aid.partner.usa": "США",
+    "aid.partner.china": "КНР",
+    "aid.partner.eu": "ЕС",
     "reason.ended": "Партия завершена.",
     "reason.guard_max": "Охрана уже несёт службу в полную силу (100%).",
     "reason.guard_no_money": "В казне не хватает денег: наём охраны стоит {cost}.",
@@ -1926,6 +1933,12 @@ input[type="range"]::-moz-range-thumb {
     "log.guard_hired": "Охрана усилена: +{step}% (итого {guard}%) за {cost}.",
     "log.helicopter_bought": "Куплен вертолёт за {cost}: если власть рухнет — вы успеете улететь.",
     "log.ending": "Финал: {reason}",
+    "log.aid_received": "Иностранная помощь: {partner} перечислили {amount} в казну (+5 к отношениям).",
+    "log.aid_refused": "Партнёры отказали в помощи: {partner} не впечатлены (−2 к отношениям).",
+    "log.threat.partisans_repelled": "⚔ Партизанский рейд отбит: оборона {def} против {atk} (везение {luck}).",
+    "log.threat.partisans_failed": "⚔ Партизаны прорвали оборону: {def} против {atk} (везение {luck}). Показатели просели.",
+    "log.threat.neighbors_repelled": "⚔ Соседняя страна вторглась, но граница удержана: {def} против {atk} (везение {luck}).",
+    "log.threat.neighbors_failed": "⚔ Соседняя страна прорвала границу: {def} против {atk} (везение {luck}).",
     "log.choice": "{title} → «{label}»",
     "common.nickname": "{first} {roman} «{epithet}»",
     "mech.plan_done": "Пятилетка выполнена на 100%! План — в отчёте, награда — в казне, на складах — пусто.",
@@ -2105,6 +2118,8 @@ input[type="range"]::-moz-range-thumb {
     "menu.title": "Меню",
     "menu.tutorial": "Как играть",
     "menu.ambition": "Уйти на пике — цель выполнена",
+    "menu.foreignAid": "Просить деньги у США / партнёров (+{amount})",
+    "menu.foreignAidCooldown": "Помощь: доступна через {n} мес.",
     "menu.hireGuard": "Нанять охрану +{step}% — {cost}",
     "menu.helicopter": "Купить вертолёт — {cost}",
     "menu.helicopterOwned": "Вертолёт куплен ✓",
@@ -2163,6 +2178,8 @@ input[type="range"]::-moz-range-thumb {
     "toast.sfxOn": "Звуки включены",
     "toast.sfxOff": "Звуки выключены",
     "toast.gameLoaded": "Партия загружена",
+    "toast.aidReceived": "Помощь получена: +{amount} от {partner}",
+    "toast.aidRefused": "{partner} отказали в помощи",
     "toast.guardHired": "Охрана усилена",
     "toast.helicopterBought": "Вертолёт куплен — теперь есть шанс улететь",
     "toast.soundTest": "Тестовый звук проигран"
@@ -2267,6 +2284,11 @@ input[type="range"]::-moz-range-thumb {
     "reason.ability_none": "This character has no ability.",
     "reason.ability_cooldown": "Ability available in {n} mo.",
     "reason.ended": "Game over.",
+    "reason.aid_cooldown": "You asked for aid recently: the next request will be available in {n} months.",
+    "reason.aid_no_trust": "The partners do not trust you enough: relations ≥ {min} required (best partner is at {relation}).",
+    "aid.partner.usa": "the USA",
+    "aid.partner.china": "China",
+    "aid.partner.eu": "the EU",
     "reason.guard_max": "The guard is already on full duty (100%).",
     "reason.guard_no_money": "Not enough money in the treasury: hiring guard costs {cost}.",
     "reason.heli_owned": "The helicopter is already bought and fueled.",
@@ -2284,6 +2306,12 @@ input[type="range"]::-moz-range-thumb {
     "log.helicopter_bought": "Helicopter bought for {cost}: if the government falls — you’ll make it out in time.",
     "log.ending": "Ending: {reason}",
     "log.choice": "{title} → “{label}”",
+    "log.aid_received": "Foreign aid: {partner} transferred {amount} to the treasury (+5 relations).",
+    "log.aid_refused": "Aid request refused: {partner} were not impressed (−2 relations).",
+    "log.threat.partisans_repelled": "⚔ Partisan raid repelled: defence {def} against {atk} (luck {luck}).",
+    "log.threat.partisans_failed": "⚔ Partisans broke through: {def} against {atk} (luck {luck}). The country is shaken.",
+    "log.threat.neighbors_repelled": "⚔ A neighbouring country invaded, but the border held: {def} against {atk} (luck {luck}).",
+    "log.threat.neighbors_failed": "⚔ A neighbouring country broke through the border: {def} against {atk} (luck {luck}).",
     "common.nickname": "{first} {roman} “{epithet}”",
     "mech.plan_done": "Five-Year Plan completed 100%! The plan is in the report, the reward is in the treasury, the warehouses are empty.",
     "mech.scheme_done": "WORLD DOMINATION PLAN EXECUTED! The world is (finally) yours. Karen still has doubts.",
@@ -2463,6 +2491,8 @@ input[type="range"]::-moz-range-thumb {
     "menu.tutorial": "How to play",
     "menu.ambition": "Bow out on a high note — goal achieved",
     "menu.hireGuard": "Hire guard +{step}% — {cost}",
+    "menu.foreignAid": "Ask the USA / partners for money (+{amount})",
+    "menu.foreignAidCooldown": "Aid: available in {n} months",
     "menu.helicopter": "Buy helicopter — {cost}",
     "menu.helicopterOwned": "Helicopter bought ✓",
     "menu.resume": "Resume game",
@@ -2521,6 +2551,8 @@ input[type="range"]::-moz-range-thumb {
     "toast.sfxOff": "Sounds off",
     "toast.gameLoaded": "Game loaded",
     "toast.guardHired": "Guard reinforced",
+    "toast.aidReceived": "Aid received: +{amount} from {partner}",
+    "toast.aidRefused": "{partner} refused aid",
     "toast.helicopterBought": "Helicopter bought — now you have a way out",
     "toast.soundTest": "Test sound played"
   };
@@ -2624,6 +2656,11 @@ input[type="range"]::-moz-range-thumb {
     "reason.ability_none": "Este personaje no tiene habilidad.",
     "reason.ability_cooldown": "La habilidad estará disponible en {n} meses.",
     "reason.ended": "Partida terminada.",
+    "reason.aid_cooldown": "Ya pediste ayuda hace poco: la próxima solicitud estará disponible en {n} meses.",
+    "reason.aid_no_trust": "Los socios no confían lo suficiente en ti: se necesitan relaciones ≥ {min} (el mejor socio está en {relation}).",
+    "aid.partner.usa": "EE. UU.",
+    "aid.partner.china": "China",
+    "aid.partner.eu": "la UE",
     "reason.guard_max": "La guardia ya está en servicio a plena potencia (100%).",
     "reason.guard_no_money": "No hay dinero suficiente en el tesoro: contratar a la guardia cuesta {cost}.",
     "reason.heli_owned": "El helicóptero ya está comprado y con el depósito lleno.",
@@ -2641,6 +2678,12 @@ input[type="range"]::-moz-range-thumb {
     "log.helicopter_bought": "Helicóptero comprado por {cost}: si el poder se derrumba, tú ya habrás volado.",
     "log.ending": "Final: {reason}",
     "log.choice": "{title} → «{label}»",
+    "log.aid_received": "Ayuda exterior: {partner} transfirió {amount} al tesoro (+5 a las relaciones).",
+    "log.aid_refused": "Solicitud de ayuda rechazada: {partner} dijo que no (−2 a las relaciones).",
+    "log.threat.partisans_repelled": "⚔ Rechazado un ataque partisano: defensa {def} frente a {atk} (suerte {luck}).",
+    "log.threat.partisans_failed": "⚔ Los partisanos rompieron las defensas: {def} frente a {atk} (suerte {luck}). El país tiembla.",
+    "log.threat.neighbors_repelled": "⚔ Un país vecino invadió, pero la frontera aguantó: {def} frente a {atk} (suerte {luck}).",
+    "log.threat.neighbors_failed": "⚔ Un país vecino rompió la frontera: {def} frente a {atk} (suerte {luck}).",
     "common.nickname": "{first} {roman} «{epithet}»",
     "mech.plan_done": "¡Plan quinquenal cumplido al 100%! El plan — en el informe, la recompensa — en el tesoro, los almacenes — vacíos.",
     "mech.scheme_done": "¡PLAN DE DOMINACIÓN MUNDIAL EJECUTADO! El mundo (por fin) es tuyo. Karen sigue teniendo sus dudas.",
@@ -2820,6 +2863,8 @@ input[type="range"]::-moz-range-thumb {
     "menu.tutorial": "Cómo jugar",
     "menu.ambition": "Retirarse en la cima — objetivo cumplido",
     "menu.hireGuard": "Contratar guardia +{step}% — {cost}",
+    "menu.foreignAid": "Pedir dinero a EE. UU. / socios (+{amount})",
+    "menu.foreignAidCooldown": "Ayuda: disponible en {n} meses",
     "menu.helicopter": "Comprar helicóptero — {cost}",
     "menu.helicopterOwned": "Helicóptero comprado ✓",
     "menu.resume": "Continuar la partida",
@@ -2878,6 +2923,8 @@ input[type="range"]::-moz-range-thumb {
     "toast.sfxOff": "Sonidos desactivados",
     "toast.gameLoaded": "Partida cargada",
     "toast.guardHired": "Guardia reforzada",
+    "toast.aidReceived": "Ayuda recibida: +{amount} de {partner}",
+    "toast.aidRefused": "{partner} rechazó la ayuda",
     "toast.helicopterBought": "Helicóptero comprado — ahora tienes oportunidad de volar",
     "toast.soundTest": "Sonido de prueba reproducido"
   };
@@ -13489,7 +13536,7 @@ input[type="range"]::-moz-range-thumb {
       // { id, reason, result } в фазе ended
       lastEventId: null,
       monthReport: null,
-      counters: { eventsSeen: 0, choices: 0, promisesKept: 0, abilitiesUsed: 0, goalDone: 0 },
+      counters: { eventsSeen: 0, choices: 0, promisesKept: 0, abilitiesUsed: 0, goalDone: 0, threatsRepelled: 0, threatsFailed: 0, aidReceived: 0 },
       ability: { lastUsed: -99 }
     };
     initMeters(state);
@@ -20488,8 +20535,85 @@ input[type="range"]::-moz-range-thumb {
   ];
   var EVENT_BY_ID = Object.fromEntries(EVENTS.map((e) => [e.id, e]));
 
+  // src/js/core/threats.js
+  var PARTISAN_BASE_CHANCE = 0.05;
+  var NEIGHBOR_BASE_CHANCE = 0.03;
+  var THREAT_LUCK = 10;
+  var MAX_PARTISAN_CHANCE = 0.25;
+  var MAX_NEIGHBOR_CHANCE = 0.2;
+  function addLog(state, text, kind = "threat") {
+    state.log.push({ month: state.month, text, kind });
+    if (state.log.length > 60) state.log.splice(0, state.log.length - 60);
+  }
+  function threatChances(state) {
+    const s = state.stats;
+    const partisans = Math.min(
+      MAX_PARTISAN_CHANCE,
+      PARTISAN_BASE_CHANCE + Math.max(0, 45 - s.stability) * 4e-3 + Math.max(0, 45 - s.popularity) * 3e-3 + Math.max(0, (s.corruption || 0) - 50) * 1e-3
+    );
+    const bestRelation = Math.max(Number(s.usa) || 0, Number(s.china) || 0, Number(s.eu) || 0);
+    const neighbors = Math.min(
+      MAX_NEIGHBOR_CHANCE,
+      NEIGHBOR_BASE_CHANCE + Math.max(0, 40 - s.army) * 3e-3 + Math.max(0, 40 - bestRelation) * 2e-3 + Math.max(0, state.month - 24) * 5e-4
+    );
+    return { partisans, neighbors };
+  }
+  function resolveBattle(state, kind, luck = 0, enemyRoll = 0) {
+    const s = state.stats;
+    let base;
+    let attackBase;
+    if (kind === "partisans") {
+      base = (s.guard || 0) * 0.6 + s.army * 0.7 + (s.services || 0) * 0.25;
+      attackBase = 42 + state.month * 0.35;
+    } else {
+      base = s.army * 0.9 + (s.guard || 0) * 0.35 + (s.services || 0) * 0.25 + (s.reputation || 0) * 0.1;
+      attackBase = 48 + state.month * 0.3;
+    }
+    const defense = Math.round(base + luck);
+    const attack = Math.round(attackBase + enemyRoll);
+    return { defense, attack, repelled: defense >= attack };
+  }
+  var THREAT_EFFECTS = {
+    partisans: {
+      repelled: { reputation: 1 },
+      failed: { treasury: -15, reputation: -2 }
+    },
+    neighbors: {
+      repelled: { reputation: 1 },
+      failed: { treasury: -25, reputation: -3 }
+    }
+  };
+  function resolveThreat(state, kind, rng) {
+    const isPartisan = kind === "partisans";
+    const useRng = rng || subRng(state, "threat");
+    const luck = useRng.int(THREAT_LUCK * 2 + 1) - THREAT_LUCK;
+    const enemyRoll = useRng.int(isPartisan ? 23 : 26);
+    const battle = resolveBattle(state, kind, luck, enemyRoll);
+    const effects = THREAT_EFFECTS[kind][battle.repelled ? "repelled" : "failed"];
+    const deltas = applyEffects(state, effects);
+    state.counters = state.counters || {};
+    if (battle.repelled) state.counters.threatsRepelled = (state.counters.threatsRepelled || 0) + 1;
+    else state.counters.threatsFailed = (state.counters.threatsFailed || 0) + 1;
+    const byKind = state.counters.threatsByKind || (state.counters.threatsByKind = {});
+    byKind[kind] = (byKind[kind] || 0) + 1;
+    state.flags.lastThreat = { month: state.month, kind, repelled: battle.repelled };
+    const luckText = luck > 0 ? `+${luck}` : String(luck);
+    const key = `log.threat.${kind}_${battle.repelled ? "repelled" : "failed"}`;
+    const text = t(key, { def: battle.defense, atk: battle.attack, luck: luckText });
+    addLog(state, text, "threat");
+    return { kind, repelled: battle.repelled, defense: battle.defense, attack: battle.attack, luck, deltas, text };
+  }
+  function resolveThreats(state, rng) {
+    const useRng = rng || subRng(state, "threat");
+    const chances = threatChances(state);
+    const events = [];
+    if (useRng.chance(chances.partisans)) events.push(resolveThreat(state, "partisans", useRng));
+    if (useRng.chance(chances.neighbors)) events.push(resolveThreat(state, "neighbors", useRng));
+    return events;
+  }
+
   // src/js/core/engine.js
-  function addLog(state, text, kind = "info") {
+  function addLog2(state, text, kind = "info") {
     state.log.push({ month: state.month, text, kind });
     if (state.log.length > 60) state.log.splice(0, state.log.length - 60);
   }
@@ -20499,7 +20623,7 @@ input[type="range"]::-moz-range-thumb {
     if (state.month < GOAL_MIN_MONTH) return false;
     if (!goalMet(state)) return false;
     state.counters.goalDone = 1;
-    addLog(state, t("log.goal_done", { goal: localizedChar(CHAR_BY_ID[state.charId]).goal.desc }), "goal");
+    addLog2(state, t("log.goal_done", { goal: localizedChar(CHAR_BY_ID[state.charId]).goal.desc }), "goal");
     return true;
   }
   function retireOnTop(state) {
@@ -20515,13 +20639,13 @@ input[type="range"]::-moz-range-thumb {
       state.used[ev.id] = state.month;
       state.lastEventId = ev.id;
       state.counters.eventsSeen += 1;
-      addLog(state, t("log.month1", { title: localizedEvent(ev).title }), "event");
+      addLog2(state, t("log.month1", { title: localizedEvent(ev).title }), "event");
     }
     state.phase = ev ? "event" : "ended";
     return state;
   }
   function startMonth(state) {
-    const report = { pending: [], economy: null, deltas: {}, meterDeltas: {}, notes: [] };
+    const report = { pending: [], economy: null, deltas: {}, meterDeltas: {}, notes: [], threats: [] };
     ensureMeters(state);
     const metersBefore = { ...state.meters };
     const due = state.pending.filter((p) => p.due <= state.month);
@@ -20531,7 +20655,7 @@ input[type="range"]::-moz-range-thumb {
       applyMeters(state, p.meters);
       report.pending.push({ text: p.text, deltas: d });
       report.deltas = mergeDeltas(report.deltas, d);
-      addLog(state, p.text, "delayed");
+      addLog2(state, p.text, "delayed");
     }
     const econ = computeEconomy(state);
     const econDeltas = applyEffects(state, { ...econ.drifts, treasury: econ.net });
@@ -20542,17 +20666,25 @@ input[type="range"]::-moz-range-thumb {
     applyMeters(state, mech.meters);
     for (const n of mech.notes) {
       report.notes.push(n);
-      addLog(state, n, "mechanic");
+      addLog2(state, n, "mechanic");
     }
     const settled = settleMeters(state);
     if (Object.keys(settled.effects).length) report.deltas = mergeDeltas(report.deltas, applyEffects(state, settled.effects));
     for (const t2 of settled.texts) {
       report.notes.push(t2);
-      addLog(state, `⚙ ${t2}`, "mechanic");
+      addLog2(state, `⚙ ${t2}`, "mechanic");
     }
     for (const k of Object.keys(state.meters)) {
       const diff = Math.round((state.meters[k] - (metersBefore[k] ?? 0)) * 10) / 10;
       if (diff !== 0) report.meterDeltas[k] = diff;
+    }
+    const threats = resolveThreats(state);
+    if (threats.length) {
+      report.threats = threats;
+      for (const th of threats) {
+        report.deltas = mergeDeltas(report.deltas, th.deltas);
+        report.notes.push(th.text);
+      }
     }
     state.monthReport = report;
     updateGoal(state);
@@ -20569,7 +20701,7 @@ input[type="range"]::-moz-range-thumb {
     state.used[ev.id] = state.month;
     state.lastEventId = ev.id;
     state.counters.eventsSeen += 1;
-    addLog(state, `${monthLabel(state.month)}: ${localizedEvent(ev).title}`, "event");
+    addLog2(state, `${monthLabel(state.month)}: ${localizedEvent(ev).title}`, "event");
     return state;
   }
   function currentEvent(state) {
@@ -20604,10 +20736,10 @@ input[type="range"]::-moz-range-thumb {
       for (const k of Object.keys(deltas)) delete deltas[k];
       Object.assign(deltas, merged);
     }
-    for (const t2 of settled.texts) addLog(state, `⚙ ${t2}`, "mechanic");
+    for (const t2 of settled.texts) addLog2(state, `⚙ ${t2}`, "mechanic");
     if (opt.flag) state.flags[opt.flag] = true;
     state.counters.choices += 1;
-    addLog(state, t("log.choice", { title: ev.title, label: opt.label }), "choice");
+    addLog2(state, t("log.choice", { title: ev.title, label: opt.label }), "choice");
     state.outcome = {
       eventId: ev.id,
       optionIdx: idx,
@@ -20681,12 +20813,12 @@ input[type="range"]::-moz-range-thumb {
       for (const k of Object.keys(deltas)) delete deltas[k];
       Object.assign(deltas, merged);
     }
-    for (const t2 of settled.texts) addLog(state, `⚙ ${t2}`, "mechanic");
+    for (const t2 of settled.texts) addLog2(state, `⚙ ${t2}`, "mechanic");
     const localText = tx(res.text);
     const text = settled.texts.length ? `${localText} ${settled.texts.join(" ")}` : localText;
     state.ability.lastUsed = state.month;
     state.counters.abilitiesUsed += 1;
-    addLog(state, `✦ ${ch.ability.name}: ${text}`, "ability");
+    addLog2(state, `✦ ${ch.ability.name}: ${text}`, "ability");
     const meterTotal = { ...meterDeltas };
     for (const [k, v] of Object.entries(settled.meters || {})) {
       const sum = Math.round(((meterTotal[k] || 0) + v) * 10) / 10;
@@ -20708,7 +20840,7 @@ input[type="range"]::-moz-range-thumb {
     if (end.repel) {
       state.flags.repelMonth = state.month;
       const deltas = applyEffects(state, { guard: -20, army: -10, stability: -5, popularity: -3 });
-      addLog(state, `⚔ ${end.reason}`, "repel");
+      addLog2(state, `⚔ ${end.reason}`, "repel");
       return { upheld: true, deltas };
     }
     if (state.flags.helicopter && OVERTHROW_ENDINGS.includes(end.id)) {
@@ -20732,7 +20864,7 @@ input[type="range"]::-moz-range-thumb {
     if (state.stats.treasury < GUARD_HIRE_COST) return { ok: false, reason: t("reason.guard_no_money", { cost: fmtMoney(GUARD_HIRE_COST) }) };
     state.stats.treasury = clampStat("treasury", state.stats.treasury - GUARD_HIRE_COST);
     state.stats.guard = clampStat("guard", state.stats.guard + GUARD_HIRE_STEP);
-    addLog(state, t("log.guard_hired", { step: GUARD_HIRE_STEP, guard: Math.round(state.stats.guard), cost: fmtMoney(GUARD_HIRE_COST) }), "action");
+    addLog2(state, t("log.guard_hired", { step: GUARD_HIRE_STEP, guard: Math.round(state.stats.guard), cost: fmtMoney(GUARD_HIRE_COST) }), "action");
     return { ok: true, cost: GUARD_HIRE_COST, guard: state.stats.guard };
   }
   function buyHelicopter(state) {
@@ -20741,7 +20873,7 @@ input[type="range"]::-moz-range-thumb {
     if (state.stats.treasury < HELICOPTER_COST) return { ok: false, reason: t("reason.heli_no_money", { cost: fmtMoney(HELICOPTER_COST) }) };
     state.stats.treasury = clampStat("treasury", state.stats.treasury - HELICOPTER_COST);
     state.flags.helicopter = true;
-    addLog(state, t("log.helicopter_bought", { cost: fmtMoney(HELICOPTER_COST) }), "action");
+    addLog2(state, t("log.helicopter_bought", { cost: fmtMoney(HELICOPTER_COST) }), "action");
     return { ok: true, cost: HELICOPTER_COST };
   }
   function resign(state) {
@@ -20766,7 +20898,7 @@ input[type="range"]::-moz-range-thumb {
     if (state.phase === "ended" && state.ending) return state;
     state.ending = { id, reason, result: buildResult(state, id) };
     state.phase = "ended";
-    addLog(state, t("log.ending", { reason }), "ending");
+    addLog2(state, t("log.ending", { reason }), "ending");
     return state;
   }
 
@@ -20924,6 +21056,57 @@ input[type="range"]::-moz-range-thumb {
     if (unlocked.includes(id)) return null;
     saveUnlockedSecrets(storage, [...unlocked, id]);
     return id;
+  }
+
+  // src/js/core/aid.js
+  var FOREIGN_AID_AMOUNT = 90;
+  var FOREIGN_AID_COOLDOWN = 8;
+  var FOREIGN_AID_MIN_RELATION = 35;
+  var FOREIGN_AID_PARTNERS = ["usa", "china", "eu"];
+  function addLog3(state, text, kind = "action") {
+    state.log.push({ month: state.month, text, kind });
+    if (state.log.length > 60) state.log.splice(0, state.log.length - 60);
+  }
+  function bestAidPartner(state) {
+    let best = { id: "usa", stat: "usa", relation: Number(state.stats.usa) || 0 };
+    for (const id of FOREIGN_AID_PARTNERS.slice(1)) {
+      const relation = Number(state.stats[id]) || 0;
+      if (relation > best.relation) best = { id, stat: id, relation };
+    }
+    return best;
+  }
+  function aidCooldownLeft(state) {
+    const last = state.flags && state.flags.lastAidMonth;
+    if (last == null) return 0;
+    return Math.max(0, FOREIGN_AID_COOLDOWN - (state.month - last));
+  }
+  function aidChance(state, partner = bestAidPartner(state)) {
+    return Math.min(0.85, Math.max(0.2, 0.15 + partner.relation * 7e-3));
+  }
+  function requestForeignAid(state) {
+    if (state.phase === "ended") return { ok: false, reason: t("reason.ended") };
+    const cd = aidCooldownLeft(state);
+    if (cd > 0) return { ok: false, reason: t("reason.aid_cooldown", { n: cd }) };
+    const partner = bestAidPartner(state);
+    if (partner.relation < FOREIGN_AID_MIN_RELATION) {
+      return {
+        ok: false,
+        reason: t("reason.aid_no_trust", { relation: Math.round(partner.relation), min: FOREIGN_AID_MIN_RELATION })
+      };
+    }
+    state.flags.lastAidMonth = state.month;
+    const chance = aidChance(state, partner);
+    const success = subRng(state, "aid").chance(chance);
+    const partnerName = t(`aid.partner.${partner.id}`);
+    if (success) {
+      const deltas2 = applyEffects(state, { treasury: FOREIGN_AID_AMOUNT, [partner.stat]: 5 });
+      state.counters.aidReceived = (state.counters.aidReceived || 0) + 1;
+      addLog3(state, t("log.aid_received", { partner: partnerName, amount: fmtMoney(FOREIGN_AID_AMOUNT) }), "action");
+      return { ok: true, success: true, partner: partner.id, amount: FOREIGN_AID_AMOUNT, chance, deltas: deltas2 };
+    }
+    const deltas = applyEffects(state, { [partner.stat]: -2 });
+    addLog3(state, t("log.aid_refused", { partner: partnerName }), "action");
+    return { ok: true, success: false, partner: partner.id, amount: 0, chance, deltas };
   }
 
   // src/js/audio/synth-core.js
@@ -22782,12 +22965,14 @@ input[type="range"]::-moz-range-thumb {
     const inGame = S.screen === "game" && S.game && S.game.phase !== "ended";
     const goalDone = inGame && S.game.counters && S.game.counters.goalDone;
     const heli = !!(inGame && S.game.flags && S.game.flags.helicopter);
+    const aidCd = inGame ? aidCooldownLeft(S.game) : 0;
     return `<div class="modal-card" role="dialog" aria-modal="true" aria-label="${t("menu.title")}">
     <div class="modal-title">${t("menu.title")}</div>
     <div class="menu-list">
       <button type="button" class="btn btn-primary" data-action="menu-resume">${t("menu.resume")}</button>
       ${goalDone ? `<button type="button" class="btn btn-primary" data-action="menu-ambition" data-testid="menu-ambition">★ ${t("menu.ambition")}</button>` : ""}
-      ${inGame ? `<button type="button" class="btn" data-action="menu-hire-guard" data-testid="menu-hire-guard">${t("menu.hireGuard", { step: GUARD_HIRE_STEP, cost: fmtMoney(GUARD_HIRE_COST) })}</button>
+      ${inGame ? `<button type="button" class="btn" data-action="menu-foreign-aid" data-testid="menu-foreign-aid" ${aidCd > 0 ? "disabled" : ""}>${aidCd > 0 ? t("menu.foreignAidCooldown", { n: aidCd }) : t("menu.foreignAid", { amount: fmtMoney(FOREIGN_AID_AMOUNT) })}</button>
+      <button type="button" class="btn" data-action="menu-hire-guard" data-testid="menu-hire-guard">${t("menu.hireGuard", { step: GUARD_HIRE_STEP, cost: fmtMoney(GUARD_HIRE_COST) })}</button>
       <button type="button" class="btn" data-action="menu-buy-helicopter" data-testid="menu-buy-helicopter" ${heli ? "disabled" : ""}>${heli ? t("menu.helicopterOwned") : t("menu.helicopter", { cost: fmtMoney(HELICOPTER_COST) })}</button>` : ""}
       <button type="button" class="btn" data-action="menu-tutorial" data-testid="menu-tutorial">${t("menu.tutorial")}</button>
       <button type="button" class="btn" data-action="menu-settings">${t("menu.settings")}</button>
@@ -23312,6 +23497,19 @@ input[type="range"]::-moz-range-thumb {
           S.confirmKind = "ambition";
           render();
           break;
+        case "menu-foreign-aid": {
+          const r = requestForeignAid(S.game);
+          if (!r.ok) {
+            toast(r.reason, "error");
+            break;
+          }
+          audio.unlock();
+          audio.playSfx(r.success ? "money_gain" : "crisis_economic");
+          S.modal = "menu";
+          persist();
+          toast(r.success ? t("toast.aidReceived", { amount: fmtMoney(r.amount), partner: t("aid.partner." + r.partner) }) : t("toast.aidRefused", { partner: t("aid.partner." + r.partner) }));
+          break;
+        }
         case "menu-hire-guard": {
           const r = hireGuard(S.game);
           if (!r.ok) {

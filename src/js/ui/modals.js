@@ -2,6 +2,7 @@
 import { t } from '../core/i18n.js';
 import { fmtMoney } from '../core/format.js';
 import { GUARD_HIRE_COST, GUARD_HIRE_STEP, HELICOPTER_COST } from '../core/engine.js';
+import { FOREIGN_AID_AMOUNT, aidCooldownLeft } from '../core/aid.js';
 import { LOCALES, getLocale } from '../core/i18n.js';
 import { localizedChar } from '../core/content.js';
 import { SECRET_CHARACTERS, SUPER_SECRET_CHARACTER, CHAR_BY_ID } from '../data/characters.js';
@@ -57,12 +58,14 @@ function menuHTML(S) {
   const inGame = S.screen === 'game' && S.game && S.game.phase !== 'ended';
   const goalDone = inGame && S.game.counters && S.game.counters.goalDone;
   const heli = !!(inGame && S.game.flags && S.game.flags.helicopter);
+  const aidCd = inGame ? aidCooldownLeft(S.game) : 0;
   return `<div class="modal-card" role="dialog" aria-modal="true" aria-label="${t('menu.title')}">
     <div class="modal-title">${t('menu.title')}</div>
     <div class="menu-list">
       <button type="button" class="btn btn-primary" data-action="menu-resume">${t('menu.resume')}</button>
       ${goalDone ? `<button type="button" class="btn btn-primary" data-action="menu-ambition" data-testid="menu-ambition">★ ${t('menu.ambition')}</button>` : ''}
-      ${inGame ? `<button type="button" class="btn" data-action="menu-hire-guard" data-testid="menu-hire-guard">${t('menu.hireGuard', { step: GUARD_HIRE_STEP, cost: fmtMoney(GUARD_HIRE_COST) })}</button>
+      ${inGame ? `<button type="button" class="btn" data-action="menu-foreign-aid" data-testid="menu-foreign-aid" ${aidCd > 0 ? 'disabled' : ''}>${aidCd > 0 ? t('menu.foreignAidCooldown', { n: aidCd }) : t('menu.foreignAid', { amount: fmtMoney(FOREIGN_AID_AMOUNT) })}</button>
+      <button type="button" class="btn" data-action="menu-hire-guard" data-testid="menu-hire-guard">${t('menu.hireGuard', { step: GUARD_HIRE_STEP, cost: fmtMoney(GUARD_HIRE_COST) })}</button>
       <button type="button" class="btn" data-action="menu-buy-helicopter" data-testid="menu-buy-helicopter" ${heli ? 'disabled' : ''}>${heli ? t('menu.helicopterOwned') : t('menu.helicopter', { cost: fmtMoney(HELICOPTER_COST) })}</button>` : ''}
       <button type="button" class="btn" data-action="menu-tutorial" data-testid="menu-tutorial">${t('menu.tutorial')}</button>
       <button type="button" class="btn" data-action="menu-settings">${t('menu.settings')}</button>

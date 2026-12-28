@@ -5,6 +5,8 @@ import { t, setLocale, getLocale, LOCALES } from '../core/i18n.js';
 import { localizedChar } from '../core/content.js';
 import * as engine from '../core/engine.js';
 import * as save from '../core/save.js';
+import { requestForeignAid } from '../core/aid.js';
+import { fmtMoney } from '../core/format.js';
 import { AudioManager } from '../audio/manager.js';
 import { renderSelect, plateInfo } from './select.js';
 import { renderGame } from './game.js';
@@ -433,6 +435,18 @@ export function createApp(root, opts = {}) {
         S.modal = null; S.game = null; S.screen = 'select'; S.plate = null; refreshSecrets();
         refreshSaveInfo(); audio.stopMusic(); audio.unlock(); audio.playMusic('tribute_bonnie', { cutSfx: true }); render(); break;
       case 'menu-ambition': S.modal = 'confirm'; S.confirmKind = 'ambition'; render(); break;
+      case 'menu-foreign-aid': {
+        const r = requestForeignAid(S.game);
+        if (!r.ok) { toast(r.reason, 'error'); break; }
+        audio.unlock();
+        audio.playSfx(r.success ? 'money_gain' : 'crisis_economic');
+        S.modal = 'menu';
+        persist();
+        toast(r.success
+          ? t('toast.aidReceived', { amount: fmtMoney(r.amount), partner: t('aid.partner.' + r.partner) })
+          : t('toast.aidRefused', { partner: t('aid.partner.' + r.partner) }));
+        break;
+      }
       case 'menu-hire-guard': {
         const r = engine.hireGuard(S.game);
         if (!r.ok) { toast(r.reason, 'error'); break; }

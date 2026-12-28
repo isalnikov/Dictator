@@ -11,6 +11,7 @@ import { CHAR_BY_ID } from '../data/characters.js';
 import { EVENTS, EVENT_BY_ID } from '../data/events/index.js';
 import { t } from './i18n.js';
 import { fmtMoney } from './format.js';
+import { resolveThreats } from './threats.js';
 import { localizedEvent, localizedChar, tx } from './content.js';
 
 export { createInitialState };
@@ -67,7 +68,7 @@ export function startGame(charId, seed = Date.now()) {
 
 /** Начало месяца state.month: отложенные эффекты → экономика → проверка конца → выбор события. */
 export function startMonth(state) {
-  const report = { pending: [], economy: null, deltas: {}, meterDeltas: {}, notes: [] };
+  const report = { pending: [], economy: null, deltas: {}, meterDeltas: {}, notes: [], threats: [] };
   ensureMeters(state);
   const metersBefore = { ...state.meters };
 
@@ -99,6 +100,17 @@ export function startMonth(state) {
   for (const k of Object.keys(state.meters)) {
     const diff = Math.round((state.meters[k] - (metersBefore[k] ?? 0)) * 10) / 10;
     if (diff !== 0) report.meterDeltas[k] = diff;
+  }
+
+  // 2c. Партизанские рейды и нападения соседей: силы + везение; отбитая угроза даёт престиж,
+  // провал бьёт по показателям (и может привести к революции/перевороту в шаге 3).
+  const threats = resolveThreats(state);
+  if (threats.length) {
+    report.threats = threats;
+    for (const th of threats) {
+      report.deltas = mergeDeltas(report.deltas, th.deltas);
+      report.notes.push(th.text);
+    }
   }
   state.monthReport = report;
 

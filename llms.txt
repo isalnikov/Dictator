@@ -37,6 +37,8 @@ There is no install, no account, no ads, no tracking and no network activity dur
 - Events: 207 events, 620 choice options, 235 delayed consequences.
 - Endings: 9 (re-election, potato empire, coup, revolution, impeachment, bankruptcy, resignation, escape, ambition).
 - Newspaper: THE RITIMBA TIMES — 108 satirical news items (30 positive, 30 negative, 48 neutral) plus 9 ending lines; designed so a 24-month run does not repeat a line.
+- Foreign aid: in the in-game menu (≡) you can ask the USA, China or the EU for money (+$90M) once every 8 months; success chance is 20–85% based on relations with the best partner (relations 50 = 50%), success gives +5 relations, refusal costs −2 relations. Below 35 relations the request is refused without cooldown.
+- Attacks: each month partisans (base 5%/month, up to 25% in instability) and neighbours (base 3%/month, up to 20% with weak army/low relations) may attack. Defence = guard/army/services/reputation plus luck (−10…+10) versus an enemy roll; repelled attacks give +1 reputation, failed ones cost $15M/$25M and −2/−3 reputation. Observed average: ~3.5 attacks per game (~2.6 partisan raids and ~1.0 neighbour incursion).
 - Meters: treasury, popularity, stability, economy, army, guard, services, oligarchs, bureaucracy, media, inflation, corruption, reputation, wealth, plus character-specific meters.
 - Sound: original chiptune soundtrack and sound effects generated at runtime with the Web Audio API (no audio files).
 - Price: free (USD 0). No registration, no ads, no tracking.

@@ -172,6 +172,10 @@ export function playGame(charId, strategyId, seed) {
     grade: st.ending ? st.ending.result.grade : '-',
     abilities,
     stats: st.stats,
+    threatsRepelled: (st.counters && st.counters.threatsRepelled) || 0,
+    threatsFailed: (st.counters && st.counters.threatsFailed) || 0,
+    threatsPartisans: (st.counters && st.counters.threatsByKind && st.counters.threatsByKind.partisans) || 0,
+    threatsNeighbors: (st.counters && st.counters.threatsByKind && st.counters.threatsByKind.neighbors) || 0,
     guardHit: guard >= 400,
   };
 }
@@ -205,6 +209,10 @@ function summarize(rows) {
     survive24: pct(rows.filter((r) => r.months >= 24).length),
     reelected: pct(rows.filter((r) => r.endingId === 'reelection').length),
     meanScore: Math.round(scores.reduce((a, b) => a + b, 0) / n),
+    threatsRepelled: +(rows.reduce((a, r) => a + (r.threatsRepelled || 0), 0) / n).toFixed(2),
+    threatsFailed: +(rows.reduce((a, r) => a + (r.threatsFailed || 0), 0) / n).toFixed(2),
+    threatsPartisans: +(rows.reduce((a, r) => a + (r.threatsPartisans || 0), 0) / n).toFixed(2),
+    threatsNeighbors: +(rows.reduce((a, r) => a + (r.threatsNeighbors || 0), 0) / n).toFixed(2),
     endings,
   };
 }
@@ -297,10 +305,10 @@ function renderMarkdown(s) {
   L.push('');
   L.push('## По стратегиям');
   L.push('');
-  L.push('| Стратегия | Медиана мес. | Среднее | P25 | P75 | P90 | Макс | ≥12 мес | ≥24 мес | Переизбрание | Ср. очки |');
-  L.push('|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|');
+  L.push('| Стратегия | Медиана мес. | Среднее | P25 | P75 | P90 | Макс | ≥12 мес | ≥24 мес | Переизбрание | Ср. очки | Партизаны/соседи | Отбито/провал |');
+  L.push('|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|');
   for (const [sid, r] of Object.entries(s.byStrategy)) {
-    L.push(`| ${sid} — ${STRATEGIES[sid].title} | ${r.medianMonths} | ${r.meanMonths} | ${r.p25} | ${r.p75} | ${r.p90} | ${r.maxMonths} | ${r.survive12}% | ${r.survive24}% | ${r.reelected}% | ${r.meanScore} |`);
+    L.push(`| ${sid} — ${STRATEGIES[sid].title} | ${r.medianMonths} | ${r.meanMonths} | ${r.p25} | ${r.p75} | ${r.p90} | ${r.maxMonths} | ${r.survive12}% | ${r.survive24}% | ${r.reelected}% | ${r.meanScore} | ${r.threatsPartisans ?? 0}/${r.threatsNeighbors ?? 0} | ${r.threatsRepelled ?? 0}/${r.threatsFailed ?? 0} |`);
   }
   L.push('');
   L.push('## Распределение концовок по стратегиям (доля, %)');
