@@ -1,9 +1,15 @@
 // Экран выбора персонажа: сетка 4×4 (15 персонажей + RANDOM), имя под сеткой, без кнопки подтверждения.
-import { CHARACTERS, CHAR_BY_ID, SECRET_CHARACTER_IDS } from '../data/characters.js';
+import { CHARACTERS, CHAR_BY_ID, COLLECTIBLE_IDS } from '../data/characters.js';
 import { ART } from '../data/art.js';
 import { t } from '../core/i18n.js';
 import { esc } from './html.js';
 
+/**
+ * Портрет персонажа для карточки выбора: <img> с артом из ART,
+ * либо запасная буква имени, если арта нет.
+ * @param {object} c персонаж из CHARACTERS
+ * @returns {string} HTML
+ */
 function portraitHTML(c) {
   const art = ART[`portrait:${c.portrait}`];
   return art
@@ -24,6 +30,14 @@ export function plateInfo(id) {
   return `<div class="plate-name">${t('select.prompt')}</div><div class="plate-title">${t('select.hint')}</div>`;
 }
 
+/**
+ * Рендер экрана выбора персонажа: сетка 4×4 (15 карточек + RANDOM), верхняя панель
+ * (секретная коллекция ★, музыка, настройки), нижняя «тарелка» с именем наведённого
+ * персонажа и кнопка «Продолжить» при наличии сохранения.
+ * @param {object} S состояние приложения (S.plate — подсветка, S.picking — анимация выбора,
+ *                 S.unlockedSecrets — открытая коллекция, S.saveInfo — сохранение)
+ * @returns {string} HTML экрана; кнопки помечены data-action, их обрабатывает app.onClick
+ */
 export function renderSelect(S) {
   const saveInfo = S.saveInfo;
 
@@ -44,7 +58,7 @@ export function renderSelect(S) {
 
   const plate = plateInfo(S.plate);
   const unlockedCount = (S.unlockedSecrets || []).length;
-  const secretsTotal = SECRET_CHARACTER_IDS.length;
+  const secretsTotal = COLLECTIBLE_IDS.length; // 8 секретных + супер-секретный Батька
   const secretsLabel = t('select.secretsTitle');
 
   return `

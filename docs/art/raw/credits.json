@@ -126,5 +126,21 @@
     "source": "https://southpark.fandom.com/wiki/Eric_Cartman",
     "original": "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png",
     "license": "Fair use (parody)"
+  },
+  {
+    "id": "boss_baby",
+    "page": "Theodore_Templeton",
+    "title": "Theodore Templeton (The Boss Baby)",
+    "source": "https://dreamworks.fandom.com/wiki/Theodore_Templeton",
+    "original": "https://static.wikia.nocookie.net/dreamworks/images/2/27/Theodore_Templeton_Profile.jpg",
+    "license": "Fair use (parody)"
+  },
+  {
+    "id": "batka",
+    "page": "Alexander_Lukashenko",
+    "title": "Alexander Lukashenko",
+    "source": "https://en.wikipedia.org/wiki/Alexander_Lukashenko",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Lukashenka_portrait_2020.jpg",
+    "license": "Wikimedia Commons, template BY-President (official portrait, parody)"
   }
 ]

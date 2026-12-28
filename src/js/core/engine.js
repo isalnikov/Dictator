@@ -12,11 +12,16 @@ import { EVENTS, EVENT_BY_ID } from '../data/events/index.js';
 
 export { createInitialState };
 
+/**
+ * Добавляет запись в журнал state.log (мутирует state); журнал обрезается
+ * до последних 60 записей, чтобы состояние не росло бесконечно.
+ */
 export function addLog(state, text, kind = 'info') {
   state.log.push({ month: state.month, text, kind });
   if (state.log.length > 60) state.log.splice(0, state.log.length - 60);
 }
 
+// Ранний месяц, с которого личная цель может быть зафиксирована как достижение.
 export const GOAL_MIN_MONTH = 12;
 
 /**
@@ -39,6 +44,10 @@ export function retireOnTop(state) {
   return state;
 }
 
+/**
+ * Новая партия: создаёт состояние и сразу выбирает событие первого месяца.
+ * Если событие не найдено (пустой пул) — партия завершается сразу.
+ */
 export function startGame(charId, seed = Date.now()) {
   const state = createInitialState(charId, seed);
   const ev = pickEvent(EVENTS, state, subRng(state, 'pick'));
@@ -111,11 +120,17 @@ export function startMonth(state) {
   return state;
 }
 
+/** Текущее событие (фаза 'event') по его id из EVENT_BY_ID, либо null. */
 export function currentEvent(state) {
   return state.current ? EVENT_BY_ID[state.current.id] : null;
 }
 
-/** Игрок выбрал вариант текущего события. Возвращает outcome или null. */
+/**
+ * Игрок выбрал вариант текущего события (фаза 'event'): применяет эффекты и шкалы,
+ * ставит отложенные последствия, считает «обещания», проверяет цель и концовку.
+ * Мутирует state, переводит фазу в 'outcome'.
+ * @returns объект outcome для экрана результата или null при неверном вызове.
+ */
 export function chooseOption(state, idx) {
   if (state.phase !== 'event' || !state.current) return null;
   const ev = currentEvent(state);
@@ -134,6 +149,8 @@ export function chooseOption(state, idx) {
   }
 
   const delayed = [];
+  // Отложенные последствия: сработают через in месяцев (не раньше чем через 1),
+  // хранятся в state.pending и применяются в начале месяца (startMonth, шаг 1).
   for (const d of opt.delayed || []) {
     const inMonths = Math.max(1, Math.round(d.in || 1));
     const p = { due: state.month + inMonths, effects: d.effects || {}, text: d.text || '', src: ev.id };
@@ -176,16 +193,34 @@ export function chooseOption(state, idx) {
   return state.outcome;
 }
 
+/**
+ * Переход к следующему месяцу (вызывается из экрана результата).
+ * После TERM_MONTHS месяцев власти — концовка «Переизбрание», иначе новый цикл месяца.
+ */
 export function nextMonth(state) {
   if (state.phase !== 'outcome') return state;
   state.month += 1;
   state.outcome = null;
   state.current = null;
   if (state.month > TERM_MONTHS) {
-    endGame(state, { id: 'reelection', reason: `Вы продержались полный срок — ${TERM_MONTHS} месяцев — и были переизбраны.` });
+    // Особая концовка супер-секретного Батьки (T-082): переизбрание с «Картофелем» ≥ 80
+    if (state.charId === 'batka' && (state.meters?.potato ?? 0) >= 80) {
+      endGame(state, {
+        id: 'potato_empire',
+        reason: `Вы продержались полный срок — ${TERM_MONTHS} месяцев — и переизбраны. Картофель экспортируется на пять континентов: интернет может отключиться, а картошка — нет.`,
+      });
+    } else {
+      endGame(state, { id: 'reelection', reason: `Вы продержались полный срок — ${TERM_MONTHS} месяцев — и были переизбраны.` });
+    }
     return state;
   }
   return startMonth(state);
+}
+
+/** Победа на перевыборах (учитывается для открытия Батьки за 5 побед): обычное переизбрание или «Картофельная держава». */
+export const ELECTION_WIN_ENDINGS = ['reelection', 'potato_empire'];
+export function isElectionWin(endingId) {
+  return ELECTION_WIN_ENDINGS.includes(endingId);
 }
 
 /** Кулдаун способности: сколько месяцев осталось ждать (0 — можно использовать). */
@@ -197,6 +232,12 @@ export function abilityCooldownLeft(state) {
   return Math.max(0, cd - since);
 }
 
+/**
+ * Запуск способности персонажа (только фаза 'event', с учётом кулдауна).
+ * Применяет эффекты/шкалы, ставит отложенные последствия, завершает шкалы,
+ * проверяет цель и концовку. Мутирует state.
+ * @returns {ok:true, name, text, deltas, meterDeltas, endingId} либо {ok:false, reason}.
+ */
 export function useAbility(state) {
   if (state.phase !== 'event') {
     return { ok: false, reason: 'Способность доступна только перед выбором решения.' };
@@ -246,9 +287,10 @@ export function useAbility(state) {
 }
 
 // ---------- действия в меню: охрана и вертолёт (как в оригинальном Dictator) ----------
-export const GUARD_HIRE_COST = 35;
-export const GUARD_HIRE_STEP = 10;
-export const HELICOPTER_COST = 150;
+export const GUARD_HIRE_COST = 35; // Цена одного найма охраны, млн ₽.
+export const GUARD_HIRE_STEP = 10; // Прирост охраны за найм, % (максимум 100).
+export const HELICOPTER_COST = 150; // Цена вертолёта (страховка от свержения), млн ₽.
+// Концовки свержения, от которых спасает вертолёт (заменяются на «Бегство»).
 const OVERTHROW_ENDINGS = ['coup', 'revolution', 'impeachment'];
 
 /**
@@ -329,6 +371,10 @@ export function escape(state) {
   return state;
 }
 
+/**
+ * Завершает партию: фиксирует концовку и итоговый результат (buildResult),
+ * ставит фазу 'ended'. Повторный вызов после завершения игнорируется.
+ */
 export function endGame(state, { id, reason }) {
   if (state.phase === 'ended' && state.ending) return state;
   state.ending = { id, reason, result: buildResult(state, id) };

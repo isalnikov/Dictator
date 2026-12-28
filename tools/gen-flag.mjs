@@ -3,6 +3,7 @@
 import sharp from 'sharp';
 import { writeFileSync, mkdirSync } from 'node:fs';
 
+// Палитра по символам: b — синий, w — кремовый, y — тело банана, d — тень, k — тёмные кончики.
 const PAL = { b: '#2f5f8a', w: '#E8E1D2', y: '#F2CD4A', d: '#B8862B', k: '#5e3f16' };
 
 // Банан 12×9: изогнутый полумесяц, тёмные кончики (k), тень по нижнему краю (d), тело (y).
@@ -29,6 +30,8 @@ export const FLAG = Array.from({ length: 14 }, (_, y) => {
   return row.join('');
 });
 
+/** Символьная сетка флага (14×20) → SVG: каждый символ-пиксель → <rect> размера cell.
+ *  cell=4 → SVG 80×56. Символы вне палитры (точка) пропускаются. */
 export function flagSvg(rows, cell = 4) {
   const cols = rows[0].length, n = rows.length;
   const rects = [];
@@ -39,6 +42,7 @@ export function flagSvg(rows, cell = 4) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${cols * cell}" height="${n * cell}" viewBox="0 0 ${cols * cell} ${n * cell}">${rects.join('')}</svg>`;
 }
 
+// CLI: генерирует src/assets/art/flag.png (PNG-8, палитра ≤ 8 цветов) через sharp.
 if (process.argv[1] && process.argv[1].endsWith('gen-flag.mjs')) {
   mkdirSync('src/assets/art', { recursive: true });
   const png = await sharp(Buffer.from(flagSvg(FLAG))).png({ palette: true, colors: 8 }).toBuffer();

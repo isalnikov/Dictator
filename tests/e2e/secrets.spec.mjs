@@ -1,6 +1,6 @@
 // Секретные президенты (T-072): коллекция, разблокировка за переизбрание, игра за секретного персонажа.
 import { test, expect, devices } from '@playwright/test';
-import { gameUrl, freshUrl, unlockedUrl, collectErrors, expectNoErrors, gameState, startWithCharacter, dismissTutorial } from './helpers.mjs';
+import { DIST, gameUrl, freshUrl, unlockedUrl, collectErrors, expectNoErrors, gameState, startWithCharacter, dismissTutorial } from './helpers.mjs';
 import { SECRET_CHARACTERS, CHARACTERS } from '../../src/js/data/characters.js';
 
 const SECRETS_KEY = 'dictator_ny_secrets_v1';
@@ -18,7 +18,7 @@ test.describe('Секретные президенты', () => {
     const ids = await page.locator('.sel-grid .sel-card').evaluateAll((els) => els.map((e) => e.dataset.char));
     for (const ch of SECRET_CHARACTERS) expect(ids).not.toContain(ch.id);
     for (const ch of CHARACTERS) expect(ids).toContain(ch.id);
-    await expect(page.locator('[data-testid="secrets-count"]')).toHaveText('0/8');
+    await expect(page.locator('[data-testid="secrets-count"]')).toHaveText('0/9');
     await expectNoErrors(errors);
   });
 
@@ -26,12 +26,15 @@ test.describe('Секретные президенты', () => {
     const errors = collectErrors(page);
     await page.goto(freshUrl('sec-locked'));
     await openSecrets(page);
-    await expect(page.locator('.secret-card')).toHaveCount(8);
-    await expect(page.locator('.secret-card.is-locked')).toHaveCount(8);
+    await expect(page.locator('.secret-card')).toHaveCount(9);
+    await expect(page.locator('.secret-card.is-locked')).toHaveCount(9);
     await expect(page.locator('.secret-card.is-open')).toHaveCount(0);
+    await expect(page.locator('.secret-card.is-super.is-locked')).toHaveCount(1);
+    await expect(page.locator('[data-testid="secret-card-batka"]')).toContainText('Победы: 0 из 5');
     await expect(page.locator('.secret-card img')).toHaveCount(0);
     const text = await page.locator('[data-testid="secrets-modal"]').innerText();
     for (const ch of SECRET_CHARACTERS) expect(text).not.toContain(ch.name);
+    expect(text).not.toContain('Александр Лукашенко');
     expect(text.toLowerCase()).toContain('закрыт');
     await page.keyboard.press('Escape');
     await expect(page.locator('[data-testid="secrets-modal"]')).toHaveCount(0);
@@ -42,11 +45,11 @@ test.describe('Секретные президенты', () => {
   test('?unlock=all открывает всех 8 в коллекции; выбор секретного запускает партию со шкалой и бейджем', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto(unlockedUrl('sec-all'));
-    await expect(page.locator('[data-testid="secrets-count"]')).toHaveText('8/8');
+    await expect(page.locator('[data-testid="secrets-count"]')).toHaveText('9/9');
     await openSecrets(page);
-    await expect(page.locator('.secret-card.is-open')).toHaveCount(8);
+    await expect(page.locator('.secret-card.is-open')).toHaveCount(9);
     const imgs = await page.locator('.secret-card.is-open img').evaluateAll((els) => els.map((i) => ({ ok: i.complete && i.naturalWidth > 0, src: i.src.slice(0, 30) })));
-    expect(imgs.length).toBe(8);
+    expect(imgs.length).toBe(9);
     expect(imgs.every((i) => i.ok && i.src.startsWith('data:image/png;base64,'))).toBe(true);
     await expect(page.locator('[data-testid="secret-card-lenin"]')).toContainText('Владимир Ленин');
     await page.screenshot({ path: 'docs/screenshots/e2e/secrets-open-desktop.png' });
@@ -123,10 +126,10 @@ test.describe('Секретные президенты', () => {
     await expect(page.locator('[data-testid="unlock-modal"]')).toHaveCount(0);
     await page.locator('[data-action="to-select"]').click();
     await expect(page.locator('.screen.select')).toBeVisible();
-    await expect(page.locator('[data-testid="secrets-count"]')).toHaveText('1/8');
+    await expect(page.locator('[data-testid="secrets-count"]')).toHaveText('1/9');
     await openSecrets(page);
     await expect(page.locator('.secret-card.is-open')).toHaveCount(1);
-    await expect(page.locator('.secret-card.is-locked')).toHaveCount(7);
+    await expect(page.locator('.secret-card.is-locked')).toHaveCount(8);
     // открытый персонаж выбирается из коллекции
     const card = page.locator('.secret-card.is-open');
     const name = await card.locator('.secret-name').innerText();
@@ -143,7 +146,7 @@ test.describe('Секретные президенты', () => {
     await page.evaluate((k) => localStorage.setItem(k, JSON.stringify(['lenin', 'borat'])), SECRETS_KEY);
     await page.reload();
     await expect(page.locator('.screen.select')).toBeVisible();
-    await expect(page.locator('[data-testid="secrets-count"]')).toHaveText('2/8');
+    await expect(page.locator('[data-testid="secrets-count"]')).toHaveText('2/9');
     await openSecrets(page);
     await expect(page.locator('.secret-card.is-open')).toHaveCount(2);
     await expect(page.locator('[data-testid="secret-card-lenin"]')).toContainText('Владимир Ленин');
@@ -175,9 +178,91 @@ test.describe('Секретные президенты', () => {
       }
       return { counts: out, ids: JSON.parse(localStorage.getItem(k) || '[]') };
     }, SECRETS_KEY);
-    expect(result.counts).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 8]);
-    expect(new Set(result.ids).size).toBe(8);
-    expect(result.ids.slice().sort()).toEqual(SECRET_CHARACTERS.map((c) => c.id).sort());
+    // 5-я победа открывает ещё и супер-секретного Батьку: 1,2,3,4 → 6 (5-й секретный + batka) → 7 → 8 → 9 → 9
+    expect(result.counts).toEqual([1, 2, 3, 4, 6, 7, 8, 9, 9]);
+    expect(new Set(result.ids).size).toBe(9);
+    expect(result.ids.slice().sort()).toEqual([...SECRET_CHARACTERS.map((c) => c.id), 'batka'].sort());
+    await expectNoErrors(errors);
+  });
+});
+
+test.describe('Супер-секретный Батька (5 побед)', () => {
+  test('4 победы: Батька закрыт с прогрессом «4 из 5»; 5-я победа открывает его с попапом «БАТЬКА ДОПУЩЕН К УПРАВЛЕНИЮ!»', async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.goto(`${DIST}?seed=batka-5&fresh=1&wins=4`);
+    await page.waitForSelector('.sel-card');
+    await expect(page.locator('[data-testid="secrets-count"]')).toHaveText('0/9');
+    await openSecrets(page);
+    await expect(page.locator('[data-testid="secret-card-batka"]')).toContainText('Победы: 4 из 5');
+    await expect(page.locator('.secret-card.is-super.is-open')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+
+    // 5-я победа: переизбрание
+    await page.locator('.sel-card[data-char="shrek"]').click();
+    await expect(page.locator('.screen.game')).toBeVisible({ timeout: 6000 });
+    await dismissTutorial(page);
+    await page.evaluate(() => {
+      const a = window.__dictator;
+      a.S.game.month = 48;
+      Object.assign(a.S.game.stats, { popularity: 80, stability: 80, army: 60, media: 60, oligarchs: 55, bureaucracy: 55, treasury: 500 });
+    });
+    await page.locator('.option').first().click();
+    await expect(page.locator('[data-testid="outcome-card"]')).toBeVisible();
+    if (await page.locator('.ending-banner').count()) await page.locator('[data-action="to-ending"]').click();
+    else await page.locator('[data-action="next-month"]').click();
+    await expect(page.locator('.screen.ending[data-ending="reelection"]')).toBeVisible();
+    // попап именно Батьки (приоритетнее обычного секретного)
+    await expect(page.locator('[data-testid="unlock-modal"][data-unlock-kind="batka"]')).toBeVisible();
+    await expect(page.locator('[data-testid="unlock-modal"]')).toContainText('БАТЬКА ДОПУЩЕН К УПРАВЛЕНИЮ');
+    await expect(page.locator('[data-testid="unlock-name"]')).toHaveText('Александр Лукашенко');
+    const state = await page.evaluate((k) => ({ secrets: JSON.parse(localStorage.getItem(k) || '[]'), wins: JSON.parse(localStorage.getItem('dictator_ny_wins_v1') || '0') }), SECRETS_KEY);
+    expect(state.wins).toBe(5);
+    expect(state.secrets).toContain('batka');
+    expect(state.secrets.length).toBe(2); // Батька + один случайный секретный за эту победу
+    await page.screenshot({ path: 'docs/screenshots/e2e/batka-unlock-modal.png' });
+
+    // повторный finalizeEnding не засчитывает победу дважды
+    await page.evaluate(() => window.__dictator.finalizeEnding());
+    const wins2 = await page.evaluate(() => JSON.parse(localStorage.getItem('dictator_ny_wins_v1') || '0'));
+    expect(wins2).toBe(5);
+    await page.locator('[data-testid="unlock-close"]').click();
+    await page.locator('[data-action="to-select"]').click();
+    await expect(page.locator('.screen.select')).toBeVisible();
+    await expect(page.locator('[data-testid="secrets-count"]')).toHaveText('2/9');
+    await openSecrets(page);
+    await expect(page.locator('[data-testid="secret-card-batka"].is-open')).toHaveCount(1);
+    await expect(page.locator('[data-testid="secret-card-batka"]')).toContainText('Александр Лукашенко');
+    await page.screenshot({ path: 'docs/screenshots/e2e/batka-collection-desktop.png' });
+
+    // запускаем Батьку из коллекции
+    await page.locator('[data-testid="secret-card-batka"]').click();
+    await expect(page.locator('.screen.game')).toBeVisible({ timeout: 6000 });
+    await dismissTutorial(page);
+    await expect(page.locator('.tb-ruler b')).toHaveText('Александр Лукашенко');
+    await expect(page.locator('[data-testid="secret-badge"]')).toContainText(/супер-секретный/i);
+    await expect(page.locator('[data-testid="meter"]')).toContainText('Картофель');
+    await expect(page.locator('[data-testid="meter-value"]')).toHaveText('60%');
+    await page.locator('[data-testid="ability-btn"]').click();
+    await expect(page.locator('[data-testid="meter-value"]')).toHaveText('78%');
+    await page.locator('.option').first().click();
+    await expect(page.locator('[data-testid="outcome-card"]')).toBeVisible();
+    await page.locator('[data-action="next-month"]').click();
+    await expect(page.locator('[data-testid="event-card"]')).toBeVisible();
+    const meter2 = await page.evaluate(() => window.__dictator.S.game.meters.potato);
+    expect(meter2).toBeGreaterThanOrEqual(80); // 78 + 2/мес пассивно
+    await page.screenshot({ path: 'docs/screenshots/e2e/batka-game.png' });
+    await expectNoErrors(errors);
+  });
+
+  test('Батька не открывается за обычную победу, если побед меньше 5; счётчик побед сохраняется после reload', async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.goto(`${DIST}?seed=batka-save&fresh=1&wins=2`);
+    await page.waitForSelector('.sel-card');
+    await page.reload();
+    await expect(page.locator('.screen.select')).toBeVisible();
+    await openSecrets(page);
+    await expect(page.locator('[data-testid="secret-card-batka"]')).toContainText('Победы: 2 из 5');
+    await expect(page.locator('.secret-card.is-super.is-open')).toHaveCount(0);
     await expectNoErrors(errors);
   });
 });
@@ -190,7 +275,7 @@ test.describe('Секретные президенты на iPhone 16 Pro Max', 
   test('коллекция открывается, не вылезает по ширине, карточки ≥ 44px; секретный запускается тапом', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto(unlockedUrl('sec-mob'));
-    await expect(page.locator('[data-testid="secrets-count"]')).toHaveText('8/8');
+    await expect(page.locator('[data-testid="secrets-count"]')).toHaveText('9/9');
     const selMetrics = await page.evaluate(() => ({ sh: document.scrollingElement.scrollHeight, ih: window.innerHeight, sw: document.scrollingElement.scrollWidth, iw: window.innerWidth }));
     expect(selMetrics.sh).toBeLessThanOrEqual(selMetrics.ih);
     expect(selMetrics.sw).toBeLessThanOrEqual(selMetrics.iw);
@@ -199,7 +284,7 @@ test.describe('Секретные президенты на iPhone 16 Pro Max', 
     const m = await page.evaluate(() => ({ sw: document.scrollingElement.scrollWidth, iw: window.innerWidth }));
     expect(m.sw).toBeLessThanOrEqual(m.iw);
     const boxes = await page.locator('.secret-card').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { w: r.width, h: r.height }; }));
-    expect(boxes.length).toBe(8);
+    expect(boxes.length).toBe(9);
     for (const b of boxes) { expect(b.w).toBeGreaterThanOrEqual(44); expect(b.h).toBeGreaterThanOrEqual(44); }
     await page.screenshot({ path: 'docs/screenshots/iphone/secrets.png' });
     await page.locator('[data-testid="secret-card-cartman"]').tap();

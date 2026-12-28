@@ -20,6 +20,8 @@
 | shrek | en.wikipedia «Shrek (character)» — Shrek_(character).png (эталонный рендер персонажа) | добросовестное использование (fair use), пародия |
 | vader | en.wikipedia «Darth Vader» — Vader_ROTJ.jpeg (кадр из фильма) | добросовестное использование (fair use), пародия |
 | lenin | en.wikipedia «Vladimir Lenin» — [Lenin in 1920 (cropped).jpg](https://commons.wikimedia.org/wiki/File:Lenin_in_1920_(cropped).jpg) (фото 1920-04) | общественное достояние (PD на Викискладе, автор «Unknown, presumably official») |
+| batka | [Lukashenka portrait 2020.jpg](https://commons.wikimedia.org/wiki/File:Lukashenka_portrait_2020.jpg) (официальный портрет, пресс-служба Президента Беларуси; шаблон BY-President) | Викисклад, пародия (супер-секретный персонаж, T-082) |
+| boss_baby | dreamworks.fandom.com — Theodore Templeton (The Boss Baby), профиль персонажа | добросовестное использование (fair use), пародия (заменён процедурный SVG, T-082) |
 | stalin | en.wikipedia «Joseph Stalin» — [StalinCropped1943.jpg](https://commons.wikimedia.org/wiki/File:StalinCropped1943.jpg) (фото 1943-11-28, FDR Library) | общественное достояние (PD на Викискладе) |
 | bender | en.wikipedia «Bender (Futurama)» — Bender_Rodriguez.png (эталонный рендер персонажа) | добросовестное использование (fair use), пародия |
 | borat | [Borat in Cologne](https://commons.wikimedia.org/wiki/File:Borat_in_Cologne.jpg) (фото 2006-10-11, Michael Bulcik / SKS Soft GmbH Düsseldorf) | CC BY 2.5 (Викисклад), пародия |
@@ -30,8 +32,9 @@
 
 ## Процедурные портреты (собственные SVG → пикселизация)
 
-`boss_baby`, `general_divan`, `king_pelmeni`, `professor_chaos` — оригинальные процедурные SVG (`docs/art/procedural/*.svg`),
+`general_divan`, `king_pelmeni`, `professor_chaos` — оригинальные процедурные SVG (`docs/art/procedural/*.svg`),
 созданы для проекта; не копии чужих изображений, а самостоятельные пиксель-арт карикатуры.
+Босс-молокосос (`boss_baby`) переведён на узнаваемый эталон (таблица выше) — процедурный SVG не походил на персонажа.
 
 Секретные `lenin`, `stalin`, `bender`, `borat`, `vito`, `megamind`, `plankton`, `cartman` переведены на
 узнаваемые эталонные изображения (таблица выше) — процедурные SVG-версии не походили на прототипов и удалены.

@@ -4,9 +4,11 @@ import { CHAR_BY_ID } from '../data/characters.js';
 import { METER_KEYS } from '../data/meters.js';
 import { Rng, hashSeed } from './rng.js';
 
+// Округление до 0.1 и зажим шкал в 0–100 (у шкал нет софт-капа, в отличие от показателей).
 const round1 = (x) => Math.round(x * 10) / 10;
 const clampMeter = (v) => Math.max(0, Math.min(100, round1(v)));
 
+/** Гарантирует, что state.meters — объект (защита после загрузки старых сохранений); возвращает его. */
 export function ensureMeters(state) {
   if (!state.meters || typeof state.meters !== 'object') state.meters = {};
   return state.meters;
@@ -20,6 +22,7 @@ export function initMeters(state) {
   return state.meters;
 }
 
+/** Значение шкалы по ключу (0, если шкала ещё не заведена). */
 export function meterValue(state, key) {
   ensureMeters(state);
   return state.meters[key] ?? 0;
@@ -131,12 +134,20 @@ export function economyMods(state) {
       mods.inflationExtra = 0.05;
       add('economy', -0.2);
       break;
+    case 'batka':
+      // Супер-секретный Батька: технологии хромают (экономика −0.15), картофель — опора власти
+      // (бонусы при запасе ≥ 50, дефицит при < 20)
+      add('economy', -0.3);
+      if ((m.potato ?? 0) >= 50) add('stability', 0.15);
+      else if ((m.potato ?? 0) < 20) add('popularity', -0.5);
+      break;
     default:
       break;
   }
   return mods;
 }
 
+// Подписи направлений внешней политики для заметок «дипломатического хаоса» Бората.
 const COUNTRY_LABEL = { usa: 'США', china: 'Китай', eu: 'ЕС' };
 
 /**
@@ -164,6 +175,7 @@ export function monthlyMechanics(state) {
       addM({ plan: s.bureaucracy >= 35 ? 2.5 : 0.5 });
       break;
     case 'borat': {
+      // Два РАЗНЫХ направления: одному +5, другому −4 (гарант отсутствия совпадения).
       const a = rng.pick(['usa', 'china', 'eu']);
       let b = rng.pick(['usa', 'china', 'eu']);
       if (b === a) b = ['usa', 'china', 'eu'][(['usa', 'china', 'eu'].indexOf(a) + 1 + rng.int(2)) % 3];
@@ -184,6 +196,9 @@ export function monthlyMechanics(state) {
       break;
     case 'plankton':
       addM({ scheme: s.services >= 55 ? 1.2 : 0.8 });
+      break;
+    case 'batka':
+      addM({ potato: 2 });
       break;
     default:
       break;

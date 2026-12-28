@@ -187,7 +187,7 @@ test('chooseOption: эффект, уводящий показатель за п�
   assert.ok(st.ending.result && st.ending.result.score >= 0);
 });
 
-test('goalMet: пороги личной цели работают для всех 23 персонажей (15 + 8 секретных)', () => {
+test('goalMet: пороги личной цели работают для всех 24 персонажей (15 + 8 секретных + Батька)', () => {
   for (const ch of ALL_CHARACTERS) {
     const st = createInitialState(ch.id, 'goal');
     assert.equal(goalMet(st), false, `${ch.id}: на старте цель не выполнена`);
@@ -198,6 +198,7 @@ test('goalMet: пороги личной цели работают для все
       if (ch.id === 'vito') Object.assign(st.stats, { oligarchs: 100, bureaucracy: 100 }); st.meters.family = 100;
       if (ch.id === 'megamind') Object.assign(st.stats, { economy: 100 }); st.meters.tech = 100;
       if (ch.id === 'plankton') st.flags.schemeComplete = true;
+      if (ch.id === 'batka') { Object.assign(st.stats, { popularity: 100, economy: 100, stability: 100 }); st.meters.potato = 100; }
       assert.equal(goalMet(st), true, `${ch.id}: при выполнении условий цель выполнена`);
     } else {
       for (const [k, min] of Object.entries(ch.goal.cond)) st.stats[k] = Math.min(100, min);
@@ -206,9 +207,9 @@ test('goalMet: пороги личной цели работают для все
   }
 });
 
-test('способности: у всех 23 персонажей есть рабочий обработчик и кулдаун', () => {
+test('способности: у всех 24 персонажей есть рабочий обработчик и кулдаун', () => {
   assert.equal(CHARACTERS.length, 15);
-  assert.equal(ALL_CHARACTERS.length, 23);
+  assert.equal(ALL_CHARACTERS.length, 24);
   for (const ch of ALL_CHARACTERS) {
     const st = createInitialState(ch.id, 'ab');
     st.current = { id: EVENTS[0].id };

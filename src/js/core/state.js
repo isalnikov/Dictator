@@ -4,9 +4,11 @@ import { clampStat } from './effects.js';
 import { CHAR_BY_ID } from '../data/characters.js';
 import { initMeters } from './mechanics.js';
 
+// Версия формата сохранения: записи с другой версией отбрасываются при загрузке (см. validState в save.js).
 export const SAVE_VERSION = 1;
 export const TERM_MONTHS = 48; // 4 года — после этого переизбрание (концовка)
 
+// Базовые показатели на начало партии; персонаж корректирует их дельтами из ch.start (см. createInitialState).
 export const BASE_STATS = {
   treasury: 500,
   popularity: 55,
@@ -27,21 +29,32 @@ export const BASE_STATS = {
   eu: 50,
 };
 
+// Названия месяцев; порядок задаёт календарь партии (старт — январь 2027).
 export const MONTH_NAMES = [
   'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
   'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь',
 ];
 
+/**
+ * Номер месяца власти (1-й = январь 2027) → { month, name, year }.
+ * Название циклично по 12; год растёт каждые 12 месяцев.
+ */
 export function monthInfo(month) {
   const idx = (((month - 1) % 12) + 12) % 12;
   return { month, name: MONTH_NAMES[idx], year: 2027 + Math.floor((month - 1) / 12) };
 }
 
+/** «Январь 2027» — подпись месяца для UI и журнала. */
 export function monthLabel(month) {
   const i = monthInfo(month);
   return `${i.name} ${i.year}`;
 }
 
+/**
+ * Создаёт начальное состояние партии (фазы event, месяц 1).
+ * Бросает Error при неизвестном charId. Дельты персонажа (ch.start) применяются
+ * к BASE_STATS с клампингом; шкалы секретных президентов инициализирует initMeters.
+ */
 export function createInitialState(charId, seed = Date.now()) {
   const ch = CHAR_BY_ID[charId];
   if (!ch) throw new Error(`Неизвестный персонаж: ${charId}`);

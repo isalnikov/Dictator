@@ -24,11 +24,16 @@ export function artKeyForEvent(ev) {
   return TYPE_ART[ev.type] || 'palace';
 }
 
+/** Значение показателя для чипа: fmtStat сам подставляет единицы («%» или «млн ₽»). */
 function chipValue(key, v) {
-  // fmtStat сам добавляет единицы: «%» для показателей 0–100 и «млн ₽» для денег
   return fmtStat(key, v);
 }
 
+/**
+ * Основные чипы показателей (MAIN_STATS) для верхней панели: казна выделена,
+ * показатели ниже 25% подсвечиваются как опасные; в конце — кнопка «Ещё»
+ * (раскрывает доп. панель через S.moreOpen).
+ */
 function statChipsHTML(st) {
   const chips = MAIN_STATS.map((key) => {
     const v = st.stats[key];
@@ -48,6 +53,11 @@ function statChipsHTML(st) {
 // S_moreOpen устанавливается из renderGame (простая передача через замыкание модуля)
 let S_moreOpen = false;
 
+/**
+ * Раскрывающаяся панель «Ещё»: дополнительные показатели (EXTRA_STATS, низкие подсвечены)
+ * и проценты риска концовок (переворот/революция/импичмент/банкротство) с пометками
+ * о защите (охрана) и шансе на вертолёт.
+ */
 function morePanelHTML(st) {
   const cells = EXTRA_STATS.map((key) => {
     const v = st.stats[key];
@@ -69,6 +79,11 @@ function morePanelHTML(st) {
   </div>`;
 }
 
+/**
+ * Полоса месячного отчёта: доходы/расходы/итог экономики и отложенные эффекты
+ * (первый из pending, остальные — в «+N» и title-подсказке). В месяц 1 отчёта ещё нет —
+ * рисуем пустую заглушку той же высоты, чтобы карточка ниже не прыгала.
+ */
 function monthReportHTML(st) {
   const r = st.monthReport;
   if (!r) {
@@ -92,6 +107,11 @@ function monthReportHTML(st) {
   </div>`;
 }
 
+/**
+ * Чипы дельт исхода: сначала показатели страны в фиксированном порядке DELTA_ORDER,
+ * затем дельты шкал секретного президента (meters). Пустые дельты отфильтровываются;
+ * если ничего не изменилось — строка не рендерится.
+ */
 function deltaChipsHTML(deltas, meterDeltas) {
   const keys = DELTA_ORDER.filter((k) => deltas && deltas[k]);
   const mkeys = Object.keys(meterDeltas || {}).filter((k) => meterDeltas[k]);
@@ -112,8 +132,9 @@ function meterHTML(st, ch) {
   if (!ch.meter) return '';
   const info = METERS[ch.meter.key];
   const v = Math.max(0, Math.min(100, Number(st.meters?.[ch.meter.key]) || 0));
-  return `<section class="panel meter-panel" data-testid="meter" data-meter="${esc(ch.meter.key)}" title="${esc(info?.desc || '')}">
-    <div class="panel-title">${esc(ch.passive ? ch.passive.name : (info?.name || t('game.meter')))}</div>
+  const icon = ch.meter.key === 'potato' ? `<img class="meter-icon" src="${ART['art:potato'] || ''}" alt="" width="30" height="19" draggable="false">` : '';
+  return `<section class="panel meter-panel${ch.meter.key === 'potato' ? ' is-potato' : ''}" data-testid="meter" data-meter="${esc(ch.meter.key)}" title="${esc(info?.desc || '')}">
+    <div class="panel-title">${icon}${esc(ch.passive ? ch.passive.name : (info?.name || t('game.meter')))}</div>
     <div class="meter-row">
       <span class="meter-name">${esc(info?.name || ch.meter.name)}</span>
       <span class="meter-val" data-testid="meter-value">${Math.round(v)}%</span>
@@ -122,6 +143,10 @@ function meterHTML(st, ch) {
   </section>`;
 }
 
+/**
+ * Газета исхода: заголовок и строки строятся core/newspaper из дельт и месяца,
+ * финал получает отдельную строку (np.endingLine).
+ */
 function newspaperHTML(st, outcome, ev) {
   const np = buildNewspaper({ issue: st.month, headline: ev ? ev.title : '', deltas: outcome.deltas, endingId: outcome.endingId });
   return `<div class="newspaper" data-testid="newspaper">
@@ -132,6 +157,11 @@ function newspaperHTML(st, outcome, ev) {
   </div>`;
 }
 
+/**
+ * Карточка текущего события (фаза 'event'): иллюстрация по artKeyForEvent,
+ * у личных событий — ещё и портрет президента; ниже — кнопки вариантов ответа
+ * (data-action="choose" data-idx, клавиши 1/2/3 дублируют).
+ */
 function eventCardHTML(st, ch) {
   const ev = currentEvent(st);
   if (!ev) return '';
@@ -164,6 +194,11 @@ function eventCardHTML(st, ch) {
   </article>`;
 }
 
+/**
+ * Карточка исхода (фаза 'outcome' или показ финала до перехода на экран 'ending'):
+ * выбранный вариант, текст результата, дельты, механические заметки (⚙), отложенные
+ * эффекты, газета; при endingId — баннер и кнопка «К финалу» вместо «Следующий месяц».
+ */
 function outcomeCardHTML(st, ch) {
   const o = st.outcome;
   if (!o) return '';
@@ -191,6 +226,10 @@ function outcomeCardHTML(st, ch) {
   return html;
 }
 
+/**
+ * Панель фракций: лояльность каждой (процент + полоска), цветовая маркировка
+ * высокой (≥60) и низкой (≤30); в title — чего фракция хочет и её сила.
+ */
 function factionsHTML(st) {
   const list = allFactions(st);
   return `<section class="panel faction-panel" aria-label="${t('game.factions')}">
@@ -206,6 +245,10 @@ function factionsHTML(st) {
   </section>`;
 }
 
+/**
+ * Кнопка способности персонажа: активна только в фазе события при нулевом кулдауне,
+ * иначе disabled с текстом «осталось N мес.».
+ */
 function abilityHTML(st, ch) {
   const left = abilityCooldownLeft(st);
   const ready = left === 0 && st.phase === 'event';
@@ -222,6 +265,7 @@ function abilityHTML(st, ch) {
   </button>`;
 }
 
+/** Лента событий: последние 6 записей журнала, свежие сверху; пустая — заглушка. */
 function feedHTML(st) {
   const items = st.log.slice(-6).reverse();
   return `<section class="panel feed" aria-label="${t('game.feed')}">
@@ -232,12 +276,21 @@ function feedHTML(st) {
   </section>`;
 }
 
+/**
+ * Рендер игрового экрана: верхняя панель (месяц, президент, звук/меню), чипы показателей
+ * (+раскрываемая панель), отчёт месяца, главная карточка (событие или исход),
+ * правая колонка (шкала секретного персонажа, фракции, способность, лента).
+ * @param {object} S состояние приложения (S.game — состояние партии из engine)
+ * @returns {string} HTML экрана
+ */
 export function renderGame(S) {
   const st = S.game;
   const ch = CHAR_BY_ID[st.charId];
   const portrait = ART[`portrait:${ch.portrait}`];
   S_moreOpen = !!S.moreOpen;
 
+  // Исход показываем и в фазе 'outcome', и в 'ended', пока экран финала ещё не отрисован
+  // (иначе кнопка «К финалу» исчезнет раньше времени)
   const isOutcome = st.phase === 'outcome' || (st.phase === 'ended' && st.outcome && !S.endingShown);
 
   const mainCard = isOutcome ? outcomeCardHTML(st, ch) : eventCardHTML(st, ch);
@@ -253,7 +306,7 @@ export function renderGame(S) {
         <div class="tb-ruler">
           <img src="${portrait || ''}" alt="">
           <div><b>${esc(ch.name)}</b><span>«${esc(ch.tagline)}»</span></div>
-          ${ch.secret ? `<span class="badge badge-special secret-badge" data-testid="secret-badge">★ ${t('game.secretBadge')}</span>` : ''}
+          ${ch.secret ? `<span class="badge badge-special secret-badge" data-testid="secret-badge">★ ${t(ch.superSecret ? 'game.superBadge' : 'game.secretBadge')}</span>` : ''}
           ${st.counters && st.counters.goalDone && !(st.phase === 'ended' && !st.outcome)
             ? `<span class="badge badge-gold goal-badge" data-testid="goal-note" title="${esc(ch.goal.desc)} — можно уйти на пике (меню ≡)">★ ${esc(t('game.goalDone'))}</span>`
             : ''}

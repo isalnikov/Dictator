@@ -3,6 +3,7 @@
 //   lead/bass/arp — строка токенов "C4:2 E4:2 -:4" (нота:длительность в шагах 16-х; "-" — пауза)
 //   drums — строка символов по шагам: K kick, S snare, H hat, O open hat, "." пауза.
 
+/** Таблица: имя ноты (с альтерацией #/b) → количество полутонов от C. */
 export const NOTE_SEMITONES = {
   C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3, E: 4, F: 5, 'F#': 6, Gb: 6,
   G: 7, 'G#': 8, Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11,
@@ -10,6 +11,10 @@ export const NOTE_SEMITONES = {
 
 const A4 = 440;
 
+/**
+ * Токен ноты → частота в Гц: «C4», «F#3», «Bb5»; «-» (пауза) и мусор → null.
+ * Формула: MIDI = (октава+1)*12 + полутоны; частота = 440 * 2^((midi−69)/12).
+ */
 export function noteToFreq(token) {
   if (!token || token === '-') return null;
   const m = /^([A-G][#b]?)(-?\d)$/.exec(String(token).trim());
@@ -21,6 +26,11 @@ export function noteToFreq(token) {
   return A4 * Math.pow(2, (midi - 69) / 12);
 }
 
+/**
+ * Разбор мелодической дорожки: строка (или массив строк) токенов «нота:длительность»
+ * в 16-х нотах («C4:2 E4:2 -:4»). Возвращает { events: [{step, dur, freq, note}], totalSteps }
+ * — step это сумма длительностей предыдущих токенов (сетка шагов).
+ */
 export function parseNotes(pattern) {
   const tokens = (Array.isArray(pattern) ? pattern.join(' ') : String(pattern || '')).trim().split(/\s+/).filter(Boolean);
   const events = [];
@@ -37,6 +47,11 @@ export function parseNotes(pattern) {
   return { events, totalSteps: step };
 }
 
+/**
+ * Разбор барабанной дорожки: строка символов, где позиция = шаг (16-я нота):
+ * K — бас, S — малый барабан, H — хэт, O — открытый хэт, «.» — пауза.
+ * Возвращает { events: [{step, kind}], totalSteps }.
+ */
 export function parseDrums(pattern) {
   const s = Array.isArray(pattern) ? pattern.join('') : String(pattern || '');
   const events = [];
@@ -47,6 +62,11 @@ export function parseDrums(pattern) {
   return { events, totalSteps: s.length };
 }
 
+/**
+ * Звуковые дефолты каналов (чиптюн-характер): lead — квадрат 25% скважности,
+ * bass — трикутник, arp — тихий квадрат 50%, drums — общий гейн.
+ * Используется и веб-плеером, и офлайн-рендером — звук везде одинаковый.
+ */
 export const CHANNEL_DEFAULTS = {
   lead: { wave: 'square', duty: 0.25, gain: 0.28 },
   bass: { wave: 'triangle', duty: 0.5, gain: 0.34 },
@@ -54,6 +74,13 @@ export const CHANNEL_DEFAULTS = {
   drums: { gain: 0.5 },
 };
 
+/**
+ * Собрать расписание трека: переводит все паттерны (lead/bass/arp/drums) в единый
+ * отсортированный по времени список событий с длительностями в секундах.
+ * @param {object} track { bpm, patterns: {...} }
+ * @returns {{ bpm, stepDur, totalSteps, duration, events, loop }} расписание;
+ *   duration — длина одного прогона (для лупа и таймера завершения джингла)
+ */
 export function buildSchedule(track) {
   const bpm = Number(track.bpm) > 0 ? Number(track.bpm) : 120;
   const stepDur = 60 / bpm / 4; // шаг = 16-я нота
@@ -88,6 +115,7 @@ export function buildSchedule(track) {
   return { bpm, stepDur, totalSteps, duration: totalSteps * stepDur, events, loop: !!track.loop };
 }
 
+/** Детерминированный ГСД (mulberry32): одинаковый seed → одинаковый «шум» ударных. */
 function mulberry32(seed) {
   let s = seed >>> 0;
   return () => {
@@ -113,6 +141,12 @@ export function noteEnvelope(t, dur) {
   return env;
 }
 
+/**
+ * Offline-синтез одного ударного в буфер (зеркало WebAudio-версии в manager.js):
+ * K — синус со сбросом частоты, S — шум через простой highpass + тональный хвост,
+ * H/O — короткий/длинный шум. Псевдослучайность детерминирована (seed от типа и старта),
+ * чтобы превью WAV и прослушивание в браузере совпадали.
+ */
 function renderDrum(buf, start, kind, sr, gain) {
   const rnd = mulberry32(kind.charCodeAt(0) * 7919 + start);
   if (kind === 'K') {

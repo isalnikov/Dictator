@@ -2,10 +2,16 @@
 import { t } from '../core/i18n.js';
 import { GUARD_HIRE_COST, GUARD_HIRE_STEP, HELICOPTER_COST } from '../core/engine.js';
 import { LOCALES } from '../core/i18n.js';
-import { SECRET_CHARACTERS, CHAR_BY_ID } from '../data/characters.js';
+import { SECRET_CHARACTERS, SUPER_SECRET_CHARACTER, CHAR_BY_ID } from '../data/characters.js';
+import { BATKA_WINS_REQUIRED } from '../core/save.js';
 import { ART } from '../data/art.js';
 import { esc } from './html.js';
 
+/**
+ * Модалка подтверждения: текст зависит от S.confirmKind
+ * (resign — отставка, escape — побег, reset — сброс всех данных, ambition — уход на пике).
+ * Кнопки: confirm-yes / confirm-cancel (диспетчеризует handleAction в app.js).
+ */
 function confirmHTML(S) {
   const texts = {
     resign: t('confirm.resign'),
@@ -22,6 +28,10 @@ function confirmHTML(S) {
   </div>`;
 }
 
+/**
+ * Модалка «Как играть»: 6 шагов-памятка. Показывается один раз после выбора президента;
+ * кнопка «Понятно» (tutorial-close) помечает настройку tutorialSeen в настройках.
+ */
 function tutorialHTML() {
   const steps = ['tut.step1', 'tut.step2', 'tut.step3', 'tut.step4', 'tut.step5', 'tut.step6'];
   return `<div class="modal-card tutorial-card" role="dialog" aria-modal="true" aria-label="${t('tut.title')}" data-testid="tutorial">
@@ -36,6 +46,11 @@ function tutorialHTML() {
   </div>`;
 }
 
+/**
+ * Модалка меню (≡): «Продолжить», покупка охраны/вертолёта (только в активной игре,
+ * цены из engine), «Уйти на пике» (если личная цель выполнена — goalDone),
+ * туториал, настройки, новая игра, отставка/побег (с подтверждением в app.js).
+ */
 function menuHTML(S) {
   const inGame = S.screen === 'game' && S.game && S.game.phase !== 'ended';
   const goalDone = inGame && S.game.counters && S.game.counters.goalDone;
@@ -57,6 +72,10 @@ function menuHTML(S) {
   </div>`;
 }
 
+/**
+ * Модалка настроек: тумблеры и ползунки музыки/звуков (данные шлют input-события
+ * в app.onInput), выбор языка (пока только ru) и опасный сброс всех данных.
+ */
 function settingsHTML(S) {
   const set = S.settings;
   const langBtns = LOCALES.map((l) => `<button type="button" class="btn btn-sm ${l === 'ru' ? 'btn-primary' : ''}" data-action="set-locale" data-locale="${l}">${esc(t('settings.lang.' + l))}</button>`).join('');
@@ -87,25 +106,43 @@ function settingsHTML(S) {
   </div>`;
 }
 
+/**
+ * Модалка «Секретная коллекция»: все 8 секретных персонажей. Открытые — кликабельные
+ * карточки (pick-secret: начать игру за него); закрытые — «?» и загадка unlockHint.
+ * Сверху — счётчик N/8 и отметка «все открыты».
+ */
+function secretCardHTML(c, open, S) {
+  const isSuper = !!c.superSecret;
+  const cls = `secret-card${open ? ' is-open' : ' is-locked'}${isSuper ? ' is-super' : ''}`;
+  const tag = isSuper ? `<span class="secret-super-tag" aria-hidden="true">${t('secrets.superTagShort')}</span>` : '';
+  if (open) {
+    const img = ART[`portrait:${c.portrait}`] || '';
+    return `<button type="button" class="${cls}" data-action="pick-secret" data-char="${c.id}" data-testid="secret-card-${c.id}" style="--accent:${c.color}" title="${esc(c.title)} · ${esc(c.tagline)}">
+      <span class="secret-portrait"><img src="${img}" alt="" draggable="false">${tag}</span>
+      <span class="secret-name">${esc(c.name)}</span>
+      <span class="secret-role">${esc(c.title)}</span>
+    </button>`;
+  }
+  const role = isSuper
+    ? `${t('secrets.superRole', { n: S.wins || 0, total: BATKA_WINS_REQUIRED })} · ${esc(c.unlockHint || '')}`
+    : esc(c.unlockHint || '');
+  return `<div class="${cls}" data-testid="secret-card-${c.id}">
+    <span class="secret-portrait"><span class="secret-lock" aria-hidden="true">?</span>${tag}</span>
+    <span class="secret-name">${esc(isSuper ? t('secrets.superTag') : t('secrets.locked'))}</span>
+    <span class="secret-role">${role}</span>
+  </div>`;
+}
+
+/**
+ * Модалка «Секретная коллекция»: 8 секретных президентов + супер-секретный Батька (9-я карточка).
+ * Открытые — с портретом/именем и выбором (data-action="pick-secret"); закрытые — «?» и загадка
+ * (у Батьки ещё прогресс «Победы: n из 5»).
+ */
 function secretsHTML(S) {
   const unlocked = S.unlockedSecrets || [];
-  const total = SECRET_CHARACTERS.length;
-  const cards = SECRET_CHARACTERS.map((c) => {
-    const open = unlocked.includes(c.id);
-    if (open) {
-      const img = ART[`portrait:${c.portrait}`] || '';
-      return `<button type="button" class="secret-card is-open" data-action="pick-secret" data-char="${c.id}" data-testid="secret-card-${c.id}" style="--accent:${c.color}" title="${esc(c.title)} · ${esc(c.tagline)}">
-        <span class="secret-portrait"><img src="${img}" alt="" draggable="false"></span>
-        <span class="secret-name">${esc(c.name)}</span>
-        <span class="secret-role">${esc(c.title)}</span>
-      </button>`;
-    }
-    return `<div class="secret-card is-locked" data-testid="secret-card-${c.id}">
-      <span class="secret-portrait"><span class="secret-lock" aria-hidden="true">?</span></span>
-      <span class="secret-name">${t('secrets.locked')}</span>
-      <span class="secret-role">${esc(c.unlockHint || '')}</span>
-    </div>`;
-  }).join('');
+  const all = [...SECRET_CHARACTERS, SUPER_SECRET_CHARACTER];
+  const total = all.length;
+  const cards = all.map((c) => secretCardHTML(c, unlocked.includes(c.id), S)).join('');
   return `<div class="modal-card secrets-card" role="dialog" aria-modal="true" aria-label="${t('secrets.title')}" data-testid="secrets-modal">
     <div class="modal-title">★ ${t('secrets.title')}</div>
     <p class="secrets-lead">${t('secrets.lead')}</p>
@@ -117,22 +154,36 @@ function secretsHTML(S) {
   </div>`;
 }
 
+/**
+ * Попап открытия персонажа: обычный секретный («НОВЫЙ ПЕРСОНАЖ ОТКРЫТ!») или
+ * супер-секретный Батька (S.unlockKind === 'batka' — «БАТЬКА ДОПУЩЕН К УПРАВЛЕНИЮ!»).
+ */
 function unlockHTML(S) {
   const c = CHAR_BY_ID[S.unlockChar];
   if (!c) return '';
   const img = ART[`portrait:${c.portrait}`] || '';
-  return `<div class="modal-card unlock-card" role="dialog" aria-modal="true" aria-label="${t('unlock.kicker')}" data-testid="unlock-modal" style="--accent:${c.color}">
-    <div class="unlock-kicker">★ ${t('unlock.kicker')} ★</div>
+  const isBatka = S.unlockKind === 'batka' || c.superSecret;
+  const kicker = isBatka ? t('unlock.batkaKicker') : t('unlock.kicker');
+  const text = isBatka ? t('unlock.batkaText') : t('unlock.text');
+  return `<div class="modal-card unlock-card${isBatka ? ' is-super' : ''}" role="dialog" aria-modal="true" aria-label="${esc(kicker)}" data-testid="unlock-modal" data-unlock-kind="${isBatka ? 'batka' : 'secret'}" style="--accent:${c.color}">
+    <div class="unlock-kicker">★ ${esc(kicker)} ★</div>
     <div class="unlock-portrait"><img src="${img}" alt="" draggable="false"></div>
     <div class="unlock-name" data-testid="unlock-name">${esc(c.name)}</div>
     <div class="unlock-title">${esc(c.title)} · «${esc(c.tagline)}»</div>
-    <p class="unlock-text">${t('unlock.text')}</p>
+    <p class="unlock-text">${esc(text)}</p>
     <div class="modal-actions">
       <button type="button" class="btn btn-primary" data-action="unlock-close" data-testid="unlock-close">${t('unlock.go')}</button>
     </div>
   </div>`;
 }
 
+/**
+ * Точка входа модалок: по S.modal ('confirm'|'menu'|'settings'|'tutorial'|'secrets'|'unlock')
+ * выбирает карточку и оборачивает в подложку с data-action="modal-backdrop"
+ * (клик по подложке закрывает модалку — см. app.handleAction).
+ * @param {object} S состояние приложения
+ * @returns {string} HTML или '' если модалка не открыта/неизвестна
+ */
 export function renderModal(S) {
   if (!S.modal) return '';
   let card = '';

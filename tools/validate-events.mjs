@@ -1,20 +1,27 @@
 // Валидатор контента событий: node tools/validate-events.mjs <file> | --all
+// Проверяет структуру событий (id, типы, длины текстов, диапазоны эффектов, варианты),
+// дубли id и печатает статистику. При ошибках — выход с кодом 1.
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { existsSync } from 'node:fs';
 
+// Словари допустимых значений — единый источник истины для проверок (используются тестами).
 export const EFFECT_KEYS = ['treasury', 'popularity', 'stability', 'economy', 'army', 'services', 'oligarchs', 'bureaucracy', 'media', 'inflation', 'corruption', 'reputation', 'wealth', 'usa', 'china', 'eu'];
 export const TYPES = ['political', 'economic', 'international', 'absurd', 'personal', 'demand'];
-export const ART_KEYS = ['palace', 'crowd', 'army', 'summit', 'press', 'treasury', 'food', 'lab', 'parliament', 'newyear', 'prison', 'market', 'globe', 'tv'];
+export const ART_KEYS = ['palace', 'crowd', 'army', 'summit', 'press', 'treasury', 'food', 'lab', 'parliament', 'newyear', 'prison', 'market', 'globe', 'tv', 'potato'];
 export const FACTION_IDS = ['people', 'army', 'oligarchs', 'services', 'bureaucracy', 'media', 'foreign'];
-export const CHAR_IDS = ['obama', 'trump', 'putin', 'boss_baby', 'boris', 'musk', 'kim', 'homer', 'mr_bean', 'shrek', 'vader', 'napoleon', 'general_divan', 'king_pelmeni', 'professor_chaos', 'lenin', 'stalin', 'bender', 'borat', 'vito', 'megamind', 'plankton', 'cartman'];
-export const METER_KEYS = ['revolution', 'plan', 'family', 'tech', 'scheme'];
+export const CHAR_IDS = ['obama', 'trump', 'putin', 'boss_baby', 'boris', 'musk', 'kim', 'homer', 'mr_bean', 'shrek', 'vader', 'napoleon', 'general_divan', 'king_pelmeni', 'professor_chaos', 'lenin', 'stalin', 'bender', 'borat', 'vito', 'megamind', 'plankton', 'cartman', 'batka'];
+export const METER_KEYS = ['revolution', 'plan', 'family', 'tech', 'scheme', 'potato'];
+// Допустимое окно отложенных эффектов: через 2–12 месяцев после выбора варианта.
 const DELAY_MIN = 2;
 const DELAY_MAX = 12;
 
+// isStr — непустая строка; len считает юникод-символы через [...] (кириллица/эмодзи — по 1).
 const isStr = (s) => typeof s === 'string' && s.trim().length > 0;
 const len = (s) => [...String(s)].length;
 
+/** Проверяет объект эффектов: ключи из EFFECT_KEYS, значения — конечные числа, не нулевые.
+ *  Лимиты: |v| ≤ 40 для показателей 0–100 и |treasury| ≤ 400. Ошибки — в массив errors. */
 export function validateEffects(effects, where, errors) {
   if (!effects || typeof effects !== 'object' || Array.isArray(effects)) {
     errors.push(`${where}: effects должен быть объектом`);
@@ -33,7 +40,8 @@ export function validateEffects(effects, where, errors) {
   return ok;
 }
 
-/** Шкалы секретных персонажей (meters): необязательное поле варианта/отложенного эффекта. */
+/** Шкалы секретных персонажей (meters): необязательное поле варианта/отложенного эффекта.
+ *  Ключи из METER_KEYS; значения — конечные числа ≠ 0, |v| ≤ 30. Ошибки — в массив errors. */
 export function validateMeters(meters, where, errors) {
   if (meters === undefined) return true;
   if (!meters || typeof meters !== 'object' || Array.isArray(meters)) {
@@ -52,6 +60,11 @@ export function validateMeters(meters, where, errors) {
   return ok;
 }
 
+/** Полная проверка одного события: формат id (^(ev|dm)_[a-z0-9_]+$), type из TYPES,
+ *  длины title (≤70) / text (40–400) / label (≤60) / result (≤300) / hint (≤100),
+ *  weight (0.3–3), cooldown (целое ≥1), minMonth (целое ≥0), art из ART_KEYS,
+ *  faction только у demand, char[] только у personal, 2–3 варианта с валидными
+ *  effects/meters/delayed (окно 2–12 мес.). Ошибки — в массив errors. */
 export function validateEvent(ev, i, errors, prefix = '') {
   const at = `${prefix}[${i}] ${ev && ev.id ? ev.id : '?'}`;
   if (!ev || typeof ev !== 'object') { errors.push(`${at}: не объект`); return; }
@@ -91,16 +104,21 @@ export function validateEvent(ev, i, errors, prefix = '') {
   });
 }
 
+/** Динамически загружает группу событий из файла (с cache-bust параметром ?t=...)
+ *  и возвращает default-массив событий. */
 export async function loadGroup(file) {
   const mod = await import(pathToFileURL(resolve(file)).href + `?t=${Date.now()}`);
   return mod.default;
 }
 
+/** CLI: --all — все 11 групп из src/js/data/events, иначе — перечисленные файлы.
+ *  Проверяет каждое событие, собирает дубли id по всем файлам, печатает статистику
+ *  (типы, доли delayed/cond/art). При ошибках — список (до 80) и код возврата 1. */
 async function main() {
   const args = process.argv.slice(2);
   const files = [];
   if (args.includes('--all')) {
-    for (const g of ['core', 'political', 'economic', 'international', 'absurd', 'personal-a', 'personal-b', 'demands-a', 'demands-b', 'secret-a', 'secret-b']) {
+    for (const g of ['core', 'political', 'economic', 'international', 'absurd', 'personal-a', 'personal-b', 'demands-a', 'demands-b', 'secret-a', 'secret-b', 'secret-super']) {
       const f = `src/js/data/events/${g}.js`;
       if (existsSync(f)) files.push(f);
     }

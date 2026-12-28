@@ -8,9 +8,10 @@ import { computeEconomy } from '../../src/js/core/economy.js';
 import { goalMet, checkEnding } from '../../src/js/core/endings.js';
 import { ABILITY_RUNNERS } from '../../src/js/core/abilities.js';
 import { applyMeters, settleMeters, economyMods, monthlyMechanics, initMeters } from '../../src/js/core/mechanics.js';
-import { CHARACTERS, SECRET_CHARACTERS, SECRET_CHARACTER_IDS, CHAR_BY_ID, ALL_CHARACTERS } from '../../src/js/data/characters.js';
+import { CHARACTERS, SECRET_CHARACTERS, SUPER_SECRET_CHARACTER, SECRET_CHARACTER_IDS, CHAR_BY_ID, ALL_CHARACTERS, SUPER_SECRET_IDS } from '../../src/js/data/characters.js';
 import { EVENTS } from '../../src/js/data/events/index.js';
 import { ALL_STATS, clampStat } from '../../src/js/core/effects.js';
+import { ENDING_BY_ID } from '../../src/js/data/endings.js';
 
 function memStorage() {
   const m = new Map();
@@ -39,9 +40,42 @@ test('секретная коллекция: пусто на старте, од�
     assert.deepEqual(save.getUnlockedSecrets(storage), got, 'сохраняется после каждого открытия');
   }
   assert.equal(new Set(got).size, 8, 'все 8 разных');
-  assert.equal(save.unlockRandomSecret(storage, () => 0), null, 'когда все открыты — null');
+  assert.equal(save.unlockRandomSecret(storage, () => 0), null, 'когда все 8 случайных открыты — null');
   assert.equal(save.getUnlockedSecrets(storage).length, 8);
+  assert.equal(save.allSecretsUnlocked(storage), false, 'коллекция полна только с супер-секретным Батькой');
+  assert.equal(save.unlockSuperSecret(storage), 'batka', 'Батька открывается отдельно');
+  assert.equal(save.unlockSuperSecret(storage), null, 'повторно не выдаётся');
+  assert.equal(save.getUnlockedSecrets(storage).length, 9);
   assert.equal(save.allSecretsUnlocked(storage), true);
+  assert.equal(save.isSuperSecretUnlocked(storage), true);
+  assert.equal(save.unlockRandomSecret(storage, () => 0), null, 'Батька не участвует в случайной выдаче');
+});
+
+test('победы на перевыборах: счётчик копится, битые данные → 0, resetAll его не стирает, Батька открывается на 5 победах', () => {
+  const storage = memStorage();
+  assert.equal(save.getWins(storage), 0);
+  for (let i = 1; i <= 4; i++) assert.equal(save.addWin(storage), i);
+  assert.equal(save.getWins(storage), 4);
+  assert.equal(save.isSuperSecretUnlocked(storage), false);
+  assert.deepEqual(SUPER_SECRET_IDS, ['batka']);
+  assert.equal(save.addWin(storage), 5);
+  assert.equal(save.unlockSuperSecret(storage), 'batka');
+  assert.equal(save.isSuperSecretUnlocked(storage), true);
+  // сброс партии/рекордов не обнуляет победы и коллекцию
+  save.saveGame(storage, createInitialState('obama', 'w'));
+  save.addScore(storage, { score: 1, nickname: 'x' });
+  save.resetAll(storage);
+  assert.equal(save.getWins(storage), 5);
+  assert.equal(save.isSuperSecretUnlocked(storage), true);
+  // битые значения
+  storage.setItem(save.WINS_KEY, '{oops');
+  assert.equal(save.getWins(storage), 0);
+  storage.setItem(save.WINS_KEY, JSON.stringify(-7));
+  assert.equal(save.getWins(storage), 0);
+  storage.setItem(save.WINS_KEY, JSON.stringify(2.9));
+  assert.equal(save.getWins(storage), 2);
+  assert.equal(save.setWins(storage, -3), 0);
+  assert.equal(save.getWins(null), 0);
 });
 
 test('секретная коллекция: случайный выбор среди закрытых, защита от мусора в хранилище', () => {
@@ -382,4 +416,84 @@ test('checkEnding: секретные персонажи не ломают ст�
     st.stats.army = 5;
     assert.equal(checkEnding(st).id, 'coup', ch.id);
   }
+});
+
+
+// ---------- Супер-секретный Батька (T-082) ----------
+
+test('Батька: старт, шкала «Картофель» +2/мес, бонус при ≥ 50, дефицит при < 20, технологии −0.3 экономики', () => {
+  const st = createInitialState('batka', 'batka-pass');
+  assert.equal(st.meters.potato, 60);
+  assert.equal(st.stats.economy, 70); // 55 + 15
+  assert.equal(st.stats.army, 75); // 50 + 25
+  assert.equal(st.stats.popularity, 85); // 55 + 30
+  assert.equal(st.stats.oligarchs, 90); // 50 + 40
+  assert.equal(monthlyMechanics(st).meters.potato, 2);
+  st.meters.potato = 50;
+  let d = economyMods(st).drift;
+  assert.equal(d.stability, 0.15); assert.equal(d.economy, -0.3); assert.equal(d.popularity, undefined);
+  st.meters.potato = 19;
+  d = economyMods(st).drift;
+  assert.equal(d.popularity, -0.5); assert.equal(d.stability, undefined);
+  st.meters.potato = 65;
+  d = economyMods(st).drift;
+  assert.equal(d.stability, 0.15); assert.equal(d.popularity, undefined);
+});
+
+test('Батька: способность «Картофельная мощь!» — +18 картофеля, экспорт +60 млн, но −8 экономики и −5 армии', () => {
+  const st = createInitialState('batka', 'batka-ab');
+  const r = ABILITY_RUNNERS.batka.run(st, { chance: () => false });
+  assert.deepEqual(r.meters, { potato: 18 });
+  assert.deepEqual(r.effects, { popularity: 5, stability: 2, treasury: 60, media: 1, economy: -8, army: -5 });
+  assert.match(r.text, /Картофельная мощь/);
+  const live = withEvent(createInitialState('batka', 'batka-live'));
+  const res = engine.useAbility(live);
+  assert.equal(res.ok, true);
+  assert.equal(live.meters.potato, 78);
+  assert.equal(live.ability.lastUsed, 1);
+});
+
+test('Батька: личная цель «Великая картофельная держава» — границы условия', () => {
+  const s = createInitialState('batka', 'batka-goal'); s.month = 12;
+  Object.assign(s.stats, { popularity: 85, economy: 70, stability: 70 }); s.meters.potato = 85;
+  assert.equal(goalMet(s), true);
+  s.meters.potato = 84; assert.equal(goalMet(s), false);
+  s.meters.potato = 85; s.stats.stability = 69; assert.equal(goalMet(s), false);
+  s.stats.stability = 70; s.stats.popularity = 84; assert.equal(goalMet(s), false);
+});
+
+test('Батька: особая концовка «Великая картофельная держава» при переизбрании с картофелем ≥ 80, иначе обычное переизбрание', () => {
+  const mk = (potato, id = 'batka') => {
+    const s = createInitialState(id, 'batka-end-' + id + potato);
+    s.month = 48; s.phase = 'outcome'; s.meters.potato = potato;
+    return s;
+  };
+  const s1 = mk(80); engine.nextMonth(s1);
+  assert.equal(s1.phase, 'ended'); assert.equal(s1.ending.id, 'potato_empire');
+  assert.equal(ENDING_BY_ID[s1.ending.id].title, 'Великая картофельная держава');
+  assert.match(ENDING_BY_ID[s1.ending.id].text, /Интернет может отключиться\. Картошка — нет/);
+  assert.equal(engine.isElectionWin('potato_empire'), true);
+  assert.equal(engine.isElectionWin('reelection'), true);
+  assert.equal(engine.isElectionWin('resignation'), false);
+  const s2 = mk(79); engine.nextMonth(s2);
+  assert.equal(s2.ending.id, 'reelection');
+  // у остальных персонажей с картофелем ≥ 80 всё равно обычное переизбрание
+  const s3 = mk(95, 'obama'); engine.nextMonth(s3);
+  assert.equal(s3.ending.id, 'reelection');
+});
+
+test('Батька: 60 месяцев случайных решений без NaN и вне диапазонов', () => {
+  const st = engine.startGame('batka', 'long-batka');
+  let guard = 0;
+  while (st.phase !== 'ended' && st.month <= 60 && guard++ < 80) {
+    if (guard % 3 === 0 && engine.abilityCooldownLeft(st) === 0 && st.phase === 'event') engine.useAbility(st);
+    if (st.phase === 'ended') break;
+    const cur = engine.currentEvent(st);
+    engine.chooseOption(st, guard % cur.options.length);
+    if (st.phase === 'outcome') engine.nextMonth(st);
+  }
+  assert.ok(st.phase === 'ended' || st.month > 48);
+  for (const k of ALL_STATS) assert.equal(st.stats[k], clampStat(k, st.stats[k]), k);
+  for (const [k, v] of Object.entries(st.meters)) assert.ok(Number.isFinite(v) && v >= 0 && v <= 100, `${k}=${v}`);
+  assert.equal(CHAR_BY_ID.batka, SUPER_SECRET_CHARACTER);
 });

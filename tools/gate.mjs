@@ -6,6 +6,8 @@ import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
+/** Запускает один шаг проверки; при ненулевом коде возврата прерывает гейт с этим кодом.
+ *  quiet=true — вывод команды не печатается, но при ошибке показывается хвост stdout/stderr. */
 function run(label, cmd, args, opts = {}) {
   const r = spawnSync(cmd, args, { cwd: root, encoding: 'utf8', stdio: opts.quiet ? 'pipe' : 'inherit', env: { ...process.env, ...(opts.env || {}) } });
   if (r.status !== 0) {
@@ -17,9 +19,13 @@ function run(label, cmd, args, opts = {}) {
   console.log(`\u2713 ${label}`);
 }
 
+// Фильтр шагов: аргументы CLI (build|unit|data|i18n|sim|e2e) — выполнить только их;
+// без аргументов — все шаги.
 const only = process.argv.slice(2);
 const want = (name) => only.length === 0 || only.includes(name);
 
+// Порядок фиксирован: сборка → юнит-тесты → тесты данных → i18n → симуляция баланса → e2e.
+// Шаг пропускается, если его каталог/скрипт отсутствует (например, e2e без playwright).
 if (want('build')) run('build', process.execPath, ['tools/build.mjs']);
 
 if (want('unit')) {
@@ -44,4 +50,5 @@ if (want('e2e')) {
   }
 }
 
+// Все шаги пройдены — выход с кодом 0 (гейт зелёный).
 console.log('\nGATE GREEN');

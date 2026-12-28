@@ -281,7 +281,7 @@ test('края: форматирование — нули, отрицатель�
   assert.equal(fmtDelta('army', 2.25), '+2,3%');
 });
 
-test('края: газета — issue > 99, пустой заголовок, финальные строки для всех 8 концовок', () => {
+test('края: газета — issue > 99, пустой заголовок, финальные строки для всех 9 концовок', () => {
   const np = buildNewspaper({ issue: 120, headline: '', deltas: {} });
   assert.equal(np.issue, '120');
   assert.equal(np.lines.length, 2);

@@ -1,7 +1,16 @@
 // 15 играбельных персонажей. Порядок = порядок ячеек в сетке 4×4 (16-я — RANDOM).
 // start — дельты к BASE_STATS (state.js). goal.cond — пороги показателей (все должны быть достигнуты).
+//
+// Структура персонажа:
+//   id/short/name/title/tagline/color — идентичность и оформление (color = акцент карточки);
+//   start — стартовые дельты показателей; traits/weakness — подсказки игроку (только UI);
+//   ability — фирменная способность: { id, name, desc, cooldown } (кулдаун в месяцах,
+//             применение — engine.useAbility);
+//   goal — личная цель: { id, desc, cond } — пороги показателей; у секретных добавляется
+//          check(st) — произвольная проверка (шкалы/флаги), cond остаётся для UI-подсказки;
+//   phrases — реплики для ленты/газеты; theme — трек из TRACKS; portrait — ключ арта.
 export const CHARACTERS = [
-  {
+  { // Обама — дипломатия и репутация; цель «миротворец» (репутация ≥ 92)
     id: 'obama',
     short: 'Обама',
     name: 'Барак Обама',
@@ -17,7 +26,7 @@ export const CHARACTERS = [
     theme: 'theme_obama',
     portrait: 'obama',
   },
-  {
+  { // Трамп — деньги олигархов и медийный шум; цель «Нобелевская премия» (репутация ≥ 85)
     id: 'trump',
     short: 'Трамп',
     name: 'Дональд Трамп',
@@ -33,7 +42,7 @@ export const CHARACTERS = [
     theme: 'theme_trump',
     portrait: 'trump',
   },
-  {
+  { // Путин — вертикаль власти: спецслужбы и стабильность; цель «удержать систему»
     id: 'putin',
     short: 'Путин',
     name: 'Владимир Путин',
@@ -49,7 +58,7 @@ export const CHARACTERS = [
     theme: 'theme_putin',
     portrait: 'putin',
   },
-  {
+  { // Босс-молокосос — бюджетоэффективность и казна; цель «страна-корпорация»
     id: 'boss_baby',
     short: 'Босс-молокосос',
     name: 'Босс-молокосос',
@@ -65,7 +74,7 @@ export const CHARACTERS = [
     theme: 'theme_boss_baby',
     portrait: 'boss_baby',
   },
-  {
+  { // Джонсон — популярность и хаос как стратегия; цель «очаровать всех»
     id: 'boris',
     short: 'Джонсон',
     name: 'Борис Джонсон',
@@ -81,7 +90,7 @@ export const CHARACTERS = [
     theme: 'theme_boris',
     portrait: 'boris',
   },
-  {
+  { // Маск — технологии и рисковые ставки 50/50; цель «космодром» (экономика + репутация)
     id: 'musk',
     short: 'Маск',
     name: 'Илон Маск',
@@ -97,7 +106,7 @@ export const CHARACTERS = [
     theme: 'theme_musk',
     portrait: 'musk',
   },
-  {
+  { // Ким Чен Ын — армия и культ личности при международной изоляции; цель «культ личности»
     id: 'kim',
     short: 'Ким Чен Ын',
     name: 'Ким Чен Ын',
@@ -113,7 +122,7 @@ export const CHARACTERS = [
     theme: 'theme_kim',
     portrait: 'kim',
   },
-  {
+  { // Гомер — популярность простого народа через субсидии и сладости; цель «запас пончиков»
     id: 'homer',
     short: 'Гомер',
     name: 'Гомер Симпсон',
@@ -129,7 +138,7 @@ export const CHARACTERS = [
     theme: 'theme_homer',
     portrait: 'homer',
   },
-  {
+  { // Мистер Бин — удача и стабильность; цель «делать вид, что так и задумано»
     id: 'mr_bean',
     short: 'Мистер Бин',
     name: 'Мистер Бин',
@@ -145,7 +154,7 @@ export const CHARACTERS = [
     theme: 'theme_mr_bean',
     portrait: 'mr_bean',
   },
-  {
+  { // Шрек — «болотные» правила: народ и стабильность, элиты против; цель «болото — всему голова»
     id: 'shrek',
     short: 'Шрек',
     name: 'Шрек',
@@ -161,7 +170,7 @@ export const CHARACTERS = [
     theme: 'theme_shrek',
     portrait: 'shrek',
   },
-  {
+  { // Вейдер — имперская машина: армия и спецслужбы при недовольном народе; цель «империя превыше всего»
     id: 'vader',
     short: 'Вейдер',
     name: 'Дарт Вейдер',
@@ -177,7 +186,7 @@ export const CHARACTERS = [
     theme: 'theme_vader',
     portrait: 'vader',
   },
-  {
+  { // Наполеон — армия и репутация при дорогой казне; цель «Европа будет нашей»
     id: 'napoleon',
     short: 'Наполеон',
     name: 'Наполеон',
@@ -193,7 +202,7 @@ export const CHARACTERS = [
     theme: 'theme_napoleon',
     portrait: 'napoleon',
   },
-  {
+  { // Генерал Диван — армия с шансом исполнения приказа 70%; цель «победить не вставая»
     id: 'general_divan',
     short: 'Ген. Диван',
     name: 'Генерал Диван',
@@ -209,7 +218,7 @@ export const CHARACTERS = [
     theme: 'theme_general_divan',
     portrait: 'general_divan',
   },
-  {
+  { // Король Пельменей — народная любовь за счёт казны; цель «народное признание» (популярность ≥ 95)
     id: 'king_pelmeni',
     short: 'Король Пельменей',
     name: 'Король Пельменей',
@@ -225,7 +234,7 @@ export const CHARACTERS = [
     theme: 'theme_king_pelmeni',
     portrait: 'king_pelmeni',
   },
-  {
+  { // Профессор Хаос — рискованные реформы 50/50 с большим кушом; цель «технологический прорыв»
     id: 'professor_chaos',
     short: 'Проф. Хаос',
     name: 'Профессор Хаос',
@@ -246,8 +255,15 @@ export const CHARACTERS = [
 // 8 секретных президентов (T-072): открываются по одному случайно за переизбрание (48 месяцев),
 // в основной сетке 4×4 не показываются — только в «Секретной коллекции». У каждого своя стратегия:
 // пассивка, шкала (meters), способность, личная цель и пул уникальных событий.
+//
+// Отличия от основных персонажей:
+//   secret: true / unlockHint — признак секретного и загадка для закрытой карточки коллекции;
+//   passive — ежемесячный пассивный эффект (применяется движком каждый месяц);
+//   meter: { key, name, start } — своя шкала из METERS (ключ → состояние в state.meters);
+//   goal.check(st) — произвольная проверка цели (шкалы/флаги), дополняет cond для UI;
+//   у остальных полей тот же контракт, что у CHARACTERS.
 export const SECRET_CHARACTERS = [
-  {
+  { // Ленин — экспорт революции: шкала «Мировой пожар», пассивка от олигархов; цель — социализм
     id: 'lenin',
     short: 'Ленин',
     name: 'Владимир Ленин',
@@ -261,18 +277,18 @@ export const SECRET_CHARACTERS = [
     weakness: 'Противоречие между революционной чистотой и прагматичной экономикой',
     passive: { id: 'vanguard', name: 'Авангард партии', desc: 'При олигархах ≤ 35 популярность +0.4%/мес; при олигархах > 55 — −0.3%/мес; при «Мировом пожаре» ≥ 70 — ещё +0.3%/мес. Стабильность +0.1%/мес, «Мировой пожар» растёт на +2/мес.' },
     ability: { id: 'lenin', name: 'Мировая революция', desc: 'Экспорт революции: +14 к «Мировому пожару», +6 популярности, +5 Китаю, −7 США, −6 ЕС, −3 медиа; при пожаре ≥ 60 — ещё +2 популярности.', cooldown: 4 },
-    meter: { key: 'revolution', name: 'Мировой пожар', start: 20 },
+    meter: { key: 'revolution', name: 'Мировой пожар', start: 20 }, // шкала в state.meters (см. METERS), старт 20%
     goal: {
       id: 'lenin_socialism',
       desc: 'Построить социализм: популярность ≥ 75, олигархи ≤ 35, «Мировой пожар» ≥ 60',
-      cond: { popularity: 75 },
-      check: (st) => st.stats.popularity >= 75 && st.stats.oligarchs <= 35 && (st.meters?.revolution ?? 0) >= 60,
+      cond: { popularity: 75 }, // UI-подсказка: порог по показателю (полная проверка — в check)
+      check: (st) => st.stats.popularity >= 75 && st.stats.oligarchs <= 35 && (st.meters?.revolution ?? 0) >= 60, // цель включает шкалу
     },
     phrases: ['Революция победила. А что теперь делать с экономикой?', 'Лучше меньше, да лучше. Но лучше — больше.'],
     theme: 'theme_lenin',
     portrait: 'lenin',
   },
-  {
+  { // Сталин — пятилетки: шкала «Пятилетка» с наградой при 100%; цель — великая держава
     id: 'stalin',
     short: 'Сталин',
     name: 'Иосиф Сталин',
@@ -296,7 +312,7 @@ export const SECRET_CHARACTERS = [
     theme: 'theme_stalin',
     portrait: 'stalin',
   },
-  {
+  { // Бендер — личное состояние через коррупцию; цель «моя прелесть» (wealth ≥ 270, казна не тонет)
     id: 'bender',
     short: 'Бендер',
     name: 'Бендер',
@@ -314,13 +330,13 @@ export const SECRET_CHARACTERS = [
       id: 'bender_fortune',
       desc: 'Моя прелесть: личное состояние ≥ 270 млн ₽ и казна не ниже −100 млн ₽',
       cond: { wealth: 270 },
-      check: (st) => st.stats.wealth >= 270 && st.stats.treasury >= -100,
+      check: (st) => st.stats.wealth >= 270 && st.stats.treasury >= -100, // состояние — без обанкротившейся казны
     },
     phrases: ['Президентский дворец выставлен на аукцион. Торг уместен.', 'Я не беру взятки. Я принимаю инвестиции.'],
     theme: 'theme_bender',
     portrait: 'bender',
   },
-  {
+  { // Борат — «народная дипломатия» и случайные державы; цель «всеобщая любовь»
     id: 'borat',
     short: 'Борат',
     name: 'Борат',
@@ -343,7 +359,7 @@ export const SECRET_CHARACTERS = [
     theme: 'theme_borat',
     portrait: 'borat',
   },
-  {
+  { // Вито Корлеоне — управление через «семью»: шкала «Сила семьи» тает, её надо качать; цель — крёстный отец
     id: 'vito',
     short: 'Вито Корлеоне',
     name: 'Вито Корлеоне',
@@ -362,13 +378,13 @@ export const SECRET_CHARACTERS = [
       id: 'vito_godfather',
       desc: 'Крёстный отец: олигархи ≥ 85, бюрократия ≥ 85, «Сила семьи» ≥ 75',
       cond: { oligarchs: 85, bureaucracy: 85 },
-      check: (st) => st.stats.oligarchs >= 85 && st.stats.bureaucracy >= 85 && (st.meters?.family ?? 0) >= 75,
+      check: (st) => st.stats.oligarchs >= 85 && st.stats.bureaucracy >= 85 && (st.meters?.family ?? 0) >= 75, // + шкала семьи
     },
     phrases: ['Дон, один из наших людей перешёл на другую сторону. Это просто бизнес.', 'Я не предлагаю. Я делаю предложение, от которого нельзя отказаться.'],
     theme: 'theme_vito',
     portrait: 'vito',
   },
-  {
+  { // Мегамозг — шкала «Технологии» ускоряет экономику; цель — техпревосходство (экономика + шкала ≥ 75)
     id: 'megamind',
     short: 'Мегамозг',
     name: 'Мегамозг',
@@ -387,13 +403,13 @@ export const SECRET_CHARACTERS = [
       id: 'megamind_tech',
       desc: 'Технологическое превосходство: экономика ≥ 85 и «Технологии» ≥ 75',
       cond: { economy: 85 },
-      check: (st) => st.stats.economy >= 85 && (st.meters?.tech ?? 0) >= 75,
+      check: (st) => st.stats.economy >= 85 && (st.meters?.tech ?? 0) >= 75, // + шкала технологий
     },
     phrases: ['Мы создали машину, которая управляет государством лучше президента.', 'Это не провал. Это было запланировано!'],
     theme: 'theme_megamind',
     portrait: 'megamind',
   },
-  {
+  { // Планктон — шкала «План захвата мира»: при 100% награда и сброс; цель — осуществить план
     id: 'plankton',
     short: 'Планктон',
     name: 'Планктон',
@@ -412,13 +428,13 @@ export const SECRET_CHARACTERS = [
       id: 'plankton_world',
       desc: 'Захватить мир: осуществить «План захвата мира» (шкала 100%)',
       cond: { services: 75 },
-      check: (st) => !!st.flags?.schemeComplete,
+      check: (st) => !!st.flags?.schemeComplete, // цель = флаг выполнения плана (движок ставит при 100% шкалы)
     },
     phrases: ['Компьютер Карен считает, что ваш план обречён. Карен, не сейчас.', 'Я не маленький! Я компактный и очень опасный.'],
     theme: 'theme_plankton',
     portrait: 'plankton',
   },
-  {
+  { // Картман — шоу-политика: популярность и медиа, усталость избирателей позже; цель «Respect My Authority!»
     id: 'cartman',
     short: 'Картман',
     name: 'Эрик Картман',
@@ -443,7 +459,59 @@ export const SECRET_CHARACTERS = [
   },
 ];
 
-export const ALL_CHARACTERS = [...CHARACTERS, ...SECRET_CHARACTERS];
+// СУПЕР-СЕКРЕТНЫЙ президент (T-082): Батька (Александр Лукашенко) — картофельная автократия.
+// НЕ входит в SECRET_CHARACTERS (те открываются случайно за переизбрание) и НЕ выбирается RANDOM:
+// открывается отдельно — за 5 успешных перевыборов (см. core/save.js: addWin → unlockSuperSecret).
+export const SUPER_SECRET_CHARACTER = {
+  id: 'batka',
+  short: 'Лукашенко',
+  name: 'Александр Лукашенко',
+  title: 'Батька · BATKA.EXE',
+  tagline: 'Оказалось, не в интернете картошка растёт, она растёт в поле!',
+  color: '#c19a3d',
+  secret: true,
+  superSecret: true,
+  rarity: 'super',
+  unlockHint: 'Батька с картошкой: откроется за 5 побед на перевыборах',
+  // Старт по ТЗ чата (0–100): экономика 70, армия 75, популярность 85, контроль элит 90 (олигархи), дипломатия ~45, картофель 100 (шкала potato = 60).
+  start: { economy: 15, army: 25, popularity: 30, oligarchs: 40, bureaucracy: 12, services: 5, media: -5, usa: -8, eu: -5, china: 4, reputation: -5 },
+  traits: ['+15 к экономике, +25 к армии, +30 к популярности', 'Элиты под контролем: олигархи 90, бюрократия 62', 'Шкала «Картофель» — отдельный ресурс'],
+  weakness: 'Технологии и дипломатия хромают: мир смотрит на тракторы с недоумением',
+  passive: {
+    id: 'potato_superpower',
+    name: 'Картофельная сверхдержава',
+    desc: 'Шкала «Картофель» растёт на +2%/мес. При картофеле ≥ 50 — стабильность +0.15%/мес; при картофеле < 20 — популярность −0.5%/мес (дефицит). Технологии хромают: экономика −0.3%/мес.',
+  },
+  ability: {
+    id: 'batka',
+    name: 'Картофельная мощь!',
+    desc: 'Ультимативная способность: +18 к «Картофелю», +5 популярности, +2 стабильности, +60 млн ₽ экспорта, +1 медиа, но −8 экономики и −5 армии (инвестиции ушли в картошку).',
+    cooldown: 4,
+  },
+  meter: { key: 'potato', name: 'Картофель', start: 60 },
+  goal: {
+    id: 'batka_potato_empire',
+    desc: 'Великая картофельная держава: популярность ≥ 85, экономика ≥ 70, стабильность ≥ 70, «Картофель» ≥ 85',
+    cond: { popularity: 85, economy: 70 },
+    check: (st) => st.stats.popularity >= 85 && st.stats.economy >= 70 && st.stats.stability >= 70 && (st.meters?.potato ?? 0) >= 85,
+  },
+  phrases: [
+    'Оказалось, не в интернете картошка растёт, она растёт в поле!',
+    'Я вам не просто президент — я вам агроном, экономист и тракторист в одном лице.',
+    'Трактор не заводится? Значит, объявляем его национальным достоянием.',
+  ],
+  theme: 'theme_batka',
+  portrait: 'batka',
+};
+
+// Производные словари/списки (используются UI, движком, сохранением коллекции и тестами):
+// ALL_CHARACTERS — все играбельные (15 основных + 8 секретных + 1 супер-секретный);
+// SECRET_CHARACTER_IDS — id 8 «обычных» секретных (случайное открытие за переизбрание);
+// SUPER_SECRET_IDS / COLLECTIBLE_IDS — супер-секретный и вся коллекция (для модалки и ?unlock=);
+// CHAR_BY_ID — доступ по id; RANDOM_CHAR_ID — псевдо-id карточки «Случайный» на экране выбора.
+export const ALL_CHARACTERS = [...CHARACTERS, ...SECRET_CHARACTERS, SUPER_SECRET_CHARACTER];
 export const SECRET_CHARACTER_IDS = SECRET_CHARACTERS.map((c) => c.id);
+export const SUPER_SECRET_IDS = [SUPER_SECRET_CHARACTER.id];
+export const COLLECTIBLE_IDS = [...SECRET_CHARACTER_IDS, ...SUPER_SECRET_IDS];
 export const CHAR_BY_ID = Object.fromEntries(ALL_CHARACTERS.map((c) => [c.id, c]));
 export const RANDOM_CHAR_ID = 'random';

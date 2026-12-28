@@ -192,3 +192,22 @@ input[type="range"]::-moz-range-thumb {
 .unlock-title { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
 .unlock-text { margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: #d3cec3; }
 .unlock-card .modal-actions .btn { flex: 0 1 auto; min-width: 180px; margin: 0 auto; }
+
+/* Супер-секретный Батька в коллекции и попапе открытия (T-082) */
+.secret-card.is-super {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 76px 1fr; grid-template-rows: auto auto;
+  column-gap: 12px; align-items: center; text-align: left; padding: 6px 12px 6px 6px;
+  border-color: rgba(214, 166, 77, .55); background: linear-gradient(180deg, #2c2a1e 0%, var(--panel-2) 100%);
+}
+.secret-card.is-super .secret-portrait { position: relative; width: 76px; height: 76px; grid-row: 1 / span 2; }
+.secret-card.is-super .secret-name { align-self: end; white-space: normal; font-size: 13px; }
+.secret-card.is-super .secret-role { align-self: start; min-height: 0; }
+.secret-card.is-locked.is-super { border-style: double; border-color: rgba(214, 166, 77, .5); }
+.secret-super-tag {
+  position: absolute; top: 4px; left: 4px; padding: 1px 4px; border-radius: 2px;
+  background: var(--gold); color: var(--ink);
+  font: 800 8px/1.3 var(--font-mono); letter-spacing: .04em; text-transform: uppercase;
+}
+.unlock-card.is-super { border-color: var(--gold-2); box-shadow: 0 0 0 4px rgba(214, 166, 77, .2), 0 14px 44px rgba(0, 0, 0, .55); }
+.unlock-card.is-super .unlock-kicker { color: var(--gold-2); animation: unlockBlink .9s steps(2, end) 4; }
+.unlock-card.is-super .unlock-title { color: var(--gold-2); }

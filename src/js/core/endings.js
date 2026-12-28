@@ -4,14 +4,23 @@ import { CHAR_BY_ID } from '../data/characters.js';
 /** Сила повстанцев при штурме дворца; охрана + армия ≥ этой величины — штурм отбит. */
 export const REBEL_POWER = 110;
 
+/**
+ * Условия революции (штурм дворца). Возвращает текст причины или null,
+ * пока народ не вышел: порог — популярность ≤ 5, стабильность ≤ 5 или их связка 15+10.
+ */
 function revolutionReason(s) {
   if (s.popularity <= 5) return `Народ вышел на улицы: популярность ${Math.round(s.popularity)}%.`;
   // Государство развалилось: стабильность на нуле — улица берёт власть сама
   if (s.stability <= 5) return `Государственная машина развалилась: стабильность ${Math.round(s.stability)}%. Улица берёт власть сама.`;
+  // Комбинированный провал: стабильность рухнула и народной поддержки нет
   if (s.popularity <= 15 && s.stability <= 10) return `Стабильность рухнула (${Math.round(s.stability)}%), а народ вас не поддерживает (популярность ${Math.round(s.popularity)}%).`;
   return null;
 }
 
+/**
+ * Выполнена ли личная цель персонажа: либо собственный чек (секретные президенты:
+ * шкалы meters, флаги, «≤»-условия), либо все минимумы из goal.cond достигнуты.
+ */
 export function goalMet(state) {
   const ch = CHAR_BY_ID[state.charId];
   if (!ch || !ch.goal) return false;
@@ -21,13 +30,19 @@ export function goalMet(state) {
   return Object.entries(ch.goal.cond).every(([k, min]) => (state.stats[k] ?? 0) >= min);
 }
 
+/**
+ * Проверяет концовки по приоритету: банкротство → переворот → революция (с шансом отбития)
+ * → импичмент. Возвращает { id, reason } или null (партия продолжается).
+ */
 export function checkEnding(state) {
   const s = state.stats;
 
+  // Банкротство: казна глубже −500 млн ₽ — кредиторы закрывают кран.
   if (s.treasury < -500) {
     return { id: 'bankruptcy', reason: `Казна ушла в минус: ${Math.round(s.treasury)} млн ₽ при пределе −500. Кредиторы отказались ждать.` };
   }
 
+  // Переворот: лояльность армии ≤ 10 — генералы уже не берут трубку.
   if (s.army <= 10) {
     return { id: 'coup', reason: `Армия отвернулась от вас: лояльность ${Math.round(s.army)} из 100. Генералы перестали брать трубку.` };
   }

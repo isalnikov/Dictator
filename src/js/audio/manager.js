@@ -9,6 +9,12 @@
 import { buildSchedule, noteEnvelope, CHANNEL_DEFAULTS } from './synth-core.js';
 import { TRACKS } from '../data/tracks.js';
 
+/**
+ * Перилическая волна с заданным скважным коэффициентом (duty) — строится через
+ * ряд Фурье (24 гармошки) для чиптюнного «квадрата»; кэшируется в _pulseCache.
+ * @param {AudioContext} ctx
+ * @param {number} duty скважность 0–1 (0.5 — классический square)
+ */
 function makePulseWave(ctx, duty) {
   const n = 24;
   const real = new Float32Array(n);
@@ -17,7 +23,20 @@ function makePulseWave(ctx, duty) {
   return ctx.createPeriodicWave(real, imag, { disableNormalization: false });
 }
 
+/**
+ * AudioManager — единственный плеер звука в игре: фоновые лупы (эмбиент, дань-оригиналу),
+ * персональные темы и джинглы, всё синтезируется через WebAudio из данных TRACKS
+ * (см. synth-core.js). Соблюдает правило синхронизации (шапка файла): одновременно
+ * звучит только одна мелодическая дорожка.
+ * @param {object} [opts] { getCtx — фабрика AudioContext (тесты подменяют),
+ *                          tracks — словарь треков (по умолчанию TRACKS),
+ *                          settings — начальные настройки громкости }
+ */
 export class AudioManager {
+  /**
+   * Сохраняет опции и дефолты настроек; AudioContext НЕ создаётся до unlock()
+   * (браузеры требуют жеста пользователя).
+   */
   constructor(opts = {}) {
     this.getCtx = opts.getCtx || (() => {
       const C = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
@@ -40,6 +59,11 @@ export class AudioManager {
     this._pulseCache = new Map();
   }
 
+  /**
+   * Разблокировка звука по жесту пользователя: при первом вызове создаёт AudioContext,
+   * мастер-гейны музыки/SFX и буфер шума для ударных; затем пробуждает «спящий» контекст
+   * и запускает отложенную музыку. Безопасно вызывать на каждое действие (идемпотентна).
+   */
   unlock() {
     if (!this.ctx) {
       try {
@@ -72,6 +96,10 @@ export class AudioManager {
     }
   }
 
+  /**
+   * Запуск отложенной музыки (поставленной до разблокировки/во время джингла).
+   * Условия: музыка включена, контекст работает и сейчас не играет джингл.
+   */
   _startPendingMusic() {
     if (!this._pendingMusicId || !this.settings.musicOn) return;
     if (!this.ctx || this.ctx.state !== 'running') return;
@@ -82,6 +110,7 @@ export class AudioManager {
     this._scheduleMusicLoop(id);
   }
 
+  // Остановить и отключить все WebAudio-узлы (осцилляторы, гейны, буферы)
   _stopNodes(nodes) {
     for (const n of nodes) {
       try { if (typeof n.stop === 'function') n.stop(); } catch { /* ignore */ }
@@ -89,11 +118,13 @@ export class AudioManager {
     }
   }
 
+  // Снять все звучащие узлы фоновой музыки
   _stopMusicNodes() {
     this._stopNodes(this.musicNodes);
     this.musicNodes = [];
   }
 
+  // Снять узлы и таймер завершения джингла
   _stopSfxNodes() {
     if (this._sfxTimer) { clearTimeout(this._sfxTimer); this._sfxTimer = null; }
     this._stopNodes(this.sfxNodes);
@@ -122,6 +153,11 @@ export class AudioManager {
     this._stopMusicNodes();
   }
 
+  /**
+   * Запланировать прогон трека (и повтор, если track.loop): ставит таймер на длину
+   * расписания минус небольшой хвост, чтобы следующий проход начался без щелчка.
+   * Проверка currentMusicId защищает от «призрачных» повторов после смены трека.
+   */
   _scheduleMusicLoop(id) {
     const track = this.tracks[id];
     if (!track || !this.ctx) return;
@@ -141,6 +177,11 @@ export class AudioManager {
     scheduleOnce();
   }
 
+  /**
+   * Slить новые настройки (musicOn/sfxOn/volumes): применить громкости, при выключении
+   * музыки — остановить её; если SFX выключили прямо во время джингла — оборвать его
+   * и вернуть фоновую музыку (иначе тишина навсегда).
+   */
   configure(settings) {
     const prevSfxOn = this.settings.sfxOn;
     this.settings = { ...this.settings, ...settings };
@@ -150,11 +191,14 @@ export class AudioManager {
     if (prevSfxOn && !this.settings.sfxOn && this._sfxPlaying) this._stopSfxAndResume();
   }
 
+  // Применить громкости к мастер-гейнам (0, если канал выключен; лёгкий демпфер 0.85/0.9)
   applyVolumes() {
     if (this.musicMaster) this.musicMaster.gain.value = this.settings.musicOn ? this.settings.musicVolume * 0.85 : 0;
     if (this.sfxMaster) this.sfxMaster.gain.value = this.settings.sfxOn ? this.settings.sfxVolume * 0.9 : 0;
   }
 
+  // Wave-события: 'square' превращается в PeriodicWave нужной скважности (с кэшем),
+  // остальные строки ('triangle', 'sawtooth', 'sine') — это штатные типы осциллятора
   _waveFor(ev) {
     if (ev.wave === 'square') {
       if (ev.duty === 0.5) return this._pulseCache.get('sq50') || (() => {
@@ -204,6 +248,12 @@ export class AudioManager {
     return { sch, nodes };
   }
 
+  /**
+   * Ударные: 'K' — бас-бочка (синус со сбросом частоты 150→44 Гц),
+   * 'S' — малый барабан (шум через highpass + тональный хвост),
+   * 'H'/'O' — хэт/открытый хэт (короткий/длинный шум через highpass 6.5к).
+   * Все узлы кладутся в nodes для последующей остановки.
+   */
   _scheduleDrum(start, kind, gain, master, nodes) {
     const ctx = this.ctx;
     if (kind === 'K') {
@@ -274,6 +324,7 @@ export class AudioManager {
     this._scheduleMusicLoop(id);
   }
 
+  // Полная остановка музыки: сброс текущей/отложенной/возобновляемой и снятие узлов
   stopMusic() {
     this.currentMusicId = null;
     this._pendingMusicId = null;
@@ -300,4 +351,5 @@ export class AudioManager {
   }
 }
 
+// Реэкспорт чистых функций синтеза: тесты проверяют огибающую и дефолты каналов через плеер
 export { CHANNEL_DEFAULTS, noteEnvelope };

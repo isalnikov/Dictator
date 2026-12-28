@@ -1,5 +1,6 @@
 // Эффекты и показатели государства: единая точка клампинга и применения дельт.
 
+// Диапазоны показателей [мин, макс]: проценты 0–100, казна −9999…99999, личные деньги 0…99999.
 export const STAT_LIMITS = {
   popularity: [0, 100],
   stability: [0, 100],
@@ -20,8 +21,13 @@ export const STAT_LIMITS = {
   wealth: [0, 99999],
 };
 
+// Все ключи показателей (порядок = порядок STAT_LIMITS); используется для перебора и проверки.
 export const ALL_STATS = Object.keys(STAT_LIMITS);
 
+/**
+ * Прижимает значение показателя в его диапазон (STAT_LIMITS).
+ * Неизвестный ключ — возвращает v как есть (или 0, если значение не число); NaN — нижняя граница.
+ */
 export function clampStat(key, v) {
   const lim = STAT_LIMITS[key];
   if (!lim) return Number.isFinite(v) ? v : 0;
@@ -30,6 +36,7 @@ export function clampStat(key, v) {
   return Math.min(lim[1], Math.max(lim[0], v));
 }
 
+// Округление до 0.1 — единая точность всех отображаемых дельт.
 function round1(x) {
   return Math.round(x * 10) / 10;
 }
@@ -41,6 +48,10 @@ const SOFT_CAP_KEYS = new Set([
   'bureaucracy', 'media', 'reputation', 'usa', 'china', 'eu',
 ]);
 
+/**
+ * Софт-кап роста: множитель положительной дельты по текущему значению показателя.
+ * ≥80 → ×0.2, ≥65 → ×0.45, ≥50 → ×0.75, иначе ×1. Отрицательные дельты не режутся.
+ */
 export function softCapFactor(before) {
   if (before >= 80) return 0.2;
   if (before >= 65) return 0.45;
@@ -50,7 +61,8 @@ export function softCapFactor(before) {
 
 /**
  * Применяет дельты к state.stats с клампингом и софт-капом на рост высоких показателей.
- * Возвращает фактические изменения (только ненулевые), округлённые до 0.1.
+ * Мутирует state. Возвращает фактические изменения (только ненулевые), округлённые до 0.1;
+ * ключи, отсутствующие в state.stats, молча игнорируются.
  */
 export function applyEffects(state, effects) {
   const applied = {};

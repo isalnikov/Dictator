@@ -1,0 +1,29 @@
+{
+  "name": "DICTATOR: New Year Edition",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-28T02:34:24.850Z",
+  "singleFile": "dictator_new_year_edition.html",
+  "sizes": {
+    "distHtml": 869899,
+    "releaseHtml": 697887,
+    "gzip": 208604,
+    "js": 636438,
+    "css": 60571,
+    "htmlSkeleton": 878,
+    "savingsBytes": 172012,
+    "savingsPercent": 19.8,
+    "gzipPercent": 29.9,
+    "zip": 214846
+  },
+  "sha256": {
+    "html": "4ac7dcc0d20f682338d599e08d7d0feecf3ef10c7e44fb9021b7f44598bb9e26",
+    "gzip": "221f2ed940bec4fc9e2ff7692eb9a48aa72c0314024d236db928907e505c9d6a",
+    "zip": "3c8f50db6c83a4d3346b61de8589e48944275a79e9e49c961eed9ffaeb907c70"
+  },
+  "optimizations": [
+    "JS: esbuild minify (идентификаторы, синтаксис, пробелы), комментарии удалены, charset=utf8",
+    "CSS: минификация, комментарии удалены, неиспользуемый кириллический сабсет Press Start 2P исключён",
+    "HTML-каркас: комментарии и лишние пробелы удалены",
+    "Портреты: палитра 16 цветов (PNG-8) вместо 256 — визуально без потерь"
+  ]
+}

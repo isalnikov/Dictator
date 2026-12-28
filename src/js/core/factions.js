@@ -3,6 +3,10 @@ import { FACTIONS } from '../data/factions.js';
 import { clampStat } from './effects.js';
 import { REBEL_POWER } from './endings.js';
 
+/**
+ * Текущее состояние фракции: лояльность = соответствующий показатель (0–100),
+ * сила = basePower + рост времени (+1.5 каждые 4 месяца) + бонус/штраф за лояльность.
+ */
 export function factionState(state, f) {
   const loyalty = Math.round(state.stats[f.stat] ?? 0);
   const powerRaw = f.basePower
@@ -17,10 +21,12 @@ export function factionState(state, f) {
   };
 }
 
+/** Все фракции в текущем состоянии (для панели «Ещё» и событий-требований). */
 export function allFactions(state) {
   return FACTIONS.map((f) => factionState(state, f));
 }
 
+// Риск приводится к целому 0–100; нечисловые значения считаются нулём.
 function clampRisk(x) {
   if (!Number.isFinite(x)) return 0;
   return Math.max(0, Math.min(100, Math.round(x)));

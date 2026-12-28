@@ -2,8 +2,11 @@
 import sharp from 'sharp';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
+// Палитра пиксель-иконок по символам: k — контур, g — золото, w — белый, b — синий,
+// r — красный, e — зелёный, d — тёмно-серый, y — жёлтый.
 const PAL = { k: '#1a212c', g: '#D6A64D', w: '#E8E1D2', b: '#7194B8', r: '#C66B63', e: '#6C9B79', d: '#3A4655', y: '#f0c877' };
 
+// 14 иконок иллюстраций событий: ключ = значение поля ev.art (см. ART_KEYS в validate-events.mjs).
 export const ICONS = {
   palace: [
     '.......gg.......',
@@ -173,8 +176,23 @@ export const ICONS = {
     '.kkkkkkkkkkkkkk.',
     '.....kk..kk.....',
   ],
+  // Картофелина — ресурс и иконка событий супер-секретного Батьки (T-082)
+  potato: [
+    '................',
+    '.......ee.......',
+    '......e.e.......',
+    '....gggggg......',
+    '..gggggggggg....',
+    '.ggyggggggggg...',
+    '.gyggggggggggg..',
+    '.gggggggggggg...',
+    '..gggggggggg....',
+    '................',
+  ],
 };
 
+/** Сетка символов 16×10 → SVG 80×50: символ → <rect> размера cell=5, фон #141c27.
+ *  '.' и неизвестные символы — прозрачные (пропускаются). */
 export function iconToSvg(rows) {
   const cell = 5, cols = 16, rowsN = 10;
   const rects = [];
@@ -187,6 +205,7 @@ export function iconToSvg(rows) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${cols * cell}" height="${rowsN * cell}" viewBox="0 0 ${cols * cell} ${rowsN * cell}"><rect width="100%" height="100%" fill="#141c27"/>${rects.join('')}</svg>`;
 }
 
+// CLI: для каждой иконки пишет src/assets/art/<key>.png (PNG-8, палитра ≤ 16 цветов).
 if (process.argv[1] && process.argv[1].endsWith('gen-icons.mjs')) {
   mkdirSync('src/assets/art', { recursive: true });
   for (const [key, rows] of Object.entries(ICONS)) {

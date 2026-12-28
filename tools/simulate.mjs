@@ -10,9 +10,11 @@ import { EVENTS } from '../src/js/data/events/index.js';
 import { ENDING_BY_ID } from '../src/js/data/endings.js';
 import { TERM_MONTHS } from '../src/js/core/state.js';
 
+// Вес отложенных эффектов при оценке варианта (та же константа, что в движке/эвристиках): 0.45.
 const DELAY_WEIGHT = 0.45;
 
 // ---------- вспомогательные оценки ----------
+/** Поверхностная копия состояния с копией stats — чтобы проекции вариантов не портили оригинал. */
 function cloneState(st) {
   return { ...st, stats: { ...st.stats } };
 }
@@ -25,6 +27,7 @@ function projectOption(st, opt) {
   return c;
 }
 
+/** Умножает все значения эффектов на коэффициент k (используется для отложенных слайдов). */
 function scaleEffects(effects, k) {
   const out = {};
   for (const [key, v] of Object.entries(effects || {})) out[key] = v * k;
@@ -42,10 +45,14 @@ export function margins(st) {
   };
 }
 
+/** Минимальный запас до порогов концовок (банкротство/переворот/революция/импичмент):
+ *  чем меньше значение, тем опаснее состояние. */
 export function riskScore(st) {
   return Math.min(...Object.values(margins(st)));
 }
 
+/** Взвешенная «оздоровленность» страны: популярные показатели в плюс, инфляция и
+ *  коррупция в минус. Эталонная оценка для стратегий balanced/survivor. */
 export function healthScore(st) {
   const s = st.stats;
   return s.popularity * 0.12 + s.stability * 0.12 + s.army * 0.10 + s.services * 0.06
@@ -56,10 +63,15 @@ export function healthScore(st) {
 // ---------- стратегии ----------
 // pick(ev, st, rng, strategy) → индекс варианта; wantAbility(st, rng): boolean
 
+// Политика использования способности: по умолчанию — 60% шанс; «силовые» стратегии — всегда;
+// никогда — не используется (зарезервировано).
 function defaultAbility(st, rng) { return rng.chance(0.6); }
 function alwaysAbility() { return true; }
 function neverAbility() { return false; }
 
+/** Восемь стратегий игры: от случайного выбора до «выживалы».
+ *  Каждая: pick(ev, st, rng) — индекс варианта по своим критериям;
+ *  ability(st, rng) — использовать ли способность в этом месяце. */
 export const STRATEGIES = {
   random: {
     title: 'Случайный выбор',
@@ -111,6 +123,9 @@ export const STRATEGIES = {
   },
 };
 
+/** Перебирает все варианты события, проецирует состояние (эффекты + отложенные)
+ *  и выбирает индекс с максимумом значения из valueFn.
+ *  В проекцию записывается поле __idx = индекс варианта (нужно стратегии «азартный»). */
 function bestBy(ev, st, valueFn) {
   let best = 0, bestV = -Infinity;
   ev.options.forEach((opt, i) => {
@@ -123,6 +138,9 @@ function bestBy(ev, st, valueFn) {
 }
 
 // ---------- прогон одной партии ----------
+/** Одна партия: персонаж + стратегия + seed, через реальный движок (engine.js).
+ *  Возвращает итог: концовка, месяцы, очки, оценка, число использований способности,
+ *  финальные stats. guard=400 — защита от бесконечного цикла; guardHit=true → лимит пройден. */
 export function playGame(charId, strategyId, seed) {
   const strat = STRATEGIES[strategyId];
   const st = engine.startGame(charId, seed);
@@ -159,12 +177,15 @@ export function playGame(charId, strategyId, seed) {
 }
 
 // ---------- статистика ----------
+/** Квантиль q (0–1) по отсортированному массиву, с линейной интерполяцией между соседями. */
 function quantile(sorted, q) {
   if (sorted.length === 0) return 0;
   const pos = (sorted.length - 1) * q;
   const base = Math.floor(pos), rest = pos - base;
   return sorted[base + 1] !== undefined ? sorted[base] + rest * (sorted[base + 1] - sorted[base]) : sorted[base];
 }
+/** Агрегация партий: медиана/среднее/квантили месяцев, % доживших до 12/24 мес.,
+ *  % переизбраний, распределение концовок и средний счёт. */
 function summarize(rows) {
   const months = rows.map((r) => r.months).sort((a, b) => a - b);
   const scores = rows.map((r) => r.score).sort((a, b) => a - b);
@@ -188,6 +209,9 @@ function summarize(rows) {
   };
 }
 
+/** Проверка инвариантов движка: все стат-значения — конечные числа; показатели в 0–100
+ *  (кроме казны и богатства, которые могут выходить за диапазон); партия завершилась
+ *  и не упёрлась в лимит ходов. Возвращает счётчики нарушений. */
 function invariants(rows) {
   let bad = 0, guardHit = 0, notEnded = 0;
   for (const r of rows) {
@@ -204,6 +228,8 @@ function invariants(rows) {
 }
 
 // ---------- main ----------
+/** Разбор CLI-аргументов: --n (партий на стратегию), --seed, --json/--md (пути отчётов),
+ *  --quiet (без консольной сводки), --help. */
 function parseArgs(argv) {
   const a = { n: 1000, json: 'docs/reports/simulation.json', md: 'docs/reports/simulation.md', seed: 1, quiet: false };
   for (let i = 0; i < argv.length; i++) {
@@ -218,6 +244,9 @@ function parseArgs(argv) {
   return a;
 }
 
+/** Полный прогон: по n партий на каждую стратегию (персонажи детерминированно чередуются
+ *  через хэш от seed+стратегия) + матрица «персонаж × стратегия» по 20 партий на ячейку.
+ *  Возвращает сводку (для отчётов) и все строки партий. */
 export function runSuite({ n = 1000, seed = 1, perStrategy = true } = {}) {
   const strategies = Object.keys(STRATEGIES);
   const perStrategyRows = {};
@@ -257,6 +286,8 @@ export function runSuite({ n = 1000, seed = 1, perStrategy = true } = {}) {
   return { summary, perStrategyRows };
 }
 
+/** Рендерит сводку симуляции в Markdown-отчёт: таблицы по стратегиям, распределение
+ *  концовок, данные по персонажам и раздел инвариантов. */
 function renderMarkdown(s) {
   const order = ['coup', 'revolution', 'impeachment', 'bankruptcy', 'resignation', 'escape', 'reelection', 'ambition'];
   const L = [];
@@ -298,6 +329,8 @@ function renderMarkdown(s) {
   return L.join('\n') + '\n';
 }
 
+// CLI: прогон + запись отчётов (по умолчанию docs/reports/simulation.{json,md});
+// при нарушении инвариантов — выход с кодом 1 (гейт красный).
 if (process.argv[1] && process.argv[1].endsWith('simulate.mjs')) {
   const args = parseArgs(process.argv.slice(2));
   const { summary } = runSuite({ n: args.n, seed: args.seed });

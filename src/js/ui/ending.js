@@ -5,6 +5,13 @@ import { t } from '../core/i18n.js';
 import { fmtInt } from '../core/format.js';
 import { esc } from './html.js';
 
+/**
+ * Рендер экрана финала: причина окончания, текст концовки, прозвище, оценка и очки,
+ * таблица итогов (9 ячеек), таблица рекордов (новая запись подсвечивается) и кнопки
+ * «Ещё раз» / «Сменить президента».
+ * @param {object} S состояние приложения (S.game.ending — результат партии, S.scores — рекорды)
+ * @returns {string} HTML экрана
+ */
 export function renderEnding(S) {
   const st = S.game;
   const e = st.ending;
@@ -25,6 +32,7 @@ export function renderEnding(S) {
     [t('stat.popularity'), `${fmtInt(res.stats.popularity)}%`],
   ];
 
+  // Таблица рекордов: свежая запись (ключ совпадает с S.newScoreKey) помечается классом is-new
   const scores = S.scores || [];
   const scoresHTML = scores.length
     ? `<ol>${scores.map((s, i) => `

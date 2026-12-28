@@ -1,22 +1,27 @@
 // Симулятор баланса секретных президентов (T-078): 8 персонажей × стратегии × N партий через реальный движок.
 // Запуск: node tools/simulate-secrets.mjs [--n 1000] [--seed 1] [--json docs/reports/secret-simulation.json] [--md docs/reports/SECRET_BALANCE.md]
+// Отличие от simulate.mjs: у секретных персонажей есть шкалы (meters) и личные цели (goalDone).
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import * as engine from '../src/js/core/engine.js';
 import { applyEffects, ALL_STATS } from '../src/js/core/effects.js';
 import { applyMeters } from '../src/js/core/mechanics.js';
 import { Rng, hashSeed } from '../src/js/core/rng.js';
-import { SECRET_CHARACTERS, CHAR_BY_ID } from '../src/js/data/characters.js';
+import { SECRET_CHARACTERS, SUPER_SECRET_CHARACTER, CHAR_BY_ID } from '../src/js/data/characters.js';
 import { riskScore, healthScore } from './simulate.mjs';
 
+// Вес отложенных эффектов/шкал при оценке варианта (та же константа, что в simulate.mjs): 0.45.
 const DELAY_WEIGHT = 0.45;
 
+/** Умножает все значения (эффектов или шкал) на коэффициент k — для отложенных слайдов. */
 function scaleEffects(effects, k) {
   const out = {};
   for (const [key, v] of Object.entries(effects || {})) out[key] = v * k;
   return out;
 }
 
+/** Проецирует состояние после варианта: немедленные эффекты + шкалы (meters),
+ *  затем отложенные слайды с весом 0.45. Копия состояния, оригинал не меняется. */
 function projectOption(st, opt) {
   const c = { ...st, stats: { ...st.stats }, meters: { ...(st.meters || {}) } };
   applyEffects(c, opt.effects);
@@ -45,6 +50,7 @@ function danger(c) {
   d += Math.max(0, 140 - s.treasury) / 8;
   return d;
 }
+// safety = запас прочности до концовок − штраф за близость к реальным порогам проигрыша.
 const safety = (c) => Math.min(riskScore(c) * 4, 40) - danger(c) * 1.6;
 
 // «Своя стратегия» персонажа: ценность цели и шкалы + базовая осторожность (чтобы не умирать на пустом месте).
@@ -66,8 +72,16 @@ export const TARGET_VALUE = {
     + (c.meters.scheme || 0) * 1.1 + c.stats.treasury / 24 + c.stats.economy * 0.18 + c.stats.media * 0.08,
   cartman: (c) => safety(c) + c.stats.popularity * 0.7 + c.stats.media * 0.5 + c.stats.stability * 0.25
     + c.stats.economy * 0.2 + c.stats.treasury / 35 + c.stats.oligarchs * 0.05,
+  // Супер-секретный Батька: популярность + стабильность + экономика + картофель
+  batka: (c) => safety(c) + c.stats.popularity * 0.45 + c.stats.stability * 0.45 + c.stats.economy * 0.4
+    + (c.meters.potato || 0) * 0.45 + c.stats.treasury / 40 + c.stats.oligarchs * 0.15 + c.stats.media * 0.1,
 };
 
+// Все персонажи, для которых считается баланс: 8 секретных + супер-секретный Батька.
+export const SIM_CHARS = [...SECRET_CHARACTERS, SUPER_SECRET_CHARACTER];
+
+/** Перебирает все варианты события, проецирует состояние (эффекты + шкалы + отложенные)
+ *  и выбирает индекс с максимумом значения из valueFn (в проекцию записан __idx). */
 function bestBy(ev, st, valueFn) {
   let best = 0, bestV = -Infinity;
   ev.options.forEach((opt, i) => {
@@ -79,6 +93,8 @@ function bestBy(ev, st, valueFn) {
   return best;
 }
 
+/** Четыре стратегии для секретного президента: случайная, «выживала», «сбалансированная»
+ *  и «своя» (максимизирует TARGET_VALUE конкретного персонажа). */
 function makeStrategies(charId) {
   const tailored = TARGET_VALUE[charId];
   return {
@@ -89,6 +105,7 @@ function makeStrategies(charId) {
   };
 }
 
+// Русские названия стратегий — для заголовков и колонок в Markdown-отчёте.
 export const STRATEGY_TITLES = {
   random: 'Случайный выбор',
   survivor: 'Выживала (эвристика)',
@@ -96,6 +113,9 @@ export const STRATEGY_TITLES = {
   tailored: 'Своя стратегия персонажа',
 };
 
+/** Одна партия секретного президента (со шкалами meters) через реальный движок.
+ *  Возвращает итог + goalDone (достигнута ли личная цель) + финальные meters/stats.
+ *  guard=400 — защита от бесконечного цикла; guardHit=true → лимит пройден. */
 export function playSecret(charId, strategyId, seed) {
   const strat = makeStrategies(charId)[strategyId];
   const st = engine.startGame(charId, seed);
@@ -136,6 +156,7 @@ export function playSecret(charId, strategyId, seed) {
   };
 }
 
+/** Квантиль q (0–1) по отсортированному массиву, с линейной интерполяцией между соседями. */
 function quantile(sorted, q) {
   if (sorted.length === 0) return 0;
   const pos = (sorted.length - 1) * q;
@@ -143,6 +164,8 @@ function quantile(sorted, q) {
   return sorted[base + 1] !== undefined ? sorted[base] + rest * (sorted[base + 1] - sorted[base]) : sorted[base];
 }
 
+/** Агрегация партий: как в simulate.mjs, плюс распределение оценок (grades),
+ *  доля выполнения личной цели (goalDone) и success (цель ИЛИ переизбрание). */
 function summarize(rows) {
   const months = rows.map((r) => r.months).sort((a, b) => a - b);
   const scores = rows.map((r) => r.score).sort((a, b) => a - b);
@@ -164,9 +187,9 @@ function summarize(rows) {
     maxMonths: months[n - 1],
     survive12: pct(rows.filter((r) => r.months >= 12).length),
     survive24: pct(rows.filter((r) => r.months >= 24).length),
-    reelected: pct(rows.filter((r) => r.endingId === 'reelection').length),
+    reelected: pct(rows.filter((r) => r.endingId === 'reelection' || r.endingId === 'potato_empire').length), // победы на перевыборах (вкл. «Картофельную державу»)
     goalDone: pct(rows.filter((r) => r.goalDone).length),
-    success: pct(rows.filter((r) => r.endingId === 'reelection' || r.goalDone).length),
+    success: pct(rows.filter((r) => r.endingId === 'reelection' || r.endingId === 'potato_empire' || r.goalDone).length),
     meanScore: Math.round(scores.reduce((a, b) => a + b, 0) / n),
     meanAbilities: +(rows.reduce((a, r) => a + r.abilities, 0) / n).toFixed(1),
     endings,
@@ -174,6 +197,8 @@ function summarize(rows) {
   };
 }
 
+/** Инварианты: как в simulate.mjs (статы 0–100, конечные числа, партия завершилась),
+ *  но дополнительно проверяются шкалы meters (тоже 0–100, конечные). */
 function invariants(rows) {
   let bad = 0, guardHit = 0, notEnded = 0;
   for (const r of rows) {
@@ -192,12 +217,14 @@ function invariants(rows) {
   return { bad, guardHit, notEnded };
 }
 
+/** Полный прогон: по n партий на каждую пару «персонаж × стратегия».
+ *  Возвращает сводку (для отчёта) и все строки партий. */
 export function runSecretSuite({ n = 1000, seed = 1 } = {}) {
   const strategies = Object.keys(STRATEGY_TITLES);
   const t0 = Date.now();
   const byChar = {};
   const allRows = [];
-  for (const ch of SECRET_CHARACTERS) {
+  for (const ch of SIM_CHARS) {
     byChar[ch.id] = {};
     for (const sid of strategies) {
       const rows = [];
@@ -217,13 +244,15 @@ export function runSecretSuite({ n = 1000, seed = 1 } = {}) {
       totalGames: allRows.length,
       elapsedMs: Date.now() - t0,
       strategyTitles: STRATEGY_TITLES,
-      byChar: Object.fromEntries(SECRET_CHARACTERS.map((ch) => [ch.id, { name: ch.name, strategies: byChar[ch.id] }])),
+      byChar: Object.fromEntries(SIM_CHARS.map((ch) => [ch.id, { name: ch.name, strategies: byChar[ch.id] }])),
       invariants: invariants(allRows),
     },
     allRows,
   };
 }
 
+/** Рендерит сводку секретной симуляции в Markdown (docs/reports/SECRET_BALANCE.md):
+ *  таблицы «как читать», итоги по персонажам (своя стратегия), все стратегии, инварианты. */
 function renderMarkdown(s) {
   const L = [];
   L.push('# Баланс секретных президентов — симуляции');
@@ -269,6 +298,7 @@ function renderMarkdown(s) {
   return L.join('\n') + '\n';
 }
 
+/** Разбор CLI-аргументов: --n, --seed, --json/--md (пути отчётов), --quiet, --help. */
 function parseArgs(argv) {
   const a = { n: 1000, json: 'docs/reports/secret-simulation.json', md: 'docs/reports/SECRET_BALANCE.md', seed: 1, quiet: false };
   for (let i = 0; i < argv.length; i++) {
@@ -283,6 +313,8 @@ function parseArgs(argv) {
   return a;
 }
 
+// CLI: прогон + запись отчётов (по умолчанию docs/reports/secret-simulation.json и
+// SECRET_BALANCE.md); при нарушении инвариантов — выход с кодом 1 (гейт красный).
 if (process.argv[1] && process.argv[1].endsWith('simulate-secrets.mjs')) {
   const args = parseArgs(process.argv.slice(2));
   const { summary } = runSecretSuite({ n: args.n, seed: args.seed });

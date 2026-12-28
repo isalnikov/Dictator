@@ -4,10 +4,13 @@
 import { CHAR_BY_ID } from '../data/characters.js';
 import { ENDINGS, ENDING_BY_ID } from '../data/endings.js';
 
+// Римские цифры для исторических прозвищ (I–XII; индекс — позиция концовки в ENDINGS).
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
+// Очки за каждый месяц правления (калибровка: выживание дороже ранней «амбиции»).
 export const SCORE_MONTH = 15;
 
+/** Оценка по очкам: S ≥ 1000, A ≥ 700, B ≥ 450, C ≥ 250, иначе D. */
 export function gradeFor(score) {
   if (score >= 1000) return 'S';
   if (score >= 700) return 'A';
@@ -16,6 +19,10 @@ export function gradeFor(score) {
   return 'D';
 }
 
+/**
+ * Из чего складываются очки: месяцы×15, бонус концовки (переизбрание +400, амбиция +150),
+ * личные деньги, казна/10 (только положительная), обещания×5. Возвращает parts + total.
+ */
 export function scoreBreakdown(state, endingId) {
   const months = Math.max(1, state.month);
   const s = state.stats;
@@ -31,6 +38,7 @@ export function scoreBreakdown(state, endingId) {
   return parts;
 }
 
+/** Историческое прозвище: «Имя IV «эпитет»» — эпитет берётся из данных концовки. */
 export function nicknameFor(state, endingId) {
   const ch = CHAR_BY_ID[state.charId];
   const ending = ENDING_BY_ID[endingId] || ENDINGS[0];
@@ -39,6 +47,10 @@ export function nicknameFor(state, endingId) {
   return `${first} ${ROMAN[idx]} «${ending.epithet}»`;
 }
 
+/**
+ * Итог правления для экрана концовки и таблицы рекордов: очки, оценка, прозвище
+ * и снапшоты показателей/счётчиков (копируются, чтобы рекорд не мутировался вместе с state).
+ */
 export function buildResult(state, endingId) {
   const parts = scoreBreakdown(state, endingId);
   const grade = gradeFor(parts.total);

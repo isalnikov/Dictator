@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FILE = join(root, 'dist/dictator_new_year_edition.html');
+// Порт: переменная окружения PORT → аргумент командной строки → 8080 по умолчанию.
 const PORT = Number(process.env.PORT || process.argv[2] || 8080);
 
 if (!existsSync(FILE)) {
@@ -15,6 +16,8 @@ if (!existsSync(FILE)) {
   process.exit(1);
 }
 
+/** Собирает IPv4-адреса всех внешних (не loopback) сетевых интерфейсов —
+ *  для вывода Wi-Fi-ссылок, по которым игра доступна с телефона и других устройств. */
 function lanAddresses() {
   const out = [];
   for (const [name, list] of Object.entries(networkInterfaces())) {
@@ -25,6 +28,8 @@ function lanAddresses() {
   return out;
 }
 
+// HTTP-обработчик: отдаёт только собранный HTML игры (single-file приложение).
+// "/" и псевдонимы (/index.html, /dictator, …) → игра; всё остальное → 404.
 const server = http.createServer((req, res) => {
   const url = (req.url || '/').split('?')[0];
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); res.end('Method Not Allowed'); return; }
@@ -44,6 +49,7 @@ const server = http.createServer((req, res) => {
   res.end('404 — здесь только игра: /');
 });
 
+// Понятные подсказки при занятом (EADDRINUSE) или недоступном (EACCES) порте.
 server.on('error', (e) => {
   if (e.code === 'EADDRINUSE') {
     console.error(`Порт ${PORT} занят. Запустите с другим портом: node tools/serve.mjs 8081`);
@@ -55,6 +61,7 @@ server.on('error', (e) => {
   process.exit(1);
 });
 
+// При старте печатает локальный и LAN-адреса (для телефона/других устройств в сети).
 server.listen(PORT, '0.0.0.0', () => {
   const lan = lanAddresses();
   console.log('DICTATOR: New Year Edition — сервер запущен');

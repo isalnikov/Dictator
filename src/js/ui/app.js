@@ -11,8 +11,22 @@ import { renderEnding } from './ending.js';
 import { renderModal } from './modals.js';
 import { esc } from './html.js';
 
+// Длительность анимации «выбор персонажа» (мс) — за это время карточка подсвечивается, потом старт партии
 const PICK_ANIMATION_MS = 380;
 
+/**
+ * Factory контроллера приложения — ядро UI-слоя.
+ * Держит всё состояние экрана (S), рендерит HTML в root, разбирает клики/клавиатуру
+ * через делегирование (data-action), управляет звуком (AudioManager), сохранениями
+ * (core/save: партия, настройки, рекорды, коллекция секретов) и модалками.
+ * @param {HTMLElement} root DOM-узел для монтирования (обычно #app)
+ * @param {object} [opts] { storage — хранилище (по умолчанию localStorage),
+ *                          audio — плеер (по умолчанию новый AudioManager),
+ *                          seed — детерминированный seed партии }
+ * @returns {object} api: { S, audio, render, pick, startNewGame, ..., destroy } —
+ *   используется тестами и main.js; destroy снимает все слушатели.
+ * Побочные эффекты: подписка на события, запись в localStorage, звук, таймеры.
+ */
 export function createApp(root, opts = {}) {
   const storage = opts.storage ?? (typeof localStorage !== 'undefined' ? localStorage : null);
   const audio = opts.audio ?? new AudioManager({ settings: save.loadSettings(storage) });
@@ -36,27 +50,34 @@ export function createApp(root, opts = {}) {
     abilityNote: null,
     gameCounter: 0,
     kbdIdx: 0, // подсвеченный клавиатурой вариант ответа (стрелки ↑↓)
-    unlockedSecrets: save.getUnlockedSecrets(storage), // открытые секретные президенты (коллекция)
+    unlockedSecrets: save.getUnlockedSecrets(storage), // открытые секретные президенты (коллекция: 8 + Батька)
+    wins: save.getWins(storage), // успешных перевыборов накоплено (5 → открывается супер-секретный Батька)
     unlockChar: null, // персонаж, только что открытый за переизбрание (для попапа)
+    unlockKind: null, // 'secret' | 'batka' — какой попап показать
     unlockKey: null, // ключ финала, к которому относится попап открытия
   };
   audio.configure(S.settings);
 
   // ---------- утилиты ----------
+  // Перечитывает инфо о сохранении партии (месяц/персонаж) — для кнопки «Продолжить» на экране выбора
   function refreshSaveInfo() {
     const g = save.loadGame(storage);
     S.saveInfo = g ? { month: g.month, charId: g.charId } : null;
   }
 
+  // Persist: пишет партию (кроме завершённой) и настройки в localStorage
   function persist() {
     if (S.game && S.game.phase !== 'ended') save.saveGame(storage, S.game);
     save.saveSettings(storage, S.settings);
   }
 
+  // Синхронизирует список открытых секретных персонажей из хранилища
   function refreshSecrets() {
     S.unlockedSecrets = save.getUnlockedSecrets(storage);
+    S.wins = save.getWins(storage);
   }
 
+  // Всплывающее сообщение на 2.6 с (kind: 'info' | 'error'); рендерит и убирает само через таймер
   function toast(text, kind = 'info') {
     S.toast = { text, kind };
     render();
@@ -67,10 +88,13 @@ export function createApp(root, opts = {}) {
     }, 2600);
   }
 
+  // Прокрутка наверх после смены экрана (карточка события всегда в зоне видимости)
   function scrollTop() {
     try { window.scrollTo(0, 0); } catch { /* ignore */ }
   }
 
+  // Полная перерисовка: выбирает шаблон экрана по S.screen, добавляет модалку и тост,
+  // заменяет innerHTML целиком и обновляет клавиатурную подсветку
   function render() {
     let html = '';
     if (S.screen === 'select') html = renderSelect(S);
@@ -97,6 +121,8 @@ export function createApp(root, opts = {}) {
     }
   }
 
+  // Точечное обновление «тарелки» под сеткой выбора без полного рендера:
+  // подсветка карточки + имя/слоган наведённого персонажа (игнорируется во время анимации выбора)
   function updatePlate(id) {
     if (S.screen !== 'select' || S.picking) return;
     S.plate = id;
@@ -106,6 +132,8 @@ export function createApp(root, opts = {}) {
   }
 
   // ---------- звук ----------
+  // Фоновая музыка игрового экрана: при низких стабильности/популярности — тревожный эмбиент,
+  // иначе спокойный. Молчит вне игры и на завершённой партии (финал ставит свою тему)
   function updateMusic() {
     if (S.screen !== 'game' || !S.game) return;
     const st = S.game;
@@ -114,6 +142,7 @@ export function createApp(root, opts = {}) {
     audio.playMusic(id);
   }
 
+  // Переключатель фоновой музыки: меняет настройку, применяет к плееру, сохраняет и сообщает тостом
   function toggleMusic() {
     S.settings.musicOn = !S.settings.musicOn;
     audio.configure(S.settings);
@@ -122,6 +151,7 @@ export function createApp(root, opts = {}) {
     toast(t(S.settings.musicOn ? 'toast.musicOn' : 'toast.musicOff'));
   }
 
+  // То же для звуковых эффектов (джинглы)
   function toggleSfx() {
     S.settings.sfxOn = !S.settings.sfxOn;
     audio.configure(S.settings);
@@ -130,6 +160,11 @@ export function createApp(root, opts = {}) {
   }
 
   // ---------- выбор персонажа ----------
+  /**
+   * Выбрать президента: 'random' подменяется случайным из CHARACTERS; секретные
+   * доступны только если открыты в коллекции. Ставит анимацию выбора (PICK_ANIMATION_MS)
+   * и через таймер запускает startNewGame. side-эффекты: звук (разблокировка + джингл), рендер.
+   */
   function pick(charId) {
     if (S.picking) return;
     let id = charId;
@@ -153,6 +188,11 @@ export function createApp(root, opts = {}) {
     }, PICK_ANIMATION_MS);
   }
 
+  /**
+   * Начать новую партию за персонажа charId: создаёт игру через engine (seed детерминирован
+   * из opts.seed, иначе из времени), сбрасывает UI-флаги, может показать туториал (первый раз),
+   * пишет сохранение, ставит инаугурационный трек и рендерит игровой экран.
+   */
   function startNewGame(charId) {
     const ch = CHAR_BY_ID[charId];
     if (!ch) return;
@@ -180,6 +220,8 @@ export function createApp(root, opts = {}) {
     scrollTop();
   }
 
+  // Продолжить сохранённую партию: грузит из localStorage, сбрасывает модалки/флаги,
+  // восстанавливает фоновую музыку по текущим показателям
   function continueGame() {
     const g = save.loadGame(storage);
     if (!g) { toast('Сохранение не найдено', 'error'); return; }
@@ -197,6 +239,11 @@ export function createApp(root, opts = {}) {
   }
 
   // ---------- игровой цикл ----------
+  /**
+   * Выбрать вариант ответа idx в фазе события: передаёт в engine.chooseOption (меняет
+   * состояние партии: дельты, лента, outcome/ending), подбирает джингл (финальная тема /
+   * дань-гимн при помощи США или «восточного блока» / указ), сохраняет и рендерит.
+   */
   function choose(idx) {
     const st = S.game;
     if (!st || st.phase !== 'event') return;
@@ -220,6 +267,11 @@ export function createApp(root, opts = {}) {
     render();
   }
 
+  /**
+   * Перейти к следующему месяцу (фаза исхода): engine.nextMonth считает экономику,
+   * прогресс угроз и новое событие. Если партия закончилась без готового исхода —
+   * сразу финализирует концовку; иначе обновляет музыку, сохраняет и рендерит.
+   */
   function nextMonth() {
     const st = S.game;
     if (!st || st.phase !== 'outcome') return;
@@ -237,6 +289,12 @@ export function createApp(root, opts = {}) {
     scrollTop();
   }
 
+  /**
+   * Использовать способность персонажа: engine.useAbility (проверяет кулдаун и фазу).
+   * Отказ — тост с причиной; если способность привела к концовке — финализируем;
+   * иначе звучит персональная тема, результат показываем тостом (карточка не сдвигается)
+   * и пишем в ленту. side-эффекты: звук, persist.
+   */
   function useAbility() {
     const st = S.game;
     if (!st) return;
@@ -256,12 +314,24 @@ export function createApp(root, opts = {}) {
     toast(`${r.name}: ${r.text}`);
   }
 
+  /**
+   * Завершить партию и показать экран финала:
+   *  1. строит ключ результата (ид концовки:месяцы:очки:оценка) — защита от двойного
+   *     добавления рекорда при повторных вызовах (scoreAddedFor);
+   *  2. при первом добавлении пишет рекорд (save.addScore) и, если это переизбрание,
+   *     открывает одного случайного ещё закрытого секретного президента (скрытая коллекция);
+   *  3. стирает сохранение партии, переключает экран на 'ending', может показать
+   *     модалку «НОВЫЙ ПЕРСОНАЖ ОТКРЫТ!»;
+   *  4. ставит финальную музыку (плохие концовки — Похоронный марш, обрывая джингл).
+   */
   function finalizeEnding() {
     const st = S.game;
     if (!st || !st.ending) return;
     const res = st.ending.result;
     const key = `${st.ending.id}:${res.months}:${res.score}:${res.grade}`;
     let unlockedNew = null;
+    let unlockedKind = null;
+    let unlockedBatka = false;
     const wasUnlockOpen = S.modal === 'unlock' && S.unlockKey === key && !!S.unlockChar;
     if (S.scoreAddedFor !== key) {
       const entry = {
@@ -277,10 +347,18 @@ export function createApp(root, opts = {}) {
       S.scores = save.addScore(storage, entry);
       S.scoreAddedFor = key;
       S.newScoreKey = key;
-      // Успешное переизбрание открывает ровно одного случайного ещё закрытого секретного президента
-      if (st.ending.id === 'reelection') {
-        unlockedNew = save.unlockRandomSecret(storage);
+      // Победа на перевыборах (обычная или «Картофельная держава»): +1 к счётчику побед.
+      // 5-я победа открывает супер-секретного Батьку (навсегда), и каждое переизбрание —
+      // ровно одного случайного ещё закрытого секретного президента.
+      if (engine.isElectionWin(st.ending.id)) {
+        S.wins = save.addWin(storage);
+        if (S.wins >= save.BATKA_WINS_REQUIRED) {
+          if (save.unlockSuperSecret(storage)) unlockedBatka = true;
+        }
+        const newly = save.unlockRandomSecret(storage);
         refreshSecrets();
+        if (unlockedBatka) { unlockedNew = 'batka'; unlockedKind = 'batka'; }
+        else if (newly) { unlockedNew = newly; unlockedKind = 'secret'; }
       }
     }
     save.clearSave(storage);
@@ -290,18 +368,25 @@ export function createApp(root, opts = {}) {
     S.moreOpen = false;
     S.abilityNote = null;
     S.endingShown = true;
-    if (unlockedNew) { S.unlockChar = unlockedNew; S.unlockKey = key; S.modal = 'unlock'; }
+    if (unlockedNew) { S.unlockChar = unlockedNew; S.unlockKind = unlockedKind; S.unlockKey = key; S.modal = 'unlock'; }
     else if (wasUnlockOpen) { S.modal = 'unlock'; }
-    else { S.unlockChar = null; S.unlockKey = null; }
+    else { S.unlockChar = null; S.unlockKind = null; S.unlockKey = null; }
     const def = ENDING_BY_ID[st.ending.id];
     // Дань оригиналу: печальный финал (переворот, революция, импичмент, банкротство) — Похоронный марш Шопена
     const musicId = def && def.tone === 'bad' ? 'tribute_funeral' : (def && def.music);
     if (musicId) audio.playMusic(musicId, { cutSfx: true }); // финальная тема прерывает джингл исхода
+    // Торжественная фанфара открытия Батьки (single-melody: ставит финальную музыку на паузу и возвращает её)
+    if (unlockedBatka) audio.playSfx('fanfare_batka');
     render();
     scrollTop();
   }
 
   // ---------- действия ----------
+  /**
+   * Центральный диспетчер UI-действий: все кнопки/элементы размечены data-action,
+   * сюда приходит (action, элемент, исходное событие). Мутирует S, при необходимости
+   * дёргает engine/save/audio и рендерит. Неизвестные действия игнорируются.
+   */
   function handleAction(action, el, e) {
     switch (action) {
       case 'pick-char': pick(el.dataset.char); break;
@@ -313,7 +398,7 @@ export function createApp(root, opts = {}) {
         pick(sid);
         break;
       }
-      case 'unlock-close': S.modal = null; S.unlockChar = null; render(); break;
+      case 'unlock-close': S.modal = null; S.unlockChar = null; S.unlockKind = null; render(); break;
       case 'continue': continueGame(); break;
       case 'choose': choose(Number(el.dataset.idx)); break;
       case 'next-month': nextMonth(); break;
@@ -406,6 +491,11 @@ export function createApp(root, opts = {}) {
     }
   }
 
+  /**
+   * Делегированный обработчик кликов: ищет ближайшего предка с data-action,
+   * пропускает disabled-кнопки и передаёт управление handleAction.
+   * Первый жест также разблокирует WebAudio (политика браузеров).
+   */
   function onClick(e) {
     audio.unlock(); // первый жест разблокирует звук (в т.ч. отложенную после перезагрузки музыку)
     const el = e.target.closest('[data-action]');
@@ -414,18 +504,22 @@ export function createApp(root, opts = {}) {
     handleAction(action, el, e);
   }
 
+  // Наведение мышью на карточку выбора — обновить «тарелку» с именем/слоганом
   function onMouseOver(e) {
     if (S.screen !== 'select' || S.picking) return;
     const card = e.target.closest('.sel-card');
     if (card) updatePlate(card.dataset.char);
   }
 
+  // Фокус с клавиатуры (Tab) на карточке выбора — то же обновление «тарелки»
   function onFocusIn(e) {
     if (S.screen !== 'select' || S.picking) return;
     const card = e.target.closest('.sel-card');
     if (card) updatePlate(card.dataset.char);
   }
 
+  // Ползунки громкости в настройках (data-setting): нормализует 0–100 → 0–1,
+  // применяет к плееру и сразу сохраняет настройки
   function onInput(e) {
     const el = e.target.closest('[data-setting]');
     if (!el) return;
@@ -437,6 +531,11 @@ export function createApp(root, opts = {}) {
     }
   }
 
+  // Глобальный обработчик клавиатуры (слушает document):
+  //  — Escape: закрыть модалку (подтверждение возвращает в меню);
+  //  — экран выбора: стрелки ходят по сетке 4×4 с заворачиванием, Enter/Пробел — выбрать;
+  //  — экран игры: ↑/↓ — варианты ответа по кругу, 1/2/3 — прямой выбор,
+  //    Enter/Пробел — подтвердить (но не мешаем «родному» клику, если фокус на другой кнопке).
   function onKeyDown(e) {
     audio.unlock();
     if (e.key === 'Escape') {
@@ -453,8 +552,9 @@ export function createApp(root, opts = {}) {
       if (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
         e.preventDefault();
         let idx = S.plate ? ids.indexOf(S.plate) : -1;
-        if (idx < 0) idx = 0;
+        if (idx < 0) idx = 0; // ничего не подсвечено — старт с первой ячейки
         else {
+          // движение по сетке 4×4: строка/столбец с заворачиванием по кругу
           const row = Math.floor(idx / 4), col = idx % 4;
           if (e.key === 'ArrowRight') idx = row * 4 + (col + 1) % 4;
           if (e.key === 'ArrowLeft') idx = row * 4 + (col + 3) % 4;
@@ -546,6 +646,7 @@ export function createApp(root, opts = {}) {
   }
   render();
 
+  // Публичный API контроллера: состояние и методы — для тестов и main.js (?start=...)
   const api = {
     S,
     audio,
@@ -559,6 +660,7 @@ export function createApp(root, opts = {}) {
     finalizeEnding,
     refreshSaveInfo,
     currentEvent: () => (S.game ? engine.currentEvent(S.game) : null),
+    // Отписка от всех слушателей и очистка таймеров — для тестов/размонтирования
     destroy() {
       root.removeEventListener('click', onClick);
       root.removeEventListener('pointerdown', onPointerDown);

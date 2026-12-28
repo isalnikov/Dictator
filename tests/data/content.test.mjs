@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CHARACTERS, SECRET_CHARACTERS, ALL_CHARACTERS, SECRET_CHARACTER_IDS, CHAR_BY_ID } from '../../src/js/data/characters.js';
+import { CHARACTERS, SECRET_CHARACTERS, SUPER_SECRET_CHARACTER, ALL_CHARACTERS, SECRET_CHARACTER_IDS, SUPER_SECRET_IDS, COLLECTIBLE_IDS, CHAR_BY_ID } from '../../src/js/data/characters.js';
 import { METER_KEYS } from '../../src/js/data/meters.js';
 import { FACTIONS, FACTION_BY_ID } from '../../src/js/data/factions.js';
 import { ENDINGS, ENDING_BY_ID } from '../../src/js/data/endings.js';
@@ -9,7 +9,7 @@ import { ABILITY_RUNNERS } from '../../src/js/core/abilities.js';
 import { ALL_STATS, STAT_LIMITS } from '../../src/js/core/effects.js';
 import { RANDOM_CHAR_ID } from '../../src/js/data/characters.js';
 
-test('персонажи: 15 основных + 8 секретных, уникальные id, полный набор полей', () => {
+test('персонажи: 15 основных + 8 секретных + 1 супер-секретный, уникальные id, полный набор полей', () => {
   assert.equal(CHARACTERS.length, 15);
   assert.equal(new Set(CHARACTERS.map((c) => c.id)).size, 15);
   for (const c of CHARACTERS) {
@@ -32,11 +32,17 @@ test('персонажи: 15 основных + 8 секретных, уника
   assert.equal(CHAR_BY_ID[RANDOM_CHAR_ID], undefined, 'random — не игровой персонаж');
 });
 
-test('секретные президенты: 8 штук, не пересекаются с основными, полный набор полей стратегии', () => {
+test('секретные президенты: 8 случайных + супер-секретный Батька, не пересекаются с основными, полный набор полей', () => {
   assert.equal(SECRET_CHARACTERS.length, 8);
   assert.equal(SECRET_CHARACTER_IDS.length, 8);
-  assert.equal(ALL_CHARACTERS.length, 23);
-  assert.equal(new Set(ALL_CHARACTERS.map((c) => c.id)).size, 23);
+  assert.equal(SUPER_SECRET_IDS.length, 1);
+  assert.equal(SUPER_SECRET_CHARACTER.id, 'batka');
+  assert.equal(SUPER_SECRET_CHARACTER.superSecret, true);
+  assert.equal(SUPER_SECRET_CHARACTER.rarity, 'super');
+  assert.ok(!SECRET_CHARACTER_IDS.includes('batka'), 'Батька не открывается случайно за переизбрание');
+  assert.deepEqual(COLLECTIBLE_IDS, [...SECRET_CHARACTER_IDS, 'batka']);
+  assert.equal(ALL_CHARACTERS.length, 24);
+  assert.equal(new Set(ALL_CHARACTERS.map((c) => c.id)).size, 24);
   const mainIds = new Set(CHARACTERS.map((c) => c.id));
   for (const c of SECRET_CHARACTERS) {
     assert.equal(c.secret, true, c.id);
@@ -68,6 +74,15 @@ test('секретные президенты: 8 штук, не пересека
   for (const id of ['lenin', 'bender', 'vito', 'megamind', 'plankton']) {
     assert.equal(typeof CHAR_BY_ID[id].goal.check, 'function', `${id}: goal.check`);
   }
+  // супер-секретный Батька: шкала «Картофель», пассивка, способность, цель, тема, портрет
+  const b = SUPER_SECRET_CHARACTER;
+  assert.equal(b.meter.key, 'potato');
+  assert.equal(b.ability.id, 'batka');
+  assert.equal(b.theme, 'theme_batka');
+  assert.equal(b.portrait, 'batka');
+  assert.equal(typeof b.goal.check, 'function');
+  assert.ok(b.tagline.includes('картошка'));
+  assert.ok(METER_KEYS.includes('potato'));
 });
 
 test('стартовые дельты персонажей: только известные показатели, в разумных пределах', () => {
@@ -75,7 +90,7 @@ test('стартовые дельты персонажей: только изв�
     for (const [k, v] of Object.entries(c.start || {})) {
       assert.ok(ALL_STATS.includes(k), `${c.id}: ${k}`);
       assert.ok(Number.isFinite(v), `${c.id}: ${k}=${v}`);
-      const limit = ['treasury', 'wealth'].includes(k) ? 120 : 25;
+      const limit = ['treasury', 'wealth'].includes(k) ? 120 : (c.superSecret ? 45 : 25);
       assert.ok(Math.abs(v) <= limit, `${c.id}: ${k}=${v}`);
     }
   }
@@ -101,10 +116,13 @@ test('фракции: 7 штук, показатели лояльности ва
   }
 });
 
-test('концовки: 8 штук, tone/music/эпитет заданы', () => {
-  assert.equal(ENDINGS.length, 8);
-  assert.equal(new Set(ENDINGS.map((e) => e.id)).size, 8);
-  assert.deepEqual(ENDINGS.map((e) => e.id).sort(), ['ambition', 'bankruptcy', 'coup', 'escape', 'impeachment', 'reelection', 'resignation', 'revolution']);
+test('концовки: 9 штук (8 базовых + «Картофельная держава»), tone/music/эпитет заданы', () => {
+  assert.equal(ENDINGS.length, 9);
+  assert.equal(new Set(ENDINGS.map((e) => e.id)).size, 9);
+  assert.deepEqual(ENDINGS.map((e) => e.id).sort(), ['ambition', 'bankruptcy', 'coup', 'escape', 'impeachment', 'potato_empire', 'reelection', 'resignation', 'revolution']);
+  const pe = ENDING_BY_ID.potato_empire;
+  assert.equal(pe.title, 'Великая картофельная держава');
+  assert.match(pe.text, /Картошка — нет/);
   const tones = new Set(['good', 'neutral', 'bad']);
   for (const e of ENDINGS) {
     assert.ok(tones.has(e.tone), e.id);
@@ -115,15 +133,15 @@ test('концовки: 8 штук, tone/music/эпитет заданы', () =>
   assert.equal(ENDINGS.filter((e) => e.tone === 'bad').length, 4);
 });
 
-test('арт: портреты всех 23 персонажей (15 + 8 секретных), 14 иконок событий, флаг', () => {
+test('арт: портреты всех 24 персонажей (15 + 8 секретных + Батька), 15 иконок событий, флаг', () => {
   for (const c of ALL_CHARACTERS) {
     const key = `portrait:${c.portrait}`;
     assert.ok(ART[key] && ART[key].startsWith('data:image/png;base64,'), key);
   }
-  const icons = ['palace', 'crowd', 'army', 'summit', 'press', 'treasury', 'food', 'lab', 'parliament', 'newyear', 'prison', 'market', 'globe', 'tv'];
+  const icons = ['palace', 'crowd', 'army', 'summit', 'press', 'treasury', 'food', 'lab', 'parliament', 'newyear', 'prison', 'market', 'globe', 'tv', 'potato'];
   for (const k of icons) assert.ok(ART['art:' + k], 'art:' + k);
   assert.ok(ART['art:flag'], 'art:flag');
   // портреты уникальны (не один и тот же файл)
   const portraits = ALL_CHARACTERS.map((c) => ART[`portrait:${c.portrait}`]);
-  assert.equal(new Set(portraits).size, 23);
+  assert.equal(new Set(portraits).size, 24);
 });

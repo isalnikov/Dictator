@@ -1,5 +1,6 @@
 // Скриншоты по ходу игры (desktop 1440×900 + iPhone 16 Pro Max 440×763).
 // Запуск: node tools/screenshots.mjs   → docs/screenshots/playthrough/*.png
+// Требует собранный dist (node tools/build.mjs) и установленный playwright с Chrome.
 import { chromium, devices } from 'playwright';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
@@ -9,7 +10,9 @@ const DIST = pathToFileURL(resolve('dist/dictator_new_year_edition.html')).href;
 const OUT = 'docs/screenshots/playthrough';
 mkdirSync(OUT, { recursive: true });
 
-// Эвристика выбора варианта (как в e2e/симуляторе «выживала»)
+// Эвристика выбора варианта (как в e2e/симуляторе «выживала»): проецирует состояние
+// после каждого варианта (эффекты + отложенные с весом 0.45) и выбирает максимум
+// «запас до концовок + здоровье страны». Возвращает индекс лучшего варианта.
 async function bestOptionIndex(page) {
   return page.evaluate(() => {
     const a = window.__dictator; const st = a.S.game; const ev = a.currentEvent();
@@ -28,6 +31,9 @@ async function bestOptionIndex(page) {
   });
 }
 
+/** Проигрывает N месяцев: на каждом шаге — клик по лучшему варианту (эвристика выше),
+ *  затем «следующий месяц». shots.afterChoice/afterMonth — номера месяцев, после которых
+ *  делаются скриншоты. Прерывается при банере концовки или отсутствии вариантов. */
 async function playMonths(page, months, shots = {}) {
   for (let m = 1; m <= months; m++) {
     if (await page.locator('.ending-banner').count()) break;
@@ -49,6 +55,9 @@ async function playMonths(page, months, shots = {}) {
   }
 }
 
+/** Десктопный прогон (1440×900, seed=shots-d): экран выбора → игра → панель «Ещё» →
+ *  способность → 10 месяцев → меню/настройки → отставка → экран концовки.
+ *  Параллельно собирает ошибки страницы/консоли (инцидентный контроль качества). */
 async function desktopRun(browser) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
@@ -100,6 +109,8 @@ async function desktopRun(browser) {
   await ctx.close();
 }
 
+/** Мобильный прогон (профиль iPhone 16 Pro Max, seed=shots-i): выбор персонажа,
+ *  игра, панель «Ещё», 4 месяца, низ страницы (профиль/фракции), отставка, концовка. */
 async function iphoneRun(browser) {
   const { defaultBrowserType, ...iphone } = devices['iPhone 16 Pro Max'];
   const ctx = await browser.newContext({ ...iphone });
@@ -130,6 +141,7 @@ async function iphoneRun(browser) {
   await ctx.close();
 }
 
+// CLI: два прогона (desktop + iphone) в одном браузере; finally гарантирует его закрытие.
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 try {
   await desktopRun(browser);
