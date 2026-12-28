@@ -32,7 +32,7 @@ export function fmtDelta(key, d) {
   const sign = n > 0 ? '+' : n < 0 ? MINUS : '';
   const a = Math.abs(n);
   const body = Number.isInteger(a) ? fmtInt(a) : a.toFixed(1).replace('.', ',');
-  if (MONEY_STATS.includes(key)) return `${sign}${body} млн`;
+  if (MONEY_STATS.includes(key)) return `${sign}${body} ${t('unit.deltaMillion')}`;
   return `${sign}${body}%`;
 }
 

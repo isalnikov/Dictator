@@ -1,0 +1,80 @@
+[
+  {
+    "file": "src/js/i18n/es/events-secret-b2.js",
+    "old": "Los diputados esperan concreciones.",
+    "new": "Los diputados esperan algo concreto.",
+    "why": "«concreciones» no existe en este sentido (calco de «конкретики»); нейтрально: «algo concreto»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b2.js",
+    "old": "una aspiradora autonavegante",
+    "new": "una aspiradora autoguiada",
+    "why": "«autonavegante» no es palabra registrada (самонаводящийся → autoguiada)"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b2.js",
+    "old": "un almuerzo sustancioso y a repetición!",
+    "new": "un almuerzo sustancioso y a una segunda ración!",
+    "why": "«y a repetición» es agramatical; «добавка» = «una segunda ración»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b2.js",
+    "old": "«la repetición es solo para los que tienen más hambre",
+    "new": "«la segunda ración es solo para los que tienen más hambre",
+    "why": "consistencia con la corrección anterior (добавка → segunda ración)"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b2.js",
+    "old": "y Cartman exige repetición.",
+    "new": "y Cartman exige más ración.",
+    "why": "«exige repetición» suena a calco; естественнее «exige más ración»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b2.js",
+    "old": "El sabotaje fracasa, pero el producto vuelve a comerse,",
+    "new": "El sabotaje fracasa, pero la gente vuelve a comerlo,",
+    "why": "«el producto vuelve a comerse» dice que el producto come; Error de sujeto (продукт снова едят)"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b2.js",
+    "old": "cambiar los placas de las puertas",
+    "new": "cambiar las placas de las puertas",
+    "why": "«placa» es femenino: las placas"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b2.js",
+    "old": "Los meteorólogos están en shock, los pronosticadores de vacaciones,",
+    "new": "Los meteorólogos están en shock, los pronosticadores, de vacaciones,",
+    "why": "sin coma se lee como «los pronosticadores de vacaciones» (ambigüedad genuina)"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b2.js",
+    "old": "Cartman lo descarta con la mano: «¡El dinero es solo papel",
+    "new": "Cartman lo descarta con un gesto de la mano: «¡El dinero es solo papel",
+    "why": "«descartar con la mano» es calco de «отмахнулся»; нормативно «con un gesto de la mano»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b2.js",
+    "old": "Cartman lo descarta con la mano: «Los historiadores",
+    "new": "Cartman lo descarta con un gesto de la mano: «Los historiadores",
+    "why": "mismo calco que arriba; corrección consistente en las dos apariciones"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-super.js",
+    "old": "grande, regular, y con sabor a fiesta",
+    "new": "grande, uniforme y con sabor a fiesta",
+    "why": "«regular» en español significa sobre todo «mediocre», contradice el elogio (ровный = uniforme)"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-super.js",
+    "old": "«comodidad moral»",
+    "new": "«confort moral»",
+    "why": "colocación estándar: «confort moral» (моральный комфорт), no «comodidad moral»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-super.js",
+    "old": "ante el pueblo: abierta y con presentación.",
+    "new": "ante el pueblo: de forma abierta y con presentación.",
+    "why": "«abierta» queda pendente sin sustantivo (и открыто — adverbio)"
+  }
+]

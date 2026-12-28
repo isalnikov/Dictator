@@ -3,12 +3,14 @@ import { createInitialState, subRng, TERM_MONTHS, monthLabel } from './state.js'
 import { applyEffects, mergeDeltas, clampStat } from './effects.js';
 import { computeEconomy } from './economy.js';
 import { pickEvent } from './picker.js';
-import { checkEnding, goalMet } from './endings.js';
+import { checkEnding, goalMet, REBEL_POWER } from './endings.js';
 import { buildResult } from './scoring.js';
 import { ABILITY_RUNNERS } from './abilities.js';
 import { ensureMeters, applyMeters, settleMeters, monthlyMechanics } from './mechanics.js';
 import { CHAR_BY_ID } from '../data/characters.js';
 import { EVENTS, EVENT_BY_ID } from '../data/events/index.js';
+import { t } from './i18n.js';
+import { localizedEvent, localizedChar, tx } from './content.js';
 
 export { createInitialState };
 
@@ -33,14 +35,14 @@ export function updateGoal(state) {
   if (state.month < GOAL_MIN_MONTH) return false;
   if (!goalMet(state)) return false;
   state.counters.goalDone = 1;
-  addLog(state, `★ Личная цель выполнена: ${CHAR_BY_ID[state.charId].goal.desc}. Можно уйти на пике (меню ≡).`, 'goal');
+  addLog(state, t('log.goal_done', { goal: localizedChar(CHAR_BY_ID[state.charId]).goal.desc }), 'goal');
   return true;
 }
 
 /** Уход на пике: доступен только после выполнения личной цели; даёт концовку «Амбиция». */
 export function retireOnTop(state) {
   if (state.phase === 'ended' || !state.counters.goalDone) return state;
-  endGame(state, { id: 'ambition', reason: 'Личная цель выполнена — вы ушли на пике, пока история ещё аплодирует.' });
+  endGame(state, { id: 'ambition', reason: t('reason.ambition_retire') });
   return state;
 }
 
@@ -56,7 +58,7 @@ export function startGame(charId, seed = Date.now()) {
     state.used[ev.id] = state.month;
     state.lastEventId = ev.id;
     state.counters.eventsSeen += 1;
-    addLog(state, `Месяц 1: ${ev.title}`, 'event');
+    addLog(state, t('log.month1', { title: localizedEvent(ev).title }), 'event');
   }
   state.phase = ev ? 'event' : 'ended';
   return state;
@@ -107,7 +109,7 @@ export function startMonth(state) {
   // 4. Событие месяца
   const ev = pickEvent(EVENTS, state, subRng(state, 'pick'));
   if (!ev) {
-    endGame(state, { id: 'resignation', reason: 'События закончились. Страна взяла паузу — как и ваша карьера.' });
+    endGame(state, { id: 'resignation', reason: t('reason.no_events') });
     return state;
   }
   state.current = { id: ev.id };
@@ -116,13 +118,14 @@ export function startMonth(state) {
   state.used[ev.id] = state.month;
   state.lastEventId = ev.id;
   state.counters.eventsSeen += 1;
-  addLog(state, `${monthLabel(state.month)}: ${ev.title}`, 'event');
+  addLog(state, `${monthLabel(state.month)}: ${localizedEvent(ev).title}`, 'event');
   return state;
 }
 
 /** Текущее событие (фаза 'event') по его id из EVENT_BY_ID, либо null. */
 export function currentEvent(state) {
-  return state.current ? EVENT_BY_ID[state.current.id] : null;
+  // Возвращаем локализованную копию события (для ru — исходный объект)
+  return state.current ? localizedEvent(EVENT_BY_ID[state.current.id]) : null;
 }
 
 /**
@@ -171,7 +174,7 @@ export function chooseOption(state, idx) {
 
   if (opt.flag) state.flags[opt.flag] = true;
   state.counters.choices += 1;
-  addLog(state, `${ev.title} → «${opt.label}»`, 'choice');
+  addLog(state, t('log.choice', { title: ev.title, label: opt.label }), 'choice');
 
   state.outcome = {
     eventId: ev.id,
@@ -207,10 +210,10 @@ export function nextMonth(state) {
     if (state.charId === 'batka' && (state.meters?.potato ?? 0) >= 80) {
       endGame(state, {
         id: 'potato_empire',
-        reason: `Вы продержались полный срок — ${TERM_MONTHS} месяцев — и переизбраны. Картофель экспортируется на пять континентов: интернет может отключиться, а картошка — нет.`,
+        reason: t('reason.potato_empire', { n: TERM_MONTHS }),
       });
     } else {
-      endGame(state, { id: 'reelection', reason: `Вы продержались полный срок — ${TERM_MONTHS} месяцев — и были переизбраны.` });
+      endGame(state, { id: 'reelection', reason: t('reason.reelection', { n: TERM_MONTHS }) });
     }
     return state;
   }
@@ -240,13 +243,13 @@ export function abilityCooldownLeft(state) {
  */
 export function useAbility(state) {
   if (state.phase !== 'event') {
-    return { ok: false, reason: 'Способность доступна только перед выбором решения.' };
+    return { ok: false, reason: t('reason.ability_phase') };
   }
-  const ch = CHAR_BY_ID[state.charId];
+  const ch = localizedChar(CHAR_BY_ID[state.charId]);
   const runner = ABILITY_RUNNERS[state.charId];
-  if (!ch || !runner) return { ok: false, reason: 'У этого персонажа нет способности.' };
+  if (!ch || !runner) return { ok: false, reason: t('reason.ability_none') };
   const left = abilityCooldownLeft(state);
-  if (left > 0) return { ok: false, reason: `Способность будет доступна через ${left} мес.` };
+  if (left > 0) return { ok: false, reason: t('reason.ability_cooldown', { n: left }) };
 
   const res = runner.run(state, subRng(state, 'ability'));
   const deltas = applyEffects(state, res.effects);
@@ -267,7 +270,8 @@ export function useAbility(state) {
     Object.assign(deltas, merged);
   }
   for (const t of settled.texts) addLog(state, `⚙ ${t}`, 'mechanic');
-  const text = settled.texts.length ? `${res.text} ${settled.texts.join(' ')}` : res.text;
+  const localText = tx(res.text);
+  const text = settled.texts.length ? `${localText} ${settled.texts.join(' ')}` : localText;
 
   state.ability.lastUsed = state.month;
   state.counters.abilitiesUsed += 1;
@@ -318,7 +322,7 @@ function resolveEnd(state) {
     }
     endGame(state, {
       id: 'escape',
-      reason: `Пока дворец брали, вы забрались в свой вертолёт и улетели в закат${stolen > 0 ? `, прихватив ${stolen} млн ₽ из казны` : ''}.`,
+      reason: t('reason.escape_heli', { stolen: stolen > 0 ? t('reason.stolen', { n: stolen }) : '' }),
     });
     return { helicopter: true, ended: 'escape' };
   }
@@ -329,30 +333,30 @@ function resolveEnd(state) {
 
 /** Нанять охрану: +10% за 35 млн ₽ (не больше 100%). Охрана вместе с армией отбивает штурм дворца. */
 export function hireGuard(state) {
-  if (state.phase === 'ended') return { ok: false, reason: 'Партия завершена.' };
-  if (state.stats.guard >= 100) return { ok: false, reason: 'Охрана уже несёт службу в полную силу (100%).' };
-  if (state.stats.treasury < GUARD_HIRE_COST) return { ok: false, reason: `В казне не хватает денег: наём охраны стоит ${GUARD_HIRE_COST} млн ₽.` };
+  if (state.phase === 'ended') return { ok: false, reason: t('reason.ended') };
+  if (state.stats.guard >= 100) return { ok: false, reason: t('reason.guard_max') };
+  if (state.stats.treasury < GUARD_HIRE_COST) return { ok: false, reason: t('reason.guard_no_money', { cost: GUARD_HIRE_COST }) };
   state.stats.treasury = clampStat('treasury', state.stats.treasury - GUARD_HIRE_COST);
   state.stats.guard = clampStat('guard', state.stats.guard + GUARD_HIRE_STEP);
-  addLog(state, `Охрана усилена: +${GUARD_HIRE_STEP}% (итого ${Math.round(state.stats.guard)}%) за ${GUARD_HIRE_COST} млн ₽.`, 'action');
+  addLog(state, t('log.guard_hired', { step: GUARD_HIRE_STEP, guard: Math.round(state.stats.guard), cost: GUARD_HIRE_COST }), 'action');
   return { ok: true, cost: GUARD_HIRE_COST, guard: state.stats.guard };
 }
 
 /** Купить вертолёт: 150 млн ₽. Спасает от переворота, революции и импичмента (концовка «Бегство»). */
 export function buyHelicopter(state) {
-  if (state.phase === 'ended') return { ok: false, reason: 'Партия завершена.' };
-  if (state.flags.helicopter) return { ok: false, reason: 'Вертолёт уже куплен и заправлен.' };
-  if (state.stats.treasury < HELICOPTER_COST) return { ok: false, reason: `В казне не хватает денег: вертолёт стоит ${HELICOPTER_COST} млн ₽.` };
+  if (state.phase === 'ended') return { ok: false, reason: t('reason.ended') };
+  if (state.flags.helicopter) return { ok: false, reason: t('reason.heli_owned') };
+  if (state.stats.treasury < HELICOPTER_COST) return { ok: false, reason: t('reason.heli_no_money', { cost: HELICOPTER_COST }) };
   state.stats.treasury = clampStat('treasury', state.stats.treasury - HELICOPTER_COST);
   state.flags.helicopter = true;
-  addLog(state, `Куплен вертолёт за ${HELICOPTER_COST} млн ₽: если власть рухнет — вы успеете улететь.`, 'action');
+  addLog(state, t('log.helicopter_bought', { cost: HELICOPTER_COST }), 'action');
   return { ok: true, cost: HELICOPTER_COST };
 }
 
 /** Добровольная отставка. */
 export function resign(state) {
   if (state.phase === 'ended') return state;
-  endGame(state, { id: 'resignation', reason: 'Вы подали в отставку по собственному желанию. История это запомнит.' });
+  endGame(state, { id: 'resignation', reason: t('reason.resign') });
   return state;
 }
 
@@ -366,7 +370,7 @@ export function escape(state) {
   }
   endGame(state, {
     id: 'escape',
-    reason: `Вы сбежали из страны${stolen > 0 ? `, прихватив ${stolen} млн ₽ из казны` : ' с пустыми карманами'}.`,
+    reason: t('reason.escape', { stolen: stolen > 0 ? t('reason.stolen', { n: stolen }) : t('reason.empty_pockets') }),
   });
   return state;
 }
@@ -379,6 +383,6 @@ export function endGame(state, { id, reason }) {
   if (state.phase === 'ended' && state.ending) return state;
   state.ending = { id, reason, result: buildResult(state, id) };
   state.phase = 'ended';
-  addLog(state, `Финал: ${reason}`, 'ending');
+  addLog(state, t('log.ending', { reason }), 'ending');
   return state;
 }

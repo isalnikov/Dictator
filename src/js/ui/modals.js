@@ -1,7 +1,8 @@
 // Модалки: меню, настройки, подтверждения.
 import { t } from '../core/i18n.js';
 import { GUARD_HIRE_COST, GUARD_HIRE_STEP, HELICOPTER_COST } from '../core/engine.js';
-import { LOCALES } from '../core/i18n.js';
+import { LOCALES, getLocale } from '../core/i18n.js';
+import { localizedChar } from '../core/content.js';
 import { SECRET_CHARACTERS, SUPER_SECRET_CHARACTER, CHAR_BY_ID } from '../data/characters.js';
 import { BATKA_WINS_REQUIRED } from '../core/save.js';
 import { ART } from '../data/art.js';
@@ -78,7 +79,7 @@ function menuHTML(S) {
  */
 function settingsHTML(S) {
   const set = S.settings;
-  const langBtns = LOCALES.map((l) => `<button type="button" class="btn btn-sm ${l === 'ru' ? 'btn-primary' : ''}" data-action="set-locale" data-locale="${l}">${esc(t('settings.lang.' + l))}</button>`).join('');
+  const langBtns = LOCALES.map((l) => `<button type="button" class="btn btn-sm ${l === getLocale() ? 'btn-primary' : ''}" data-action="set-locale" data-locale="${l}" data-testid="lang-${l}">${esc(t('settings.lang.' + l))}</button>`).join('');
   return `<div class="modal-card" role="dialog" aria-modal="true" aria-label="${t('settings.title')}">
     <div class="modal-title">${t('settings.title')}</div>
     <div class="setting-row">
@@ -111,7 +112,8 @@ function settingsHTML(S) {
  * карточки (pick-secret: начать игру за него); закрытые — «?» и загадка unlockHint.
  * Сверху — счётчик N/8 и отметка «все открыты».
  */
-function secretCardHTML(c, open, S) {
+function secretCardHTML(raw, open, S) {
+  const c = localizedChar(raw);
   const isSuper = !!c.superSecret;
   const cls = `secret-card${open ? ' is-open' : ' is-locked'}${isSuper ? ' is-super' : ''}`;
   const tag = isSuper ? `<span class="secret-super-tag" aria-hidden="true">${t('secrets.superTagShort')}</span>` : '';
@@ -159,7 +161,7 @@ function secretsHTML(S) {
  * супер-секретный Батька (S.unlockKind === 'batka' — «БАТЬКА ДОПУЩЕН К УПРАВЛЕНИЮ!»).
  */
 function unlockHTML(S) {
-  const c = CHAR_BY_ID[S.unlockChar];
+  const c = localizedChar(CHAR_BY_ID[S.unlockChar]);
   if (!c) return '';
   const img = ART[`portrait:${c.portrait}`] || '';
   const isBatka = S.unlockKind === 'batka' || c.superSecret;

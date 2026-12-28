@@ -9,6 +9,7 @@ import { currentEvent, abilityCooldownLeft } from '../core/engine.js';
 import { allFactions, riskHints } from '../core/factions.js';
 import { buildNewspaper } from '../core/newspaper.js';
 import { monthLabel } from '../core/state.js';
+import { localizedChar, localizedEvent, localizedFaction, localizedMeter } from '../core/content.js';
 import { esc, signed } from './html.js';
 
 const DELTA_ORDER = ['treasury', 'popularity', 'stability', 'economy', 'army', 'services', 'oligarchs', 'bureaucracy', 'media', 'inflation', 'corruption', 'reputation', 'wealth', 'usa', 'china', 'eu'];
@@ -130,7 +131,7 @@ function deltaChipsHTML(deltas, meterDeltas) {
 /** Шкала секретного президента (Мировой пожар / Пятилетка / Сила семьи / Технологии / План захвата мира). */
 function meterHTML(st, ch) {
   if (!ch.meter) return '';
-  const info = METERS[ch.meter.key];
+  const info = localizedMeter(METERS[ch.meter.key]);
   const v = Math.max(0, Math.min(100, Number(st.meters?.[ch.meter.key]) || 0));
   const icon = ch.meter.key === 'potato' ? `<img class="meter-icon" src="${ART['art:potato'] || ''}" alt="" width="30" height="19" draggable="false">` : '';
   return `<section class="panel meter-panel${ch.meter.key === 'potato' ? ' is-potato' : ''}" data-testid="meter" data-meter="${esc(ch.meter.key)}" title="${esc(info?.desc || '')}">
@@ -202,7 +203,7 @@ function eventCardHTML(st, ch) {
 function outcomeCardHTML(st, ch) {
   const o = st.outcome;
   if (!o) return '';
-  const ev = o.eventId ? EVENT_BY_ID[o.eventId] : null;
+  const ev = o.eventId ? localizedEvent(EVENT_BY_ID[o.eventId]) : null; // заголовок события — на языке игры
   const endingId = o.endingId;
   const title = ev ? ev.title : '';
   const html = `
@@ -234,7 +235,8 @@ function factionsHTML(st) {
   const list = allFactions(st);
   return `<section class="panel faction-panel" aria-label="${t('game.factions')}">
     <div class="panel-title">${t('game.factions')}</div>
-    ${list.map((f) => {
+    ${list.map((raw) => {
+      const f = localizedFaction(raw);
       const cls = `fac-row${f.loyalty >= 60 ? ' is-high' : f.loyalty <= 30 ? ' is-low' : ''}`;
       return `<div class="${cls}" data-faction="${f.id}" title="${esc(f.want)} · ${t('game.factionPower', { n: f.power })}">
         <span class="fac-name">${esc(f.name)}</span>
@@ -285,7 +287,7 @@ function feedHTML(st) {
  */
 export function renderGame(S) {
   const st = S.game;
-  const ch = CHAR_BY_ID[st.charId];
+  const ch = localizedChar(CHAR_BY_ID[st.charId]);
   const portrait = ART[`portrait:${ch.portrait}`];
   S_moreOpen = !!S.moreOpen;
 
@@ -301,14 +303,14 @@ export function renderGame(S) {
       <header class="topbar">
         <div class="tb-left">
           <img class="emblem" src="${ART['art:flag'] || ''}" alt="" width="38" height="27" draggable="false">
-          <div class="tb-country"><b>${t('app.country')}</b><span>Месяц ${st.month} · ${esc(monthLabel(st.month))}</span></div>
+          <div class="tb-country"><b>${t('app.country')}</b><span>${esc(t('game.month', { n: st.month }))} · ${esc(monthLabel(st.month))}</span></div>
         </div>
         <div class="tb-ruler">
           <img src="${portrait || ''}" alt="">
           <div><b>${esc(ch.name)}</b><span>«${esc(ch.tagline)}»</span></div>
           ${ch.secret ? `<span class="badge badge-special secret-badge" data-testid="secret-badge">★ ${t(ch.superSecret ? 'game.superBadge' : 'game.secretBadge')}</span>` : ''}
           ${st.counters && st.counters.goalDone && !(st.phase === 'ended' && !st.outcome)
-            ? `<span class="badge badge-gold goal-badge" data-testid="goal-note" title="${esc(ch.goal.desc)} — можно уйти на пике (меню ≡)">★ ${esc(t('game.goalDone'))}</span>`
+            ? `<span class="badge badge-gold goal-badge" data-testid="goal-note" title="${esc(t('game.goalNoteHint', { goal: ch.goal.desc }))}">★ ${esc(t('game.goalDone'))}</span>`
             : ''}
         </div>
         <div class="tb-actions">

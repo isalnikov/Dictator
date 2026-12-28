@@ -1,0 +1,74 @@
+[
+  {
+    "file": "src/js/i18n/en/meta.js",
+    "old": "+5 to the US and the EU.",
+    "new": "+5 to the USA and the EU.",
+    "why": "Глоссарий: стандартный термин — USA (в этом же файле везде 'the USA'); единообразие"
+  },
+  {
+    "file": "src/js/i18n/en/meta.js",
+    "old": "One step forward, two back — and we’ll arrive",
+    "new": "One step forward, two steps back — and we’ll arrive",
+    "why": "Пропущено слово в идиоме 'one step forward, two steps back'; 'two back' читается как обрыв"
+  },
+  {
+    "file": "src/js/i18n/en/meta.js",
+    "old": "another random one loses −4",
+    "new": "another random one takes −4",
+    "why": "Двойное отрицание 'loses −4' (= +4); 'takes −4' сохраняет конвенцию знаков"
+  },
+  {
+    "file": "src/js/i18n/en/texts.js",
+    "old": "“Napoleon's Code” — The reforms are signed.",
+    "new": "“Napoleon’s Code” — The reforms are signed.",
+    "why": "Прямой апостроф ' вместо ’; в meta.js и глоссарии имя способности — 'Napoleon’s Code'"
+  },
+  {
+    "file": "src/js/i18n/en/texts.js",
+    "old": "“An Offer He Can't Refuse” — The envelope handed over",
+    "new": "“An Offer He Can’t Refuse” — The envelope handed over",
+    "why": "Прямой апостроф ' вместо ’ (глоссарий/typography и meta.js: 'An Offer He Can’t Refuse')"
+  },
+  {
+    "file": "src/js/i18n/en/texts.js",
+    "old": "“An Offer He Can't Refuse” — Feuding elites",
+    "new": "“An Offer He Can’t Refuse” — Feuding elites",
+    "why": "Прямой апостроф ' вместо ’ (второе вхождение того же имени способности)"
+  },
+  {
+    "file": "src/js/i18n/en/texts.js",
+    "old": "“I'm Not to Blame!” — The blame shifted",
+    "new": "“I’m Not to Blame!” — The blame shifted",
+    "why": "Прямой апостроф ' вместо ’; глоссарий: 'I’m Not to Blame!'"
+  },
+  {
+    "file": "src/js/i18n/en/texts.js",
+    "old": "Leaflets, an armored car and revolution export.",
+    "new": "Leaflets, an armored car and the export of revolution.",
+    "why": "Неестественное нагромождение существительных 'revolution export' (калька с «экспорт революции»)"
+  },
+  {
+    "file": "src/js/i18n/en/texts.js",
+    "old": "ambassadors applauding standing ovation.",
+    "new": "ambassadors giving standing ovations.",
+    "why": "Грамматическая ошибка: 'applauding standing ovation' — неверное управление; 'give a standing ovation'"
+  },
+  {
+    "file": "src/js/i18n/en/texts.js",
+    "old": "the country becomes the world potato leader",
+    "new": "the country becomes the world leader in potatoes",
+    "why": "Искажённый порядок слов 'world potato leader'; «мировым лидером по картофелю» = world leader in potatoes"
+  },
+  {
+    "file": "src/js/i18n/en/events-secret-b1.js",
+    "old": "“Crossed? — he repeated. — Fine, he’ll stand there a while and come back.",
+    "new": "“Crossed?” he repeated. “Fine, he’ll stand there a while and come back.",
+    "why": "Русская пунктуация диалога с тире внутри одной кавычки; в английском needed разрыв реплики: “...?” he repeated. “...”"
+  },
+  {
+    "file": "src/js/i18n/en/ui-en.js",
+    "old": "a helicopter saves you from coup, revolution and impeachment",
+    "new": "a helicopter saves you from a coup, revolution and impeachment",
+    "why": "Пропущен артикль: 'saves you from a coup' (в списке рисков допустимы строчные)"
+  }
+]

@@ -3,6 +3,8 @@
 // выживание дороже ранней «амбиции»: 15 очков за месяц, переизбрание +400, амбиция +150.
 import { CHAR_BY_ID } from '../data/characters.js';
 import { ENDINGS, ENDING_BY_ID } from '../data/endings.js';
+import { t } from './i18n.js';
+import { localizedChar, localizedEnding } from './content.js';
 
 // Римские цифры для исторических прозвищ (I–XII; индекс — позиция концовки в ENDINGS).
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
@@ -40,11 +42,11 @@ export function scoreBreakdown(state, endingId) {
 
 /** Историческое прозвище: «Имя IV «эпитет»» — эпитет берётся из данных концовки. */
 export function nicknameFor(state, endingId) {
-  const ch = CHAR_BY_ID[state.charId];
-  const ending = ENDING_BY_ID[endingId] || ENDINGS[0];
-  const first = (ch?.name || 'Президент').split(' ')[0];
+  const ch = localizedChar(CHAR_BY_ID[state.charId]);
+  const ending = localizedEnding(ENDING_BY_ID[endingId] || ENDINGS[0]);
+  const first = (ch?.name || t('common.president')).split(' ')[0];
   const idx = Math.max(0, ENDINGS.findIndex((e) => e.id === ending.id));
-  return `${first} ${ROMAN[idx]} «${ending.epithet}»`;
+  return t('common.nickname', { first, roman: ROMAN[idx], epithet: ending.epithet });
 }
 
 /**

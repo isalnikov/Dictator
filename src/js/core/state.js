@@ -3,6 +3,7 @@ import { Rng, hashSeed } from './rng.js';
 import { clampStat } from './effects.js';
 import { CHAR_BY_ID } from '../data/characters.js';
 import { initMeters } from './mechanics.js';
+import { t } from './i18n.js';
 
 // Версия формата сохранения: записи с другой версией отбрасываются при загрузке (см. validState в save.js).
 export const SAVE_VERSION = 1;
@@ -41,7 +42,8 @@ export const MONTH_NAMES = [
  */
 export function monthInfo(month) {
   const idx = (((month - 1) % 12) + 12) % 12;
-  return { month, name: MONTH_NAMES[idx], year: 2027 + Math.floor((month - 1) / 12) };
+  // Название месяца берётся из словаря активного языка (month.1..month.12), фолбэк — русское.
+  return { month, name: t(`month.${idx + 1}`), year: 2027 + Math.floor((month - 1) / 12) };
 }
 
 /** «Январь 2027» — подпись месяца для UI и журнала. */

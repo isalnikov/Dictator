@@ -3,6 +3,7 @@
 import { CHAR_BY_ID } from '../data/characters.js';
 import { METER_KEYS } from '../data/meters.js';
 import { Rng, hashSeed } from './rng.js';
+import { t } from './i18n.js';
 
 // Округление до 0.1 и зажим шкал в 0–100 (у шкал нет софт-капа, в отличие от показателей).
 const round1 = (x) => Math.round(x * 10) / 10;
@@ -63,14 +64,14 @@ export function settleMeters(state) {
     state.meters.plan = clampMeter(state.meters.plan - 100);
     meters.plan = round1((meters.plan || 0) - 100);
     addEff({ economy: 8, army: 7, stability: 4, treasury: 50, popularity: -3 });
-    texts.push('Пятилетка выполнена на 100%! План — в отчёте, награда — в казне, на складах — пусто.');
+    texts.push(t('mech.plan_done'));
   }
   if ((state.meters.scheme ?? 0) >= 100) {
     state.meters.scheme = 0;
     meters.scheme = round1((meters.scheme || 0) - 100);
     state.flags.schemeComplete = true;
     addEff({ treasury: 100, services: 8, popularity: 5, stability: 4, reputation: 8 });
-    texts.push('ПЛАН ЗАХВАТА МИРА ОСУЩЕСТВЛЁН! Мир (наконец-то) ваш. Карен всё ещё сомневается.');
+    texts.push(t('mech.scheme_done'));
   }
   return { effects, meters, texts };
 }
@@ -182,9 +183,9 @@ export function monthlyMechanics(state) {
       addEff({ [a]: 5, [b]: -4 });
       if (rng.chance(0.25)) {
         addEff({ popularity: 2, stability: -2 });
-        out.notes.push('Дипломатический хаос: очередной скандал — популярность +2, стабильность −2.');
+        out.notes.push(t('mech.borat_scandal'));
       } else {
-        out.notes.push(`Дипломатический хаос: ${COUNTRY_LABEL[a]} +5, ${COUNTRY_LABEL[b]} −4.`);
+        out.notes.push(t('mech.borat_chaos', { a: COUNTRY_LABEL[a] ? t('stat.' + a) : a, b: COUNTRY_LABEL[b] ? t('stat.' + b) : b }));
       }
       break;
     }

@@ -499,3 +499,13 @@ Append-only. Каждый участник (integrator, author, reviewer) доп
 - tests: unit/data → 185 pass (release.test 6); e2e → 52 pass; config: dist 869 940 Б → final HTML 697 922 Б (681.6 КБ, −19.8%), gzip 208 607 Б (203.7 КБ), zip 3 208 830 Б.
 - artifacts: `RELEASE_NOTES.md`, `final/RELEASE_NOTES.md`, `final/screenshots/*.png` (13), `final/release.json` (sha256 html 8d0ac820…), `tools/release-shots.mjs`.
 - handoff: коммит, тег `v1.0.0`, пуш в `master`/`main` + тег.
+
+## 2026-12-29T07:10Z · T-087 (интегратор + qwen4) · author:integrator · status:DONE
+- did: базовые языки **ru / en / es** — полная локализация UI и контента с адаптацией юмора.
+  1) Архитектура: `core/i18n.js` (LOCALES ru/en/es, t/setLocale, getDict), `core/content.js` (localizedEvent/Char/Ending/Faction/Meter/tx), UI-словари `ui-en/ui-es` (реэкспорт из `en/ui-en.js`, `es/ui-es.js`; 238 ключей), контент-переводы `src/js/i18n/{en,es}/` (14 чанков событий, meta, texts), динамические строки вынесены в ключи (`reason.*`, `log.*`, `mech.*`, `news.*`, `month.*`, `common.*`), газета/причины/прозвища/месяцы/единицы локализованы.
+  2) Переводы (qwen4, ~20 субагентов): 207 событий ×2 языка (620 вариантов, 235 delayed), 24 героя, 9 концовок, 7 фракций, 6 шкал, 33 текста способностей, 238 UI-строк ×2; глоссарии `docs/i18n/GLOSSARY-{en,es}.md`; адаптация идиом/каламбуров (не подстрочник).
+  3) Корректура qwen4: 7 проходов, 163 правки (en-A 12, en-B 6, en-C 11, es-A 34, es-B 58, es-C1 29, es-C2 13) + автоскан типографики; исправлены устаревшие описания шкал «Сила семьи»/«Картофель» в RU `meters.js` и en/es meta.
+  4) Проверки: `tools/check-i18n.mjs` (`npm run check:i18n`) → OK; `tests/data/i18n.test.mjs` (8), `tests/e2e/i18n.spec.mjs` (3); unit/data 193 pass, e2e 55 pass; мобильная вёрстка ru/en/es проверена.
+  5) Релиз 1.1.0: `package.json` 1.1.0; `release-shots.mjs` +2 скриншота (14-english-select, 15-spanish-game, всего 15); `npm run release` → final HTML 1 300 332 Б (1269.9 КБ, −17.8% к dist), gzip 411 152 Б, zip 3 755 287 Б; RELEASE_NOTES/README обновлены; коммит, тег v1.1.0, GitHub Release v1.1.0, обновление gh-pages.
+- artifacts: `docs/spec/I18N.md`, `docs/i18n/GLOSSARY-{en,es}.md`, `docs/reviews/proofread-*.json`, `docs/reviews/PROOFREAD-*.md`, `final/screenshots/14-english-select.png`, `15-spanish-game.png`, `final/release.json`, `RELEASE_NOTES.md`.
+- handoff: публикация (push master/main + tag v1.1.0, Pages, Release).

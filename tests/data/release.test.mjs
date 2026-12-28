@@ -39,7 +39,7 @@ test('final HTML: автономный (без внешних ссылок), м�
   assert.ok(!html.includes('/* ===== '), 'CSS-комментарии удалены');
   assert.ok(!html.includes('<!--STYLES-->') && !html.includes('@@STYLES@@'), 'плейсхолдеры заменены');
   assert.ok(Buffer.byteLength(html) < manifest.sizes.distHtml, 'релиз меньше неминифицированного dist');
-  assert.ok(Buffer.byteLength(html) <= 700 * 1024, `релиз ≤ 700 КБ (сейчас ${Buffer.byteLength(html)})`);
+  assert.ok(Buffer.byteLength(html) <= 1400 * 1024, `релиз ≤ 1400 КБ (сейчас ${Buffer.byteLength(html)})`);
   assert.equal(manifest.sizes.savingsBytes, manifest.sizes.distHtml - manifest.sizes.releaseHtml);
   assert.ok(manifest.sizes.savingsPercent >= 15, 'экономия ≥ 15%');
 });

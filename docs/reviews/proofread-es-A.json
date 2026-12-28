@@ -1,0 +1,206 @@
+[
+  {
+    "file": "src/js/i18n/es/meta.js",
+    "old": "Yo no toqué nada. Se solo.",
+    "new": "Yo no toqué nada. Se hizo solo.",
+    "why": "«Se solo» — неграмотно; RU «Оно само» = «It did it by itself» → «Se hizo solo»"
+  },
+  {
+    "file": "src/js/i18n/es/meta.js",
+    "old": "El palacio presidencial se sube a subasta.",
+    "new": "El palacio presidencial sale a subasta.",
+    "why": "«subirse a subasta» — неверный глагол; RU «выставлен на аукцион» → «sale a subasta» (ср. заголовок события в b1)"
+  },
+  {
+    "file": "src/js/i18n/es/meta.js",
+    "old": "pero parece que hacia el sitio equivocado.",
+    "new": "pero parece que van hacia el sitio equivocado.",
+    "why": "после «parece que» пропущен сказуемое; в RU эллипсис работает, в ES — нет"
+  },
+  {
+    "file": "src/js/i18n/es/texts.js",
+    "old": "explicarle los detalles a nadie es obligatorio.",
+    "new": "nadie tiene que explicar los detalles.",
+    "why": "смысл инвертирован: RU «объяснять детали никому не обязательно» (никто не должен), а не «обязательно»"
+  },
+  {
+    "file": "src/js/i18n/es/texts.js",
+    "old": "El sobre entregado, la pluma firma, la gente adecuada asintió.",
+    "new": "El sobre entregado, la pluma firmó, la gente adecuada asintió.",
+    "why": "рассогласование времён: «firma» (наст.) среди прошедших («entregado», «asintió»); RU «ручка подписана»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a1.js",
+    "old": "prohibió llamarle pánico",
+    "new": "prohibió llamarlo pánico",
+    "why": "леизм с неодушевлённым референтом («это» → «lo», не «le»)"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a1.js",
+    "old": "con la misma esmero de antes",
+    "new": "con el mismo esmero de antes",
+    "why": "«esmero» — существительное мужского рода"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a1.js",
+    "old": "El incendio mundial brasas en el Oeste",
+    "new": "El incendio mundial arde en el Oeste",
+    "why": "«brasas» — не глагол, заголовок сломан; RU «Мировой пожар тлеет на Западе»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a1.js",
+    "old": "y las centrales eléctricas — símbolo de la época.",
+    "new": "y las centrales eléctricas se convirtieron en símbolo de la época.",
+    "why": "обрыв фразы: с «declarar el rumbo» эллипсис «— símbolo» в ES не работает"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a1.js",
+    "old": "Al bromista iniciador se arrestó de forma simbólica.",
+    "new": "Al bromista iniciador fue arrestado de forma simbólica.",
+    "why": "«arrestarse» не существует; нужно «fue arrestado» (RU «арестовали»)"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a1.js",
+    "old": "el Líder ordenó contar ello como entusiasmo.",
+    "new": "el Líder ordenó contarlo como entusiasmo.",
+    "why": "«ello» как прямое дополнение невозможно; RU «велел считать это энтузиазмом»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a1.js",
+    "old": "Campaña «Colono avanzado»",
+    "new": "Campaña «Adelantado de la colectiva»",
+    "why": "«colono» = колон/арендатор, ложный друг; RU «Передовой колхозник»; в result уже «Los adelantados»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a1.js",
+    "old": "Los ministros bailan bajo la electricidad ellos mismos.",
+    "new": "Los ministros ellos mismos bailan bajo la electricidad.",
+    "why": "неестественный порядок слов с «ellos mismos» в конце; RU «Министры пляшут под электричество сами»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a1.js",
+    "old": "Lluvar a los stajanovitas de medallas y primas",
+    "new": "Colmar a los stajanovitas de medallas y primas",
+    "why": "«lluv-/llover» не используется в значении «усыпать наградами»; такого слова «Lluvar» нет"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a1.js",
+    "old": "Llovaron a los stajanovitas de medallas.",
+    "new": "Colmaron a los stajanovitas de medallas.",
+    "why": "то же: «Llovaron» — несуществующая форма; RU «засыпали медалями»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a1.js",
+    "old": "La idea fue tan lejos que",
+    "new": "La idea llegó tan lejos que",
+    "why": "«ir tan lejos» не используется в этом смысле; RU «Идея пошла так далеко» → «llegó tan lejos»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a1.js",
+    "old": "Subibaja al revés",
+    "new": "El sube y baja al revés",
+    "why": "«Subibaja» — несуществующее слово; RU «Качели в обратную сторону» → «sube y baja»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a1.js",
+    "old": "Plan cumplido al 100%, ¿por qué los almacenes están vacíos?",
+    "new": "Plan cumplido al 100 %: ¿por qué los almacenes están vacíos?",
+    "why": "comma splice перед «¿»; по типографике глоссария — «100 %» с пробелом (ср. meta.js)"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a2.js",
+    "old": "un precio que el tasador se atrevió ni a pronunciar",
+    "new": "un precio que el tasador ni se atrevió a pronunciar",
+    "why": "нарушен порядок слов с «ni»: «ni se atrevió a pronunciar»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a2.js",
+    "old": "Junto al barrio de gobierno",
+    "new": "Junto al barrio gubernamental",
+    "why": "«barrio de gobierno» неестественно; RU «правительственный квартал»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a2.js",
+    "old": "A su incógnito lo custodian guardias de seguridad propios.",
+    "new": "Su incógnito lo custodian guardias de seguridad propios.",
+    "why": "лишний предлог «A»; RU «Их инкогнито охраняет отдельная охрана»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a2.js",
+    "old": "la existencia de un plan genio.",
+    "new": "la existencia de un plan genial.",
+    "why": "«genio» (существительное) вместо прилагательного «genial»; RU «гениального плана»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a2.js",
+    "old": "se pintó de un color de prestige.",
+    "new": "se pintó de un color prestigioso.",
+    "why": "«prestige» — не испанское слово (фр./англ.); RU «в престижный цвет»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-a2.js",
+    "old": "discutiendo cuál era la invitación más sabrosa",
+    "new": "discutiendo cuál era el bocado más sabroso",
+    "why": "«invitación» (приглашение) — ошибка перевода; RU «угощение» = «bocado»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b1.js",
+    "old": "invitó a todos a el bautizo",
+    "new": "invitó a todos al bautizo",
+    "why": "«a el» обязательно сливается в «al»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b1.js",
+    "old": "El Megamente verdadero preparó",
+    "new": "El verdadero Megamente preparó",
+    "why": "нарушен порядок слов: «El Megamente verdadero» читается как имя; RU «Настоящий Мегамозг» → «El verdadero Megamente»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b1.js",
+    "old": "A la gira del doble se la proclamó «el verdadero presidente»",
+    "new": "A la gira del doble la proclamaron «el verdadero presidente»",
+    "why": "«se la proclamó» — грамматически сломано; RU «В турне двойника провозгласили» (безличное, 3-е л. мн.)"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b1.js",
+    "old": "las fábricas trabajaban las veinticuatro horas, sin vacaciones, sin partes ni «que nosotros comemos».",
+    "new": "las fábricas trabajarán las veinticuatro horas, sin vacaciones, sin solicitudes ni «¿y nuestro almuerzo?».",
+    "why": "две ошибки: время (RU «будут работать» — будущее, не «trabajaban») и «заявлений»/«а у нас обед» переведены неверно («partes», «que nosotros comemos»)"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b1.js",
+    "old": "Cursos de perfeccionamiento de la genialesa",
+    "new": "Cursos de perfeccionamiento de la genialidad",
+    "why": "«genialesa» — несуществующее слово; RU «Курсы повышения гениальности»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b1.js",
+    "old": "lo sometieron a pruebas tres semanas",
+    "new": "lo sometieron a pruebas durante tres semanas",
+    "why": "пропущен предлог «durante» перед срок‑обстоятельством"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b1.js",
+    "old": "rehechaba la inscripción",
+    "new": "rehacía la inscripción",
+    "why": "«rehechaba» — несуществующая форма от «rehacer»; RU «переделывал»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b1.js",
+    "old": "los portalones tienen calor",
+    "new": "los portales tienen calor",
+    "why": "«portalón» = огромные ворота; RU «подъезды» = подъезды/порталы дома"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b1.js",
+    "old": "«Todo —contestó—. Incluida su pregunta».",
+    "new": "«Todo —contestó—, incluida su pregunta».",
+    "why": "пунктуация прямой речи: после «—contestó—» нужна запятая, а не точка с заглавной"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b1.js",
+    "old": "nadie se marchó sin sensacional.",
+    "new": "nadie se marchó sin un «sensacional».",
+    "why": "«sensacional» — прилагательное, не может быть существительным; RU «никто не ушёл без сенсации» (экзема/заголовок)"
+  }
+]

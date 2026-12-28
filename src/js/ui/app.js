@@ -1,7 +1,8 @@
 // Контроллер приложения: состояние UI, рендер, обработка действий, клавиатура, звук, сохранения.
 import { CHARACTERS, CHAR_BY_ID } from '../data/characters.js';
 import { ENDING_BY_ID } from '../data/endings.js';
-import { t } from '../core/i18n.js';
+import { t, setLocale, getLocale, LOCALES } from '../core/i18n.js';
+import { localizedChar } from '../core/content.js';
 import * as engine from '../core/engine.js';
 import * as save from '../core/save.js';
 import { AudioManager } from '../audio/manager.js';
@@ -56,6 +57,11 @@ export function createApp(root, opts = {}) {
     unlockKind: null, // 'secret' | 'batka' — какой попап показать
     unlockKey: null, // ключ финала, к которому относится попап открытия
   };
+  // Язык интерфейса и контента: из настроек (или принудительно из ?lang=...), до первого рендера
+  const initialLocale = [...LOCALES].includes(opts.locale) ? opts.locale : (LOCALES.includes(S.settings.locale) ? S.settings.locale : 'ru');
+  S.settings.locale = initialLocale;
+  setLocale(initialLocale);
+  if (opts.locale && LOCALES.includes(opts.locale)) save.saveSettings(storage, S.settings); // ?lang=… запоминаем
   audio.configure(S.settings);
 
   // ---------- утилиты ----------
@@ -224,7 +230,7 @@ export function createApp(root, opts = {}) {
   // восстанавливает фоновую музыку по текущим показателям
   function continueGame() {
     const g = save.loadGame(storage);
-    if (!g) { toast('Сохранение не найдено', 'error'); return; }
+    if (!g) { toast(t('toast.saveNotFound'), 'error'); return; }
     S.game = g;
     S.screen = 'game';
     S.modal = null;
@@ -338,7 +344,7 @@ export function createApp(root, opts = {}) {
         key,
         nickname: res.nickname,
         charId: st.charId,
-        charName: CHAR_BY_ID[st.charId].name,
+        charName: localizedChar(CHAR_BY_ID[st.charId]).name,
         months: res.months,
         score: res.score,
         grade: res.grade,
@@ -455,9 +461,17 @@ export function createApp(root, opts = {}) {
       case 'settings-sfx-toggle':
         S.settings.sfxOn = !S.settings.sfxOn;
         audio.configure(S.settings); persist(); render(); break;
-      case 'set-locale':
-        if (el.dataset.locale === 'ru') { S.modal = null; render(); }
+      case 'set-locale': {
+        // Переключение языка на лету: меняем локаль, запоминаем в настройках и перерисовываем экран
+        const loc = el.dataset.locale;
+        if (LOCALES.includes(loc)) {
+          setLocale(loc);
+          S.settings.locale = loc;
+          save.saveSettings(storage, S.settings);
+          render();
+        }
         break;
+      }
       case 'confirm-cancel':
         S.modal = (S.screen === 'game' && S.confirmKind !== 'reset') ? 'menu' : null;
         S.confirmKind = null; render(); break;

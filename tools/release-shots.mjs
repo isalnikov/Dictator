@@ -1,4 +1,4 @@
-// Скриншоты для релиз-нотов и публикации (интерфейс + геймплей), снимаются с РЕЛИЗНОГО файла final/.
+// Скриншоты для релиз-нотов и публикации (интерфейс + геймплей + языки en/es), снимаются с РЕЛИЗНОГО файла final/.
 // Запуск: node tools/release-shots.mjs   (или npm run shots)  → final/screenshots/*.png
 // Требует: собранный final/dictator_new_year_edition.html (npm run release) и установленный Playwright с Chrome.
 import { chromium, devices } from 'playwright';
@@ -141,6 +141,29 @@ await forceReelection(pagePopup);
 await pagePopup.waitForSelector('[data-testid="unlock-modal"][data-unlock-kind="batka"]');
 await settle(pagePopup, 350);
 await shot(pagePopup, '09-unlock-batka');
+
+// 14 — английский интерфейс: экран выбора
+const pageEn = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+pageEn.on('pageerror', (e) => errors.push(String(e)));
+await pageEn.goto(`${FINAL}?seed=relnotes-en&fresh=1&lang=en&unlock=all`);
+await pageEn.waitForSelector('.sel-card');
+await settle(pageEn, 300);
+await shot(pageEn, '14-english-select');
+
+// 15 — испанский геймплей: карточка события Батьки и шкала «Patata»
+const pageEs = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+pageEs.on('pageerror', (e) => errors.push(String(e)));
+await pageEs.goto(`${FINAL}?seed=relnotes-es&fresh=1&lang=es&unlock=all`);
+await pageEs.waitForSelector('.sel-card');
+await pageEs.locator('[data-testid="open-secrets"]').click();
+await pageEs.waitForSelector('[data-testid="secrets-modal"]');
+await pageEs.locator('[data-testid="secret-card-batka"]').click();
+await pageEs.waitForSelector('.screen.game');
+const tutEs = pageEs.locator('[data-testid="tutorial-go"]');
+if (await tutEs.count()) await tutEs.click();
+await forceEvent(pageEs, 'ev_sec_batka_potato_field');
+await settle(pageEs, 200);
+await shot(pageEs, '15-spanish-game');
 
 // ===================== iPhone 16 Pro Max (440×763, DPR 3) =====================
 const { defaultBrowserType, ...iPhone16PM } = devices['iPhone 16 Pro Max'];

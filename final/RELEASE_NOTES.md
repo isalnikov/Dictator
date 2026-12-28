@@ -1,12 +1,20 @@
-# DICTATOR: New Year Edition — релиз 1.0.0
+# DICTATOR: New Year Edition — релиз 1.1.0
 
-**Дата:** 28 декабря 2026 · **Версия:** 1.0.0 · **Платформы:** любой современный браузер (Chrome, Safari, Firefox, Edge) на компьютере и iPhone · **Формат:** один автономный HTML-файл, работает офлайн, без сервера, интернета и внешних библиотек.
+**Дата:** 28 декабря 2026 · **Версия:** 1.1.0 · **Платформы:** любой современный браузер (Chrome, Safari, Firefox, Edge) на компьютере и iPhone · **Формат:** один автономный HTML-файл, работает офлайн, без сервера, интернета и внешних библиотек.
 
 **Играть онлайн (GitHub Pages):** https://isalnikov.github.io/Dictator/ · **Страница релиза (ассеты):** https://github.com/isalnikov/Dictator/releases/tag/v1.0.0
 
-**Скачать из репозитория:** [`final/dictator_new_year_edition.html`](final/dictator_new_year_edition.html) (681,6 КБ) · gzip: [`final/dictator_new_year_edition.html.gz`](final/dictator_new_year_edition.html.gz) (203,7 КБ) · полный пакет: [`final/dictator_new_year_edition.zip`](final/dictator_new_year_edition.zip)
+**Скачать из репозитория:** [`final/dictator_new_year_edition.html`](final/dictator_new_year_edition.html) (1.24 МБ) · gzip: [`final/dictator_new_year_edition.html.gz`](final/dictator_new_year_edition.html.gz) (402 КБ) · полный пакет: [`final/dictator_new_year_edition.zip`](final/dictator_new_year_edition.zip) (≈ 3,7 МБ)
 
 ---
+
+## Что нового в версии 1.1.0 — три языка: русский, English, Español
+
+- **Полная локализация на английский и испанский:** интерфейс (238 строк), все 207 событий (620 вариантов решений + 235 отложенных последствий), 24 персонажа (имена, титулы, черты, слабости, фразы, способности, цели, пассивки), 9 концовок, 7 фракций, 6 шкал, газета THE RITIMBA TIMES, причины финалов, служебные записи и 33 текста способностей.
+- **Адаптация юмора и сарказма, а не подстрочник:** идиомы, каламбуры, пословицы и реалии заменены на понятные носителю аналоги (например, «Тише едешь — дальше спойлер» → “Slow and steady keeps the spoiler down” / «Quien calla, oculta el spoiler»); сохранены смысл, числа, пороги и механика. Имена и термины — по глоссариям [`docs/i18n/GLOSSARY-en.md`](docs/i18n/GLOSSARY-en.md) и [`GLOSSARY-es.md`](docs/i18n/GLOSSARY-es.md).
+- **Переключение языка на лету:** Настройки → Язык (⚙ на экране выбора или ≡ → Настройки в игре); выбор сохраняется в localStorage, партия продолжается на новом языке. Для ссылок и тестов: `?lang=en` / `?lang=es`.
+- **Проверка:** `npm run check:i18n` (`tools/check-i18n.mjs`) — 100% покрытие ключей и контента, совпадение плейсхолдеров, запрет кириллицы в en/es; тесты `tests/data/i18n.test.mjs` (8) и `tests/e2e/i18n.spec.mjs` (3); корректура — 6 проходов qwen4 (en/es × 3 части) + автоматический скан типографики.
+- Скриншоты новых языков — в галерее ниже (`14-english-select.png`, `15-spanish-game.png`).
 
 ## Что это
 
@@ -54,6 +62,12 @@
 
 ![Попап «БАТЬКА ДОПУЩЕН К УПРАВЛЕНИЮ!» после пятой победы на перевыборах](screenshots/09-unlock-batka.png)
 
+### Языки: English и Español
+
+![Экран выбора на английском](screenshots/14-english-select.png)
+
+![Игровой экран на испанском: событие Батьки и шкала «Patata»](screenshots/15-spanish-game.png)
+
 ### iPhone 16 Pro Max (440×763, DPR 3)
 
 <img src="screenshots/10-mobile-select.png" width="250" alt="Выбор персонажа на iPhone"> <img src="screenshots/11-mobile-collection.png" width="250" alt="Секретная коллекция на iPhone"> <img src="screenshots/12-mobile-game.png" width="250" alt="Игровой экран на iPhone">
@@ -94,6 +108,18 @@
 
 | Файл | Размер | Комментарий |
 |---|---:|---|
+| `final/dictator_new_year_edition.html` | **1300332 Б (1269.9 КБ)** | минифицированный автономный HTML (ru + en + es) |
+| `final/dictator_new_year_edition.html.gz` | 411152 Б (401.5 КБ) | −68% к HTML, для хостинга |
+| `final/dictator_new_year_edition.zip` | ≈ 3,7 МБ | полный пакет: HTML + README + релиз-ноты + 15 скриншотов |
+| `dist/dictator_new_year_edition.html` | 1582014 Б (1544.9 КБ) | неминифицированная сборка для отладки |
+
+- **Экономия против dist: −17.8%** (281682 Б) — esbuild-минификация JS с `charset=utf8`, минификация CSS и HTML-каркаса, комментарии исходников в релиз не попадают; переводы en/es лежат в общем бандле (без внешних файлов и сети).
+- **Портреты в 16 цветов PNG-8** вместо палитры на 256 цветов: модуль арта уменьшился с 85,7 КБ до ~31 КБ без видимой потери качества; неиспользуемый кириллический сабсет Press Start 2P исключён.
+- **SHA-256 (`final/dictator_new_year_edition.html`):** `179a74787281e84f3bb02ed5e5494010f092a281875c5543765e8a3a959b493d`
+- **SHA-256 (`.html.gz`):** `4ef797359b98dea774c13ac748e73ffcb07cb116088aee0bdd81efc069f91efd`
+- Актуальные размеры, контрольные суммы и список скриншотов — в [`final/release.json`](final/release.json).
+
+---|---:|---|
 | `final/dictator_new_year_edition.html` | **697 922 Б (681,6 КБ)** | минифицированный автономный HTML |
 | `final/dictator_new_year_edition.html.gz` | 208 607 Б (203,7 КБ) | −70,1% к HTML, для хостинга |
 | `final/dictator_new_year_edition.zip` | ≈ 3,1 МБ | полный пакет: HTML + README + релиз-ноты + 13 скриншотов |
@@ -120,8 +146,9 @@
 
 ## Проверки качества
 
-- **Unit/data-тесты:** 184 pass (`node --test tests/unit/*.test.mjs tests/data/*.test.mjs`), включая 32 теста секретов/Батьки, 5 тестов релиза, движок, баланс, краевые случаи.
-- **E2E (Playwright + Chrome):** 52 pass — выбор 15 персонажей, RANDOM, клавиатура, 24-месячная партия, концовки, охрана/вертолёт, звук, iPhone 16 Pro Max (440×763), секретная коллекция, открытие Батьки за 5 побед, запуск минифицированного релиза.
+- **Unit/data-тесты:** 193 pass (`node --test tests/unit/*.test.mjs tests/data/*.test.mjs`), включая 32 теста секретов/Батьки, 8 тестов локализации, 6 тестов релиза, движок, баланс, краевые случаи.
+- **E2E (Playwright + Chrome):** 55 pass — выбор 15 персонажей, RANDOM, клавиатура, 24-месячная партия, концовки, охрана/вертолёт, звук, iPhone 16 Pro Max (440×763), секретная коллекция, открытие Батьки за 5 побед, запуск минифицированного релиза, переключение языка en/es на лету и игра на трёх языках.
+- **Локализация:** `npm run check:i18n` → 100% покрытие (UI 238 ключей, 207 событий, 24 героя, 9 концовок, 7 фракций, 6 шкал, 33 текста способностей для en и es), 0 кириллицы в переводах, плейсхолдеры совпадают.
 - **Контент:** `validate-events --all` → 207 событий OK; `validate-tracks --all` → 53/53 OK (анти-клонирование тем: макс. сходство 0.21 при пороге 0.85).
 - **Симуляции баланса:** 36 000 партий (9 персонажей × 4 стратегии × 1000) — инварианты чистые (0 NaN, 0 зависаний, 0 партий без концовки). «Своя стратегия»: 8 секретных — 28–52%, Батька — 70,1% (осо­бая концовка), случайная игра — 0–8,6%. Отчёт: [`docs/reports/SECRET_BALANCE.md`](docs/reports/SECRET_BALANCE.md).
 - **Комментарии:** весь исполняемый код прокомментирован по-русски (назначение классов/функций/методов, контракты, инварианты).
@@ -134,7 +161,8 @@
 npm install               # esbuild, sharp, playwright
 npm run build             # сборка dist/dictator_new_year_edition.html (автономный HTML)
 npm run release           # релиз: минификация → final/ (HTML, .gz, .zip, README, release.json)
-npm run shots             # (опционально) переснять 13 скриншотов с final/ в screenshots/
+npm run shots             # (опционально) переснять 15 скриншотов с final/ в screenshots/
+npm run check:i18n        # проверить полноту локализации en/es
 npm run test              # unit + data тесты (node --test)
 npm run test:e2e          # Playwright e2e (нужен установленный Chrome)
 npm run test:sim          # баланс основных 15 (8 стратегий × 1000 партий)

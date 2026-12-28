@@ -3,6 +3,7 @@ import { CHARACTERS, CHAR_BY_ID, COLLECTIBLE_IDS } from '../data/characters.js';
 import { ART } from '../data/art.js';
 import { t } from '../core/i18n.js';
 import { esc } from './html.js';
+import { localizedChar } from '../core/content.js';
 
 /**
  * Портрет персонажа для карточки выбора: <img> с артом из ART,
@@ -19,7 +20,7 @@ function portraitHTML(c) {
 
 /** HTML блока с именем/слоганом выбранного (наведённого) персонажа. */
 export function plateInfo(id) {
-  const hovered = id && CHAR_BY_ID[id];
+  const hovered = id && CHAR_BY_ID[id] ? localizedChar(CHAR_BY_ID[id]) : null;
   if (hovered) {
     return `<div class="plate-name">${hovered.secret ? '★ ' : ''}${esc(hovered.name)}</div>
        <div class="plate-title">${esc(hovered.title)} · ${esc(hovered.tagline)}</div>`;
@@ -41,7 +42,7 @@ export function plateInfo(id) {
 export function renderSelect(S) {
   const saveInfo = S.saveInfo;
 
-  const cards = CHARACTERS.map((c) => `
+  const cards = CHARACTERS.map(localizedChar).map((c) => `
     <button type="button" class="sel-card${S.picking === c.id ? ' is-picking' : ''}${S.plate === c.id ? ' is-active' : ''}"
       data-action="pick-char" data-char="${c.id}" style="--accent:${c.color}"
       aria-label="${esc(c.name)} — ${esc(c.title)}" ${S.picking ? 'disabled' : ''}>

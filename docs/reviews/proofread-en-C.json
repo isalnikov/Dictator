@@ -1,0 +1,68 @@
+[
+  {
+    "file": "src/js/i18n/en/events-demands-a.js",
+    "old": "— made a day off for all civil servants.",
+    "new": "— making it a day off for all civil servants.",
+    "why": "Двусмысленное/сломанное причастие: 'demand a holiday ... — made a day off' читается как ошибка; нужно 'making it a day off' (RU: 'и сделать его выходным')."
+  },
+  {
+    "file": "src/js/i18n/en/events-demands-a.js",
+    "old": "defenseless against the face of the future",
+    "new": "defenseless in the face of the future",
+    "why": "Смешение идиом: 'defenseless in the face of' (RU: 'беззащитна перед лицом будущего'); 'against the face of' — неестественно."
+  },
+  {
+    "file": "src/js/i18n/en/events-demands-b.js",
+    "old": "and seem, it appears, to have won.",
+    "new": "and seem to have won.",
+    "why": "Тавтология 'seem' + 'it appears' (одно и то же вставное слово); в RU только одно 'кажется'."
+  },
+  {
+    "file": "src/js/i18n/en/events-demands-b.js",
+    "old": "final communique Ritimbania",
+    "new": "final communiqué Ritimbania",
+    "why": "Стандартное написание 'communiqué' с акцентом (типографика/орфография)."
+  },
+  {
+    "file": "src/js/i18n/en/events-secret-b2.js",
+    "old": "Volume is next to talent",
+    "new": "Volume is the sister of talent",
+    "why": "RU: 'Громкость — сестра таланта'; 'next to talent' (&laquo;почти талант&raquo;) искажает шутку."
+  },
+  {
+    "file": "src/js/i18n/en/events-secret-b2.js",
+    "old": "reminds everyone about this week’s.",
+    "new": "reminds everyone about this week’s enemy.",
+    "why": "Обрыв фразы: пропущено существительное после 'this week’s' (RU: 'напомнит про предыдущего')."
+  },
+  {
+    "file": "src/js/i18n/en/events-secret-b2.js",
+    "old": "historic three-word speech",
+    "new": "historic four-word speech",
+    "why": "'It's not my fault!' — 4 слова по-английски; 'three-word' верно только для RU «Я не виноват»."
+  },
+  {
+    "file": "src/js/i18n/en/events-secret-b2.js",
+    "old": "the fireworks were burned",
+    "new": "the fireworks were set off",
+    "why": "Несочетаемое словосочетание: фейерверки 'set off', не 'burned' (RU: 'фейерверк прожгли')."
+  },
+  {
+    "file": "src/js/i18n/en/events-secret-super.js",
+    "old": "Queues granted the official status",
+    "new": "Queues were granted the official status",
+    "why": "Пропущен вспомогательный глагол пассивного залога: 'Queues were granted' (RU: 'Очередям присвоен статус')."
+  },
+  {
+    "file": "src/js/i18n/en/events-secret-super.js",
+    "old": "Our people full first, then everyone",
+    "new": "Our people fed first, then everyone",
+    "why": "Ошибка вместо 'fed': RU 'Свои сыты — потом все'; 'Our people full first' — некорректный английский."
+  },
+  {
+    "file": "src/js/i18n/en/events-secret-super.js",
+    "old": "The “Potato Day” established, with a parade",
+    "new": "“Potato Day” was established, with a parade",
+    "why": "Пропущен 'was' в пассиве: 'Potato Day was established' (RU: 'Учреждён «Картофельный день»')."
+  }
+]

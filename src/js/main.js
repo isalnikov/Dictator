@@ -41,7 +41,8 @@ if (typeof document !== 'undefined' && ART['art:flag']) {
 const params = typeof location !== 'undefined' && location.search ? new URLSearchParams(location.search) : null;
 // Seed из URL делает случайность партий воспроизводимой (для симуляций и тестов)
 const seed = params && params.get('seed') ? params.get('seed') : undefined;
-const app = root ? createApp(root, { seed }) : null;
+const lang = params && params.get('lang') ? params.get('lang') : undefined; // ?lang=en — принудительный язык (для тестов/ссылок)
+const app = root ? createApp(root, { seed, locale: lang }) : null;
 
 if (typeof window !== 'undefined' && app) {
   window.__dictator = app;

@@ -1,0 +1,38 @@
+[
+  {
+    "file": "src/js/i18n/en/events-political.js",
+    "old": "guardian of the people\\'s house",
+    "new": "guardian of the people\\'s rule",
+    "why": "Mistranslation: RU «хранителем народовластия» = guardian of people's rule / democracy; «people's house» is meaningless here."
+  },
+  {
+    "file": "src/js/i18n/en/events-political.js",
+    "old": "offer “one more, on the house.”",
+    "new": "offer “one more, at a discount.”",
+    "why": "RU «ещё одну, со скидкой» = with a discount; “on the house” means free, which changes the meaning."
+  },
+  {
+    "file": "src/js/i18n/en/events-political.js",
+    "old": "and Santa from a kindergarten",
+    "new": "and Father Frost from a kindergarten",
+    "why": "Terminology consistency: Ded Moroz is rendered “Father Frost” in events-absurd.js (3x); “Santa” is a different (Christmas) figure and clashes with the New Year setting."
+  },
+  {
+    "file": "src/js/i18n/en/events-economic.js",
+    "old": "The code is being patiently taking notes.",
+    "new": "The code is patiently taking notes.",
+    "why": "Grammar: “is being … taking” is not a valid verb form."
+  },
+  {
+    "file": "src/js/i18n/en/events-personal-a.js",
+    "old": "Redress the guard as couriers",
+    "new": "Re-dress the guard as couriers",
+    "why": "“Redress” means to compensate/set right; RU «переодеть охрану в курьеров» = re-dress (change the guard's clothes)."
+  },
+  {
+    "file": "src/js/i18n/en/events-personal-b.js",
+    "old": "called the whole thing … concerning",
+    "new": "called the whole thing… concerning",
+    "why": "Stray space before the ellipsis; every other “…” in these files is attached to the preceding word (per GLOSSARY Typography)."
+  }
+]

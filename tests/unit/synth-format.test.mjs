@@ -117,7 +117,7 @@ test('buildNewspaper: структура, детерминизм, финальн
 
 test('i18n: t(), подстановка, неизвестный ключ, локаль', () => {
   assert.equal(getLocale(), 'ru');
-  assert.deepEqual(LOCALES, ['ru']);
+  assert.deepEqual(LOCALES, ['ru', 'en', 'es']);
   assert.equal(t('game.more'), 'Ещё');
   assert.ok(t('select.continueMonth', { n: 7 }).includes('7'));
   assert.equal(t('no.such.key'), 'no.such.key');

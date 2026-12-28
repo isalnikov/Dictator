@@ -4,6 +4,7 @@ import { CHAR_BY_ID } from '../data/characters.js';
 import { t } from '../core/i18n.js';
 import { fmtInt } from '../core/format.js';
 import { esc } from './html.js';
+import { localizedChar, localizedEnding } from '../core/content.js';
 
 /**
  * Рендер экрана финала: причина окончания, текст концовки, прозвище, оценка и очки,
@@ -15,8 +16,8 @@ import { esc } from './html.js';
 export function renderEnding(S) {
   const st = S.game;
   const e = st.ending;
-  const def = ENDING_BY_ID[e.id];
-  const ch = CHAR_BY_ID[st.charId];
+  const def = localizedEnding(ENDING_BY_ID[e.id]);
+  const ch = localizedChar(CHAR_BY_ID[st.charId]);
   const res = e.result;
   const tone = def.tone || 'neutral';
 
@@ -39,7 +40,7 @@ export function renderEnding(S) {
         <li class="${s.key && s.key === S.newScoreKey ? 'is-new' : ''}">
           <span class="sc-pos">${i + 1}</span>
           <span class="sc-nick">${esc(s.nickname)}</span>
-          <span class="sc-meta">· ${esc(s.charName || '')} · ${s.months} мес.</span>
+          <span class="sc-meta">· ${esc(s.charName || '')} · ${esc(t('ending.monthsShort', { n: s.months }))}</span>
           <span class="sc-score">${fmtInt(s.score)}</span>
         </li>`).join('')}</ol>`
     : `<div class="empty">${t('ending.scoresEmpty')}</div>`;
