@@ -2,7 +2,7 @@
 // gzip-версия для хостинга, zip-архив и манифест с размерами/контрольными суммами.
 // Запуск: node tools/release.mjs [--no-zip]
 //   npm run release
-import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, unlinkSync, readdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -83,8 +83,10 @@ ${RELEASE_HTML} в «Файлы» и откройте из Safari.
 -------------
 - ${RELEASE_HTML} — игра одним файлом (минифицирована).
 - ${RELEASE_GZ} — та же сборка в gzip (для хостинга: отдавать с Content-Encoding: gzip).
-- ${RELEASE_ZIP} — архив для скачивания (HTML + этот README).
+- ${RELEASE_ZIP} — архив для скачивания: HTML + README + релиз-ноты + скриншоты.
 - ${RELEASE_MANIFEST} — манифест: версия, размеры, SHA-256.
+- RELEASE_NOTES.md — релиз-ноты с картинками интерфейса и геймплея.
+- screenshots/ — скриншоты для публикации (десктоп 1440×900 и iPhone 16 Pro Max).
 
 Размеры
 -------
@@ -105,13 +107,17 @@ ${manifest.optimizations.map((x) => `- ${x}`).join('\n')}
 --------------------
 8 секретных героев (Ленин, Сталин, Бендер, Борат, Вито Корлеоне, Мегамозг,
 Планктон, Картман) открываются по одному за каждое переизбрание (48 месяцев).
-Для теста/демонстрации: откройте ${RELEASE_HTML}?unlock=all — в шапке
-экрана выбора появится кнопка «★ 8/8» («Секретная коллекция»).
+Супер-секретный Батька (Александр Лукашенко, BATKA.EXE) открывается навсегда
+за 5 побед на перевыборах. Для теста/демонстрации: откройте
+${RELEASE_HTML}?unlock=all (или ?unlock=batka, ?wins=4) — в шапке экрана
+выбора появится кнопка «★ 9/9» («Секретная коллекция»).
 
 Пересборка релиза
 -----------------
   npm run build     # обычная сборка в dist/
   npm run release   # минификация, final/, gzip, zip, манифест
+  npm run shots     # (опционально) переснять скриншоты в final/screenshots/
+  npm run shots && npm run release  # полный цикл: скриншоты → релизный пакет
 
 Лицензии
 --------
@@ -121,6 +127,19 @@ ${manifest.optimizations.map((x) => `- ${x}`).join('\n')}
 `;
   writeFileSync(join(absOut, RELEASE_README), readme, 'utf8');
 
+  // 4b. Релиз-ноты и скриншоты (если подготовлены): копируем в final/ с локальными путями к картинкам
+  const notesSrc = r('RELEASE_NOTES.md');
+  let hasNotes = false;
+  if (existsSync(notesSrc)) {
+    const notes = readFileSync(notesSrc, 'utf8').replaceAll('final/screenshots/', 'screenshots/');
+    writeFileSync(join(absOut, 'RELEASE_NOTES.md'), notes, 'utf8');
+    hasNotes = true;
+  }
+  const shotsDir = join(absOut, 'screenshots');
+  const shots = existsSync(shotsDir) ? readdirSync(shotsDir).filter((f) => f.endsWith('.png')).sort() : [];
+  if (shots.length) manifest.screenshots = shots;
+  if (hasNotes) manifest.notes = 'RELEASE_NOTES.md';
+
   // 5. zip-архив (если есть системный zip)
   let zipBytes = null;
   const zipPath = join(absOut, RELEASE_ZIP);
@@ -128,7 +147,10 @@ ${manifest.optimizations.map((x) => `- ${x}`).join('\n')}
   if (!zip) delete manifest.sizes.zip;
   if (zip) {
     try {
-      execFileSync('zip', ['-j', '-q', '-X', zipPath, join(absOut, RELEASE_HTML), join(absOut, RELEASE_README)], { cwd: absOut, stdio: 'ignore' });
+      const zipItems = [RELEASE_HTML, RELEASE_README];
+      if (hasNotes) zipItems.push('RELEASE_NOTES.md');
+      if (shots.length) zipItems.push('screenshots');
+      execFileSync('zip', ['-r', '-q', '-X', zipPath, ...zipItems], { cwd: absOut, stdio: 'ignore' });
       zipBytes = statSync(zipPath).size;
       manifest.sizes.zip = zipBytes;
       manifest.sha256.zip = sha256(readFileSync(zipPath));

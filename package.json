@@ -16,7 +16,8 @@
     "serve": "node tools/serve.mjs",
     "simulate:secrets": "node tools/simulate-secrets.mjs",
     "test:secrets": "node --test tests/unit/secrets.test.mjs",
-    "release": "node tools/release.mjs"
+    "release": "node tools/release.mjs",
+    "shots": "node tools/release-shots.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

@@ -9,6 +9,14 @@
 - **8 концовок**: военный переворот, революция, импичмент, банкротство, отставка, бегство, переизбрание (48 месяцев), «уйти на пике» (личная цель)
 - **43 процедурных chiptune-трека** (Web Audio, без аудиофайлов): 39 основных + 4 дани оригиналу (My Bonnie, «Эй, ухнем», Star-Spangled Banner, Похоронный марш Шопена)
 - **Один автономный HTML-файл** (~0,6 МБ): офлайн, без внешних библиотек, сохранение в localStorage, таблица рекордов
+
+## Скриншоты
+
+![Экран выбора персонажа](final/screenshots/01-select.png)
+![Игровой экран: карточка события и способность](final/screenshots/04-event-batka.png)
+![Исход решения и газета THE RITIMBA TIMES](final/screenshots/06-outcome-newspaper.png)
+
+Больше скриншотов (десктоп и iPhone) и описание релиза 1.0.0 — в [RELEASE_NOTES.md](RELEASE_NOTES.md).
 - **Автопродолжение**: перезагрузка страницы возвращает в ту же партию с сохранённого месяца (не на экран выбора)
 - **8 секретных президентов** — Ленин, Сталин, Бендер, Борат, Вито Корлеоне, Мегамозг, Планктон, Картман: своя пассивка, шкала (Мировой пожар / Пятилетка / Сила семьи / Технологии / План захвата мира / личные деньги), способность, личная цель, 8 уникальных событий и оригинальная 8-битная тема. Открываются по одному случайно за каждое переизбрание (48 месяцев), хранятся в localStorage; в основной сетке 4×4 их нет — кнопка **★** в шапке открывает «Секретную коллекцию». Для тестов/отладки: `?unlock=all` (или `?unlock=lenin,stalin`)
 - **Супер-секретный Батька (Александр Лукашенко, BATKA.EXE)** — 9-я карточка коллекции: шкала «Картофель», способность «Картофельная мощь!», 10 событий, тема и фанфара, особая концовка «Великая картофельная держава». Открывается навсегда за **5 побед на перевыборах** (счётчик в localStorage); для тестов: `?wins=4` + победа или `?unlock=batka`
@@ -27,6 +35,7 @@
 ```bash
 npm run serve            # http://localhost:8080/ + адрес в локальной сети (например http://192.168.x.x:8080/)
 npm run release          # релиз для дистрибьюции: минификация → final/ (HTML + .gz + .zip + README + release.json)
+npm run shots            # переснять 13 скриншотов релиза в final/screenshots/ (нужен Chrome)
 ```
 
 На iPhone откройте адрес в Safari → «Поделиться» → «На экран „Домой“» — запуск на весь экран.
@@ -52,7 +61,7 @@ npm run validate:tracks    # проверка всех 43 треков
 src/            исходники: js/core (движок), js/data (персонажи, события, треки, арт), js/ui, js/audio, styles/
 tests/          unit/, data/, e2e/ (Playwright), balance/ (стратегии субагентов)
 tools/          build.mjs, release.mjs, serve.mjs, simulate.mjs, simulate-secrets.mjs, screenshots.mjs, validate-*.mjs, art-build.mjs, gen-flag.mjs, gen-icons.mjs
-final/          готовый релиз: dictator_new_year_edition.html (минифицирован), .html.gz, .zip, README.txt, release.json
+final/          готовый релиз: dictator_new_year_edition.html (минифицирован), .html.gz, .zip, README.txt, RELEASE_NOTES.md, screenshots/, release.json
 dist/           собранный один HTML-файл (продукт)
 docs/           spec/ (ТЗ), tasks/ и reviews/ (стигмергия и пинг-понг), JOURNAL.md, reports/ (баланс, симуляции), screenshots/, art/, music/, reference/
 ```

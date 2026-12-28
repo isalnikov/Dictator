@@ -13,19 +13,21 @@ dictator_new_year_edition.html в «Файлы» и откройте из Safari
 -------------
 - dictator_new_year_edition.html — игра одним файлом (минифицирована).
 - dictator_new_year_edition.html.gz — та же сборка в gzip (для хостинга: отдавать с Content-Encoding: gzip).
-- dictator_new_year_edition.zip — архив для скачивания (HTML + этот README).
+- dictator_new_year_edition.zip — архив для скачивания: HTML + README + релиз-ноты + скриншоты.
 - release.json — манифест: версия, размеры, SHA-256.
+- RELEASE_NOTES.md — релиз-ноты с картинками интерфейса и геймплея.
+- screenshots/ — скриншоты для публикации (десктоп 1440×900 и iPhone 16 Pro Max).
 
 Размеры
 -------
-- Исходная сборка (dist, без минификации): 869899 байт (849.5 КБ)
-- Релизный HTML: 697887 байт (681.5 КБ) (−19.8%)
-  · JS: 636438 байт (621.5 КБ)
+- Исходная сборка (dist, без минификации): 869940 байт (849.6 КБ)
+- Релизный HTML: 697922 байт (681.6 КБ) (−19.8%)
+  · JS: 636473 байт (621.6 КБ)
   · CSS: 60571 байт (59.2 КБ)
   · HTML-каркас: 878 байт (0.9 КБ)
-- gzip: 208604 байт (203.7 КБ) (70.1% от HTML)
-- SHA-256 (dictator_new_year_edition.html): 4ac7dcc0d20f682338d599e08d7d0feecf3ef10c7e44fb9021b7f44598bb9e26
-- SHA-256 (dictator_new_year_edition.html.gz): 221f2ed940bec4fc9e2ff7692eb9a48aa72c0314024d236db928907e505c9d6a
+- gzip: 208607 байт (203.7 КБ) (70.1% от HTML)
+- SHA-256 (dictator_new_year_edition.html): 8d0ac8203cbbe0e5b0f98592130750ec2e452a20301ebff4e863636fc8b86d83
+- SHA-256 (dictator_new_year_edition.html.gz): 56f0518cc4c08b7a2508b4c567910d99ecd96b6b15becb4cf8064fac3cf0bae3
 
 Что сделано для уменьшения размера
 ----------------------------------
@@ -38,13 +40,17 @@ dictator_new_year_edition.html в «Файлы» и откройте из Safari
 --------------------
 8 секретных героев (Ленин, Сталин, Бендер, Борат, Вито Корлеоне, Мегамозг,
 Планктон, Картман) открываются по одному за каждое переизбрание (48 месяцев).
-Для теста/демонстрации: откройте dictator_new_year_edition.html?unlock=all — в шапке
-экрана выбора появится кнопка «★ 8/8» («Секретная коллекция»).
+Супер-секретный Батька (Александр Лукашенко, BATKA.EXE) открывается навсегда
+за 5 побед на перевыборах. Для теста/демонстрации: откройте
+dictator_new_year_edition.html?unlock=all (или ?unlock=batka, ?wins=4) — в шапке экрана
+выбора появится кнопка «★ 9/9» («Секретная коллекция»).
 
 Пересборка релиза
 -----------------
   npm run build     # обычная сборка в dist/
   npm run release   # минификация, final/, gzip, zip, манифест
+  npm run shots     # (опционально) переснять скриншоты в final/screenshots/
+  npm run shots && npm run release  # полный цикл: скриншоты → релизный пакет
 
 Лицензии
 --------

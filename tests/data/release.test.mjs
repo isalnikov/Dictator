@@ -65,6 +65,29 @@ test('zip: архив содержит HTML и README, контрольная с
   const s = zipBuf.toString('latin1');
   assert.ok(s.includes('dictator_new_year_edition.html'));
   assert.ok(s.includes('README.txt'));
+  assert.ok(s.includes('RELEASE_NOTES.md'), 'в архиве есть релиз-ноты');
+  assert.ok(s.includes('screenshots/01-select.png'), 'в архиве есть скриншоты');
+});
+
+test('релиз-ноты и скриншоты: RELEASE_NOTES.md с картинками интерфейса и геймплея в репозитории и final/', () => {
+  const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8'));
+  const rootNotes = readFileSync(fileURLToPath(new URL('../../RELEASE_NOTES.md', import.meta.url)), 'utf8');
+  const finalNotes = readFileSync(join(FINAL, 'RELEASE_NOTES.md'), 'utf8');
+  assert.ok(rootNotes.includes(manifest.sha256.html), 'sha256 релиза указан в релиз-нотах');
+  assert.ok(rootNotes.includes('final/screenshots/01-select.png'), 'в корневых нотах картинки из final/screenshots/');
+  assert.ok(finalNotes.includes('screenshots/01-select.png'), 'в final/RELEASE_NOTES.md локальные пути к screenshots/');
+  assert.ok(!finalNotes.includes('final/screenshots/'), 'в final/ нет путей final/screenshots/');
+  for (const topic of ['интерфейс', 'геймплей', 'Секретн', 'Батька', 'Как запустить']) {
+    assert.ok(rootNotes.toLowerCase().includes(topic.toLowerCase()), `раздел про «${topic}»`);
+  }
+  const shots = manifest.screenshots || [];
+  assert.ok(shots.length >= 12, `скриншотов ≥ 12 (сейчас ${shots.length})`);
+  for (const f of shots) {
+    const p = join(FINAL, 'screenshots', f);
+    assert.ok(existsSync(p) && statSync(p).size > 20 * 1024, `скриншот ${f} на месте и не пустой`);
+    assert.ok(rootNotes.includes(`final/screenshots/${f}`), `скриншот ${f} показан в RELEASE_NOTES.md`);
+  }
+  for (const f of shots) assert.ok(finalNotes.includes(`screenshots/${f}`), `final/RELEASE_NOTES.md ссылается на ${f}`);
 });
 
 test('README.txt: размеры, sha256, секретные президенты и инструкция по пересборке', () => {

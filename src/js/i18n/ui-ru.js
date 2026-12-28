@@ -45,6 +45,7 @@ export const UI_RU = {
   'stat.family': 'Сила семьи',
   'stat.tech': 'Технологии',
   'stat.scheme': 'План захвата мира',
+  'stat.potato': 'Картофель',
 
   // Секретная коллекция и открытие персонажей
   'select.secretsTitle': 'Секретные президенты',

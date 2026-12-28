@@ -489,3 +489,13 @@ Append-only. Каждый участник (integrator, author, reviewer) доп
 - T-085: аватарка Босса-молокососа заменена на узнаваемый эталон (Theodore Templeton, DreamWorks Fandom, fair use); процедурный SVG удалён; арт-билд 24 портрета.
 - tests: `validate-events --all` → 207 событий OK; `validate-tracks --all` → 53/53 OK; unit/data → 184 pass; e2e → 52 pass (включая 4 теста Батьки и 2 релизных); симуляции 36 000 → invariants {bad:0, guardHit:0, notEnded:0}.
 - handoff: коммит и пуш в `master` и `main`.
+
+## 2026-12-29T01:20Z · T-086 (интегратор) · author:integrator · status:DONE
+- did: релиз-ноты с картинками интерфейса и геймплея + подготовка к публикации.
+  1) `tools/release-shots.mjs` (`npm run shots`) — 13 скриншотов с релизного `final/dictator_new_year_edition.html` в `final/screenshots/` (9 десктоп 1440×900 + 4 iPhone 16 Pro Max); попутно найден и исправлен пропущенный ключ i18n `stat.potato` (чип «Картофель» в исходе).
+  2) `RELEASE_NOTES.md` (корень): релиз 1.0.0 — описание, запуск, галерея скриншотов, что нового, размеры/SHA-256, как играть, проверки, сборка, лицензии; `final/RELEASE_NOTES.md` — копия с локальными путями.
+  3) `tools/release.mjs`: копирует релиз-ноты в final/, пишет `manifest.screenshots`, кладёт `RELEASE_NOTES.md` и `screenshots/` в zip (полный пакет 3 208 830 Б ≈ 3,1 МБ).
+  4) `README.md`: блок «Скриншоты» и ссылка на RELEASE_NOTES.md; `package.json` 1.0.0 + скрипт `shots`.
+- tests: unit/data → 185 pass (release.test 6); e2e → 52 pass; config: dist 869 940 Б → final HTML 697 922 Б (681.6 КБ, −19.8%), gzip 208 607 Б (203.7 КБ), zip 3 208 830 Б.
+- artifacts: `RELEASE_NOTES.md`, `final/RELEASE_NOTES.md`, `final/screenshots/*.png` (13), `final/release.json` (sha256 html 8d0ac820…), `tools/release-shots.mjs`.
+- handoff: коммит, тег `v1.0.0`, пуш в `master`/`main` + тег.

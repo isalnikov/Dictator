@@ -1,29 +1,45 @@
 {
   "name": "DICTATOR: New Year Edition",
   "version": "1.0.0",
-  "generatedAt": "2026-12-28T02:34:24.850Z",
+  "generatedAt": "2026-12-28T02:44:27.931Z",
   "singleFile": "dictator_new_year_edition.html",
   "sizes": {
-    "distHtml": 869899,
-    "releaseHtml": 697887,
-    "gzip": 208604,
-    "js": 636438,
+    "distHtml": 869940,
+    "releaseHtml": 697922,
+    "gzip": 208607,
+    "js": 636473,
     "css": 60571,
     "htmlSkeleton": 878,
-    "savingsBytes": 172012,
+    "savingsBytes": 172018,
     "savingsPercent": 19.8,
     "gzipPercent": 29.9,
-    "zip": 214846
+    "zip": 3208830
   },
   "sha256": {
-    "html": "4ac7dcc0d20f682338d599e08d7d0feecf3ef10c7e44fb9021b7f44598bb9e26",
-    "gzip": "221f2ed940bec4fc9e2ff7692eb9a48aa72c0314024d236db928907e505c9d6a",
-    "zip": "3c8f50db6c83a4d3346b61de8589e48944275a79e9e49c961eed9ffaeb907c70"
+    "html": "8d0ac8203cbbe0e5b0f98592130750ec2e452a20301ebff4e863636fc8b86d83",
+    "gzip": "56f0518cc4c08b7a2508b4c567910d99ecd96b6b15becb4cf8064fac3cf0bae3",
+    "zip": "340e2b4b80832f6357ae69d3f1594149fb29cdd1b2561a44d3fb19b2665fc9c3"
   },
   "optimizations": [
     "JS: esbuild minify (идентификаторы, синтаксис, пробелы), комментарии удалены, charset=utf8",
     "CSS: минификация, комментарии удалены, неиспользуемый кириллический сабсет Press Start 2P исключён",
     "HTML-каркас: комментарии и лишние пробелы удалены",
     "Портреты: палитра 16 цветов (PNG-8) вместо 256 — визуально без потерь"
-  ]
+  ],
+  "screenshots": [
+    "01-select.png",
+    "02-secret-collection.png",
+    "03-tutorial.png",
+    "04-event-batka.png",
+    "05-ability.png",
+    "06-outcome-newspaper.png",
+    "07-more-risks.png",
+    "08-ending-potato-empire.png",
+    "09-unlock-batka.png",
+    "10-mobile-select.png",
+    "11-mobile-collection.png",
+    "12-mobile-game.png",
+    "13-mobile-outcome.png"
+  ],
+  "notes": "RELEASE_NOTES.md"
 }
