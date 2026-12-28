@@ -30,7 +30,7 @@ export default {
       {
         label: 'Organizar un desfile del ejército en miniatura',
         hint: 'Pequeños, pero orgullosos',
-        result: 'Los robots desfilan en formación por la mesa del presidium y la sala estalla en aplausos. Los generales se sienten gigantes por primera vez, aunque con cuidado de no pisar a los soldados.',
+        result: 'Los robots desfilan en formación por la mesa del presídium y la sala estalla en aplausos. Los generales se sienten gigantes por primera vez, aunque con cuidado de no pisar a los soldados.',
         delayed: ['El desfile del ejército en miniatura sale en las noticias de la tarde: la ciudad se derrite de ternura y el ministro de Defensa se siente, por primera vez, de más.'],
       },
       {
@@ -345,8 +345,8 @@ export default {
       {
         label: 'Celebrarlo a lo grande',
         hint: 'La victoria debe ser dulce',
-        result: 'El baile es un éxito rotundo: el pastel desaparece en una hora, los fuegos artificiales alumbran media país, y el trono de merengue se desmonta para recuerdos. La factura de la fiesta aún va de camino al tesoro.',
-        delayed: ['El baile «El dulce sabor de la victoria» entra en la historia: el pastel se comió, los fuegos artificiales se quemaron, y la factura de la fiesta llegó al tesoro.'],
+        result: 'El baile es un éxito rotundo: el pastel desaparece en una hora, los fuegos artificiales alumbran medio país, y el trono de merengue se desmonta para recuerdos. La factura de la fiesta aún va de camino al tesoro.',
+        delayed: ['El baile «El dulce sabor de la victoria» entra en la historia: se comió el pastel, los fuegos artificiales se quemaron, y la factura de la fiesta llegó al tesoro.'],
       },
       {
         label: 'Repartir el pastel entre el pueblo',

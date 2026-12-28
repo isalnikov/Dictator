@@ -1,0 +1,44 @@
+[
+  {
+    "file": "src/js/i18n/es/events-demands-a.js",
+    "old": "Banco salvado, Hacienda en pen",
+    "new": "Banco salvado, Hacienda empeñada",
+    "why": "«en pen» — оборванное/несуществующее слово; RU «казна в залоге» → «Hacienda empeñada»"
+  },
+  {
+    "file": "src/js/i18n/es/events-demands-a.js",
+    "old": "un internet ritimbanés soberano",
+    "new": "un internet ritimbano soberano",
+    "why": "несогласовано с устоявшейся формой «ritimbana» (4× в проекте, в т.ч. в этом же файле, стр. 253); муж. род от «ritimbana» — «ritimbano»"
+  },
+  {
+    "file": "src/js/i18n/es/events-demands-b.js",
+    "old": "El pan abarató",
+    "new": "El pan se abarató",
+    "why": "«abaratar» — переходный; в значении «подешевел» нужно возвратное «se abarató» (RU «Хлеб стал дешевле»)"
+  },
+  {
+    "file": "src/js/i18n/es/events-demands-b.js",
+    "old": "El gas abarató",
+    "new": "El gas se abarató",
+    "why": "то же: возвратное «se abarató» (RU «Газ подешевел»)"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b2.js",
+    "old": "la mesa del presidium",
+    "new": "la mesa del presídium",
+    "why": "RAE: «presídium» — эсдрухала, обязательное ударение (в файле написано без него)"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b2.js",
+    "old": "alumbran media país",
+    "new": "alumbran medio país",
+    "why": "«país» — муж. род: согласование «medio país», а не «media país»"
+  },
+  {
+    "file": "src/js/i18n/es/events-secret-b2.js",
+    "old": "el pastel se comió",
+    "new": "se comió el pastel",
+    "why": "«el pastel se comió» читается как «пирог съел [себя]»; нужно безличное «se comió el pastel» (RU «торт съели»)"
+  }
+]

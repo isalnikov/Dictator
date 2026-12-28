@@ -41,7 +41,7 @@ export default {
       {
         label: 'Subvencionar las panaderías',
         hint: 'Una trampa silenciosa para el presupuesto',
-        result: 'El pan abarató, y las panaderías se convirtieron de hecho en entidades presupuestarias: cada bollo vive ahora bajo la vigilancia de los inspectores.',
+        result: 'El pan se abarató, y las panaderías se convirtieron de hecho en entidades presupuestarias: cada bollo vive ahora bajo la vigilancia de los inspectores.',
       },
     ],
   },
@@ -273,7 +273,7 @@ export default {
       {
         label: 'Aceptar el descuento',
         hint: 'Barato ahora, caro después',
-        result: 'Descuento conseguido. El gas abarató y el ala sur del ministerio se convirtió en «empresa mixta». Los papeles, impecables, como es debido.',
+        result: 'Descuento conseguido. El gas se abarató y el ala sur del ministerio se convirtió en «empresa mixta». Los papeles, impecables, como es debido.',
       },
       {
         label: 'Rechazar con elegancia',

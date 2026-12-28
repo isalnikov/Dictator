@@ -509,3 +509,6 @@ Append-only. Каждый участник (integrator, author, reviewer) доп
   5) Релиз 1.1.0: `package.json` 1.1.0; `release-shots.mjs` +2 скриншота (14-english-select, 15-spanish-game, всего 15); `npm run release` → final HTML 1 300 332 Б (1269.9 КБ, −17.8% к dist), gzip 411 152 Б, zip 3 755 287 Б; RELEASE_NOTES/README обновлены; коммит, тег v1.1.0, GitHub Release v1.1.0, обновление gh-pages.
 - artifacts: `docs/spec/I18N.md`, `docs/i18n/GLOSSARY-{en,es}.md`, `docs/reviews/proofread-*.json`, `docs/reviews/PROOFREAD-*.md`, `final/screenshots/14-english-select.png`, `15-spanish-game.png`, `final/release.json`, `RELEASE_NOTES.md`.
 - handoff: публикация (push master/main + tag v1.1.0, Pages, Release).
+
+## 2026-12-29T07:35Z · T-087 дополнение (интегратор) · author:integrator · status:DONE
+- did: пришли запоздавшие 7 правок корректора es-C (presídium, se abarató, empeñada, medio país, se comió el pastel, ritimbano) — применены; пересобран релиз 1.1.0 (final HTML 1 300 340 Б, gzip 411 155 Б, zip 3 755 286 Б, sha256 0a962445…), обновлены RELEASE_NOTES/final/zip, тег v1.1.0 передвинут на финальный коммит, ассеты GitHub Release и ветка gh-pages обновлены.

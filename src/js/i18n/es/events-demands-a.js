@@ -249,7 +249,7 @@ export default {
     options: [
       {
         label: 'Dar garantías estatales',
-        hint: 'Banco salvado, Hacienda en pen',
+        hint: 'Banco salvado, Hacienda empeñada',
         result: 'El Estado garantizó los depósitos. La cola ante el banco se disolvió, y ahora los depositantes te llaman cariñosamente «padre de la economía ritimbana».',
       },
       {
@@ -354,7 +354,7 @@ export default {
   },
   dm_serv_ritimnet: {
     title: 'Los servicios secretos exigen su propio internet',
-    text: 'Los servicios secretos exigen crear un internet ritimbanés soberano: «Ritimnet». Habrá exactamente lo mismo que en el normal, solo más lento, más caro y con registro obligatorio en el organismo. En cambio, el enemigo no pasará.',
+    text: 'Los servicios secretos exigen crear un internet ritimbano soberano: «Ritimnet». Habrá exactamente lo mismo que en el normal, solo más lento, más caro y con registro obligatorio en el organismo. En cambio, el enemigo no pasará.',
     options: [
       {
         label: 'Lanzar el «Ritimnet»',
