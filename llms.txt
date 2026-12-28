@@ -14,7 +14,7 @@
 
 ## What it is
 
-DICTATOR: New Year Edition is a parody political strategy game. You become the president of the fictional Republic of Ritimbania, a country with a treasury in millions of dollars (shown as $500M in English and Spanish, and 500 million rubles in Russian), six core meters, seven factions, absurd advisers, a tabloid newspaper and a chiptune soundtrack. Each game is a self-contained run of 24 monthly turns (about 10–20 minutes).
+DICTATOR: New Year Edition is a parody political strategy game. You become the president of the fictional Republic of Ritimbania, a country with a treasury in millions of dollars (shown as $500M in English and Spanish, and 500 million rubles in Russian), six core meters, seven factions, absurd advisers, a tabloid newspaper and a chiptune soundtrack. Each game is a self-contained run of 48 monthly turns (4 years, about 20–35 minutes).
 
 There is no install, no account, no ads, no tracking and no network activity during play. Progress is saved in the browser's localStorage.
 
@@ -25,8 +25,8 @@ There is no install, no account, no ads, no tracking and no network activity dur
 3. Click a character card, for example `[data-char="obama"]`, or press Random. Optional URL flags: `?unlock=all` (unlock secret collection), `?seed=NAME` (deterministic event order), `?fresh=1` (reset saved game), `?wins=4` (set re-election win count).
 4. In the tutorial modal press `[data-testid="tutorial-go"]` (or Skip) to enter the game screen (`.screen.game`).
 5. Read the event card and click one of the option buttons; the outcome screen shows stat deltas and the newspaper. Press "Next month" to continue.
-6. The in-game menu (≡ button) lets you hire guards (+10% guard for $35M), buy a helicopter ($150M) and activate your leader's special ability. Settings (⚙) let you switch language, music and sound effects, including a Test sound button.
-7. Survive 24 months, avoid bankruptcy (treasury below −$500M), coup (army ≤ 10), revolution (popularity or stability ≤ 5) and impeachment (media/oligarchs/bureaucracy coalition). Win re-election to unlock secret presidents and collect all 9 endings.
+6. The in-game menu (≡ button) lets you ask the USA/China/EU for foreign aid (once every 8 months), hire guards (+10% guard for $35M), buy a helicopter ($150M) and activate your leader's special ability. Settings (⚙) let you switch language, music and sound effects, including a Test sound button.
+7. Survive 48 months, avoid bankruptcy (treasury below −$500M), coup (army ≤ 10), revolution (popularity or stability ≤ 5) and impeachment (media/oligarchs/bureaucracy coalition). Win re-election to unlock secret presidents and collect all 9 endings.
 
 ## Game facts
 
@@ -36,7 +36,8 @@ There is no install, no account, no ads, no tracking and no network activity dur
 - Leaders: 24 total — 15 main characters, 8 secret presidents unlocked by re-elections, and 1 super-secret character (Batka) unlocked after 5 re-election wins.
 - Events: 207 events, 620 choice options, 235 delayed consequences.
 - Endings: 9 (re-election, potato empire, coup, revolution, impeachment, bankruptcy, resignation, escape, ambition).
-- Newspaper: THE RITIMBA TIMES — 108 satirical news items (30 positive, 30 negative, 48 neutral) plus 9 ending lines; designed so a 24-month run does not repeat a line.
+- Run length: 48 months (4 years); re-election is reached after month 48.
+- Newspaper: THE RITIMBA TIMES — 108 satirical news items (30 positive, 30 negative, 48 neutral) plus 9 ending lines; guaranteed not to repeat a line for the first 24 months of a run (after that the pool cycles).
 - Foreign aid: in the in-game menu (≡) you can ask the USA, China or the EU for money (+$90M) once every 8 months; success chance is 20–85% based on relations with the best partner (relations 50 = 50%), success gives +5 relations, refusal costs −2 relations. Below 35 relations the request is refused without cooldown.
 - Attacks: each month partisans (base 5%/month, up to 25% in instability) and neighbours (base 3%/month, up to 20% with weak army/low relations) may attack. Defence = guard/army/services/reputation plus luck (−10…+10) versus an enemy roll; repelled attacks give +1 reputation, failed ones cost $15M/$25M and −2/−3 reputation. Observed average: ~3.5 attacks per game (~2.6 partisan raids and ~1.0 neighbour incursion).
 - Meters: treasury, popularity, stability, economy, army, guard, services, oligarchs, bureaucracy, media, inflation, corruption, reputation, wealth, plus character-specific meters.
