@@ -4,10 +4,11 @@ import { clampStat } from './effects.js';
 import { CHAR_BY_ID } from '../data/characters.js';
 import { initMeters } from './mechanics.js';
 import { t } from './i18n.js';
+import { GAME_META } from '../game-meta.js';
 
 // Версия формата сохранения: записи с другой версией отбрасываются при загрузке (см. validState в save.js).
 export const SAVE_VERSION = 1;
-export const TERM_MONTHS = 48; // 4 года — после этого переизбрание (концовка)
+export const TERM_MONTHS = GAME_META.termMonths; // длительность срока (48 мес. = 4 года) — после этого переизбрание (концовка)
 
 // Базовые показатели на начало партии; персонаж корректирует их дельтами из ch.start (см. createInitialState).
 export const BASE_STATS = {

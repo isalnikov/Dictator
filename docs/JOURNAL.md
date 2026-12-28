@@ -520,3 +520,7 @@ Append-only. Каждый участник (integrator, author, reviewer) доп
 ## 2026-12-28T09:10Z · T-089 (интегратор) · author:integrator · status:DONE
 - did: иностранная помощь в меню (aid.js: +90 млн, раз в 8 мес., шанс 20–85% от отношений с лучшим партнёром США/КНР/ЕС, успех +5/−2 отношения), партизанские рейды и нападения соседей (threats.js: база 5%/3% в месяц, до 25%/20%, бой = силы + везение ±10, отбито +1 репутации, провал −15/−25 млн и −2/−3 репутации); 1000 симуляций × 8 стратегий на seed 1 и 5 — Δ переизбрания ≤0.7/0.5 п.п., медианы совпали, ~2.56 рейда + 1.00 вторжение за партию; релиз 1.3.0.
 - artifacts: `src/js/core/aid.js`, `src/js/core/threats.js`, `tests/unit/foreign-aid.test.mjs`, `tests/unit/threats.test.mjs`, `tests/e2e/aid.spec.mjs`, `docs/reports/BALANCE-v1.3.md`, `docs/tasks/T-089.md`.
+
+## 2026-12-28T12:00Z · T-090 (интегратор) · author:integrator · status:DONE
+- did: исправлен учёт обещаний (знаковые пороги stability≥5 / popularity≥7 + фактический рост; 7 unit-тестов), исправлен устаревший комментарий усталости (формула оставлена, тесты 4, `fatigueDrifts`), введён единый `GAME_META` (48 мес./4 года, газета без повторов 24 мес.), метатеги/JSON-LD/FAQ/HowTo/llms.txt/README/RELEASE_NOTES переведены на 48 месяцев, газетные формулировки уточнены; релиз 1.3.1 (final HTML 1 366 179 Б, gzip 433 983 Б, zip 3 912 753 Б); unit/data 227 pass, e2e 56 pass.
+- artifacts: `src/js/game-meta.js`, `src/llms.txt`, `tests/unit/promises.test.mjs`, `tests/unit/fatigue.test.mjs`, `tests/data/meta.test.mjs`, `docs/tasks/T-090.md`.

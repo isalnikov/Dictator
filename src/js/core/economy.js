@@ -6,6 +6,22 @@ function r2(x) {
 }
 
 /**
+ * Вклад усталости избирателей в месячные дрейфы (отрицательные числа или 0).
+ * f = max(0, month − fatigueStart); при f = 0 усталости нет.
+ * @param {number} month месяц власти (1..)
+ * @param {number} [fatigueStart=6] месяц, с которого начинается отсчёт (Картман — 10)
+ * @returns {{popularity:number, stability:number}}
+ */
+export function fatigueDrifts(month, fatigueStart = 6) {
+  const f = Math.max(0, month - fatigueStart);
+  if (f <= 0) return { popularity: 0, stability: 0 };
+  return {
+    popularity: -r2(1.5 + f * 0.092),
+    stability: -r2(0.6 + f * 0.066),
+  };
+}
+
+/**
  * Месячный бюджет и дрейфы показателей. Чистая функция: state не мутирует,
  * все дельты возвращаются наружу — применяет их движок (startMonth).
  * @returns {{income:number, expenses:number, net:number, drifts:Object}}
@@ -17,7 +33,7 @@ export function computeEconomy(state) {
   // Баланс (после симуляций, docs/reports/BALANCE.md):
   // — содержание силового блока умеренное, чтобы «силовик» не разорялся мгновенно;
   // — инфляция ожиданий: расходы растут ~0.8% в месяц;
-  // — усталость избирателей: после 12-го месяца популярность и стабильность постепенно тают,
+  // — усталость избирателей: с 7-го месяца (после 6-го) популярность и стабильность постепенно тают,
   //   и удержаться до переизбрания (48 мес.) становится всё труднее.
   // Рост расходов: +0.8% за месяц, потолок +60% (накопленная «инфляция ожиданий»).
   const growth = 1 + Math.min(0.6, state.month * 0.008);
@@ -70,14 +86,15 @@ export function computeEconomy(state) {
   drifts.inflation = r2((drifts.inflation || 0) + (mods.inflationExtra || 0));
   for (const [k, v] of Object.entries(mods.drift || {})) drifts[k] = r2((drifts[k] || 0) + v);
 
-  // Усталость избирателей (после первого года): чем дольше правление, тем сильнее эрозия поддержки.
-  // Калибровка: к 24-му месяцу ≈ −1.2 популярности/мес, к 48-му ≈ −2.6/мес.
-  // Картман («Respect My Authority!») оттягивает усталость до 10-го месяца ценой инфляции и экономики.
-  const fatigue = Math.max(0, state.month - (mods.fatigueStart ?? 6));
-  if (fatigue > 0) {
-    drifts.popularity = r2((drifts.popularity || 0) - (1.5 + fatigue * 0.092));
-    drifts.stability = r2((drifts.stability || 0) - (0.6 + fatigue * 0.066));
-  }
+  // Усталость избирателей: действует с месяца (fatigueStart + 1); по умолчанию fatigueStart = 6,
+  // то есть с 7-го месяца власти. f = month − fatigueStart:
+  //   популярность −(1.5 + 0.092·f) в месяц, стабильность −(0.6 + 0.066·f) в месяц.
+  // Фактические значения: мес. 7 → −1.59 / −0.67; мес. 24 → −3.16 / −1.79;
+  // мес. 48 → −5.36 / −3.37. Картман («Respect My Authority!») сдвигает старт на 10
+  // (усталость с 11-го месяца) ценой +0.05 инфляции и −0.2 экономики в месяц.
+  const fat = fatigueDrifts(state.month, mods.fatigueStart ?? 6);
+  if (fat.popularity) drifts.popularity = r2((drifts.popularity || 0) + fat.popularity);
+  if (fat.stability) drifts.stability = r2((drifts.stability || 0) + fat.stability);
 
   return { income, expenses, net, drifts };
 }

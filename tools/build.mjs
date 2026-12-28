@@ -6,12 +6,21 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { GAME_META } from '../src/js/game-meta.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const CSS_FILES = [
   'fonts.css', 'tokens.css', 'base.css', 'select.css', 'game.css', 'screens.css', 'responsive.css',
 ];
+
+/** Подставляет параметры игры из единого источника GAME_META в HTML/llms-шаблоны. */
+export function renderMetaText(text) {
+  return String(text)
+    .replaceAll('{{TERM_MONTHS}}', String(GAME_META.termMonths))
+    .replaceAll('{{TERM_YEARS}}', String(GAME_META.termYears))
+    .replaceAll('{{NEWS_NO_REPEAT_MONTHS}}', String(GAME_META.newspaperNoRepeatMonths));
+}
 
 /** Собирает весь JS (src/js/main.js + зависимости) одним IIFE-блоком через esbuild.
  *  Возвращает текст бандла (на диск ничего не пишет); target es2020, кодировка utf8. */
@@ -58,7 +67,7 @@ export async function buildAll({ minify = false, outPath } = {}) {
   const styleHtml = minify ? `<style>${css}</style>` : `<style>\n${css}\n</style>`;
   const scriptHtml = minify ? `<script>${js}</script>` : `<script>\n${js}\n</script>`;
   // Плейсхолдеры заменяем токенами, чтобы минификация каркаса не съела их как HTML-комментарии
-  let skeleton = template
+  let skeleton = renderMetaText(template)
     .replace('<!--STYLES-->', '@@STYLES@@')
     .replace('<!--SCRIPT-->', '@@SCRIPT@@');
   if (minify) {
@@ -71,6 +80,9 @@ export async function buildAll({ minify = false, outPath } = {}) {
   const out = outPath || join(root, 'dist/dictator_new_year_edition.html');
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, html, 'utf8');
+  // llms.txt тоже генерируется из шаблона с единым GAME_META (чтобы не расходились 24/48 месяцев)
+  const llmsTpl = join(root, 'src/llms.txt');
+  if (existsSync(llmsTpl)) writeFileSync(join(root, 'llms.txt'), renderMetaText(readFileSync(llmsTpl, 'utf8')), 'utf8');
   const sha256 = createHash('sha256').update(html).digest('hex');
   return {
     out, bytes: Buffer.byteLength(html), sha256,

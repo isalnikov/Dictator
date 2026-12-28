@@ -1,0 +1,65 @@
+# DICTATOR: New Year Edition
+
+> A free, single-player, satirical turn-based political strategy game that runs entirely in a web browser, in one autonomous HTML file, offline, in English, Russian and Spanish.
+
+## Play now
+
+- URL: https://isalnikov.github.io/Dictator/
+- English: https://isalnikov.github.io/Dictator/?lang=en
+- Russian: https://isalnikov.github.io/Dictator/?lang=ru
+- Spanish: https://isalnikov.github.io/Dictator/?lang=es
+- Standalone offline HTML: https://github.com/isalnikov/Dictator/releases/latest/download/dictator_new_year_edition.html
+- Source code: https://github.com/isalnikov/Dictator
+- Release notes: https://github.com/isalnikov/Dictator/blob/main/RELEASE_NOTES.md
+
+## What it is
+
+DICTATOR: New Year Edition is a parody political strategy game. You become the president of the fictional Republic of Ritimbania, a country with a treasury in millions of dollars (shown as $500M in English and Spanish, and 500 million rubles in Russian), six core meters, seven factions, absurd advisers, a tabloid newspaper and a chiptune soundtrack. Each game is a self-contained run of {{TERM_MONTHS}} monthly turns ({{TERM_YEARS}} years, about 20–35 minutes).
+
+There is no install, no account, no ads, no tracking and no network activity during play. Progress is saved in the browser's localStorage.
+
+## Quick start for AI agents and humans
+
+1. Open https://isalnikov.github.io/Dictator/?lang=en (or ?lang=ru, ?lang=es; the default language is Russian).
+2. Wait for the character selection screen (`.screen.select`, cards `.sel-card`).
+3. Click a character card, for example `[data-char="obama"]`, or press Random. Optional URL flags: `?unlock=all` (unlock secret collection), `?seed=NAME` (deterministic event order), `?fresh=1` (reset saved game), `?wins=4` (set re-election win count).
+4. In the tutorial modal press `[data-testid="tutorial-go"]` (or Skip) to enter the game screen (`.screen.game`).
+5. Read the event card and click one of the option buttons; the outcome screen shows stat deltas and the newspaper. Press "Next month" to continue.
+6. The in-game menu (≡ button) lets you ask the USA/China/EU for foreign aid (once every 8 months), hire guards (+10% guard for $35M), buy a helicopter ($150M) and activate your leader's special ability. Settings (⚙) let you switch language, music and sound effects, including a Test sound button.
+7. Survive {{TERM_MONTHS}} months, avoid bankruptcy (treasury below −$500M), coup (army ≤ 10), revolution (popularity or stability ≤ 5) and impeachment (media/oligarchs/bureaucracy coalition). Win re-election to unlock secret presidents and collect all 9 endings.
+
+## Game facts
+
+- Genre: satirical political strategy, turn-based, casual, single-player.
+- Players: 1. Platform: any modern desktop or mobile browser (JavaScript + Web Audio API). Single autonomous HTML file; works offline.
+- Languages: English, Russian, Spanish — full UI, 207 events, 24 characters, 9 endings, 7 factions, 6 meters, newspaper, ability texts, with humor adapted for each language.
+- Leaders: 24 total — 15 main characters, 8 secret presidents unlocked by re-elections, and 1 super-secret character (Batka) unlocked after 5 re-election wins.
+- Events: 207 events, 620 choice options, 235 delayed consequences.
+- Endings: 9 (re-election, potato empire, coup, revolution, impeachment, bankruptcy, resignation, escape, ambition).
+- Run length: {{TERM_MONTHS}} months ({{TERM_YEARS}} years); re-election is reached after month {{TERM_MONTHS}}.
+- Newspaper: THE RITIMBA TIMES — 108 satirical news items (30 positive, 30 negative, 48 neutral) plus 9 ending lines; guaranteed not to repeat a line for the first {{NEWS_NO_REPEAT_MONTHS}} months of a run (after that the pool cycles).
+- Foreign aid: in the in-game menu (≡) you can ask the USA, China or the EU for money (+$90M) once every 8 months; success chance is 20–85% based on relations with the best partner (relations 50 = 50%), success gives +5 relations, refusal costs −2 relations. Below 35 relations the request is refused without cooldown.
+- Attacks: each month partisans (base 5%/month, up to 25% in instability) and neighbours (base 3%/month, up to 20% with weak army/low relations) may attack. Defence = guard/army/services/reputation plus luck (−10…+10) versus an enemy roll; repelled attacks give +1 reputation, failed ones cost $15M/$25M and −2/−3 reputation. Observed average: ~3.5 attacks per game (~2.6 partisan raids and ~1.0 neighbour incursion).
+- Meters: treasury, popularity, stability, economy, army, guard, services, oligarchs, bureaucracy, media, inflation, corruption, reputation, wealth, plus character-specific meters.
+- Sound: original chiptune soundtrack and sound effects generated at runtime with the Web Audio API (no audio files).
+- Price: free (USD 0). No registration, no ads, no tracking.
+- Controls: mouse, touch, keyboard (Tab/arrows/Enter/Space/Escape).
+- Tested viewports: desktop 1440×900 and iPhone 16 Pro Max (440×763).
+
+## Technical notes
+
+- Stack: vanilla JavaScript ES modules bundled with esbuild into a single inline `<script>`, plain CSS, inline base64 PNG-8 portraits, embedded WOFF2 font. No runtime dependencies and no external requests.
+- URL parameters: `lang=en|ru|es`, `seed=<string>`, `fresh=1`, `unlock=all|batka`, `wins=<number>`.
+- Data attributes useful for automation: `[data-testid="lang-en"]`, `[data-testid="lang-es"]`, `[data-testid="tutorial-go"]`, `[data-testid="newspaper"]`, `[data-testid="test-sound"]`, `[data-testid="menu-hire-guard"]`, `[data-testid="menu-buy-helicopter"]`, `[data-testid="secret-card-<id>"]`.
+- Debug/automation hook: `window.__dictator` exposes app state (`S`), render and engine helpers in the unminified build.
+- Localization check: `npm run check:i18n`. Tests: `npm test` (unit/data) and `npm run test:e2e` (Playwright).
+
+## Media and screenshots
+
+- Cover image: https://isalnikov.github.io/Dictator/og-cover.png
+- Screenshots: https://github.com/isalnikov/Dictator/tree/main/final/screenshots
+- Metadata and structured data (VideoGame, FAQPage, HowTo): embedded in the HTML head of https://isalnikov.github.io/Dictator/
+
+## License and content note
+
+Non-commercial satirical parody. Fonts: Russo One and Press Start 2P (SIL Open Font License 1.1). Third-party artwork credits are listed in `docs/art/CREDITS.md`. All resemblance to real countries or persons is coincidental parody.

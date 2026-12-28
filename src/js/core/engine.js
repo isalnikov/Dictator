@@ -157,11 +157,15 @@ export function chooseOption(state, idx) {
   const deltas = applyEffects(state, opt.effects);
   ensureMeters(state);
   const metricDeltas = applyMeters(state, opt.meters);
-  if (opt.effects && opt.effects.stability !== undefined && deltas.stability > 0) {
-    // «обещания»: крупный рост стабильности или популярности считаем выполненным обещанием
-    if (Math.abs(opt.effects.stability) >= 5 || Math.abs(opt.effects.popularity || 0) >= 7) {
-      state.counters.promisesKept += 1;
-    }
+  // «Обещания»: крупный рост стабильности (эффект ≥ 5) ИЛИ популярности (эффект ≥ 7),
+  // причём соответствующий показатель должен реально вырасти (не 0 из-за потолка 100).
+  // Используем знаковые пороги: падение популярности не должно засчитываться через |x|.
+  const effStability = Number(opt.effects?.stability) || 0;
+  const effPopularity = Number(opt.effects?.popularity) || 0;
+  const stabilityGrew = effStability >= 5 && (deltas.stability || 0) > 0;
+  const popularityGrew = effPopularity >= 7 && (deltas.popularity || 0) > 0;
+  if (stabilityGrew || popularityGrew) {
+    state.counters.promisesKept += 1;
   }
 
   const delayed = [];
