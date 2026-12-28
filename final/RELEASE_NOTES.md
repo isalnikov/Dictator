@@ -2,7 +2,9 @@
 
 **Дата:** 28 декабря 2026 · **Версия:** 1.0.0 · **Платформы:** любой современный браузер (Chrome, Safari, Firefox, Edge) на компьютере и iPhone · **Формат:** один автономный HTML-файл, работает офлайн, без сервера, интернета и внешних библиотек.
 
-**Скачать:** [`final/dictator_new_year_edition.html`](final/dictator_new_year_edition.html) (681,6 КБ) · gzip: [`final/dictator_new_year_edition.html.gz`](final/dictator_new_year_edition.html.gz) (203,7 КБ) · полный пакет: [`final/dictator_new_year_edition.zip`](final/dictator_new_year_edition.zip)
+**Играть онлайн (GitHub Pages):** https://isalnikov.github.io/Dictator/ · **Страница релиза (ассеты):** https://github.com/isalnikov/Dictator/releases/tag/v1.0.0
+
+**Скачать из репозитория:** [`final/dictator_new_year_edition.html`](final/dictator_new_year_edition.html) (681,6 КБ) · gzip: [`final/dictator_new_year_edition.html.gz`](final/dictator_new_year_edition.html.gz) (203,7 КБ) · полный пакет: [`final/dictator_new_year_edition.zip`](final/dictator_new_year_edition.zip)
 
 ---
 

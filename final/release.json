@@ -1,7 +1,7 @@
 {
   "name": "DICTATOR: New Year Edition",
   "version": "1.0.0",
-  "generatedAt": "2026-12-28T02:44:27.931Z",
+  "generatedAt": "2026-12-28T03:08:59.695Z",
   "singleFile": "dictator_new_year_edition.html",
   "sizes": {
     "distHtml": 869940,
@@ -13,12 +13,12 @@
     "savingsBytes": 172018,
     "savingsPercent": 19.8,
     "gzipPercent": 29.9,
-    "zip": 3208830
+    "zip": 3208929
   },
   "sha256": {
     "html": "8d0ac8203cbbe0e5b0f98592130750ec2e452a20301ebff4e863636fc8b86d83",
     "gzip": "56f0518cc4c08b7a2508b4c567910d99ecd96b6b15becb4cf8064fac3cf0bae3",
-    "zip": "340e2b4b80832f6357ae69d3f1594149fb29cdd1b2561a44d3fb19b2665fc9c3"
+    "zip": "4104f1744866e6b1c50fc2f9706b60e2166804e278edef22c3c0d4061ff26c40"
   },
   "optimizations": [
     "JS: esbuild minify (идентификаторы, синтаксис, пробелы), комментарии удалены, charset=utf8",

@@ -17,7 +17,10 @@
     "simulate:secrets": "node tools/simulate-secrets.mjs",
     "test:secrets": "node --test tests/unit/secrets.test.mjs",
     "release": "node tools/release.mjs",
-    "shots": "node tools/release-shots.mjs"
+    "shots": "node tools/release-shots.mjs",
+    "screenshots": "node tools/screenshots.mjs",
+    "validate:events": "node tools/validate-events.mjs --all",
+    "validate:tracks": "node tools/validate-tracks.mjs --all"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
